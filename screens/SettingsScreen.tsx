@@ -1,3 +1,4 @@
+import { BRAND } from '../constants/brand';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -121,13 +122,12 @@ export const SettingsScreen: React.FC = () => {
   };
 
   const handleAbout = () => {
+    const title = `${BRAND.name}（ハルハン）について`;
+    const message = `バージョン: ${BRAND.version}\n\nK-POPや旅行で使える韓国語をクイズで学べます。\n\n開発: ${BRAND.name} Team`;
     if (Platform.OS === 'web') {
-      window.alert('LetsLearnKorean について\n\nバージョン: 1.0.0\n\n楽しく日本語を学習できるクイズアプリです。\n\n開発: LetsLearnKorean Team');
+      window.alert(`${title}\n\n${message}`);
     } else {
-      Alert.alert(
-        'LetsLearnKorean について',
-        'バージョン: 1.0.0\n\n楽しく日本語を学習できるクイズアプリです。\n\n開発: LetsLearnKorean Team'
-      );
+      Alert.alert(title, message);
     }
   };
 
@@ -346,7 +346,7 @@ export const SettingsScreen: React.FC = () => {
 
         {/* Version */}
         <Text style={[styles.versionText, { color: colors.primary[400] }]}>
-          Version 1.0.0
+          Version {BRAND.version}
         </Text>
       </ScrollView>
     </SafeAreaView>

@@ -168,7 +168,7 @@ def create_splash_screen(width, height, output_path):
 
 def main():
     """Generate all assets"""
-    assets_dir = '/home/user/LetsLearnKorean/assets'
+    assets_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
 
     # Create main app icon (1024x1024)
     create_icon(1024, os.path.join(assets_dir, 'icon.png'))

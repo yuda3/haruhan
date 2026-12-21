@@ -1,3 +1,4 @@
+import { BRAND } from '../constants/brand';
 import React, { useState } from 'react';
 import {
   View,
@@ -9,7 +10,6 @@ import {
   Platform,
   TouchableOpacity,
   Alert,
-  Image,
   ScrollView,
 } from 'react-native';
 import { Button } from '../components/Button';
@@ -87,13 +87,8 @@ export const LoginScreen: React.FC = () => {
         >
           {/* Header */}
           <View style={styles.header}>
-            <Image
-              source={require('../assets/logo.png')}
-              style={styles.logo}
-              resizeMode="contain"
-            />
-            <Text style={styles.appTitle}>한국어 학습</Text>
-            <Text style={styles.subtitle}>韓国語を学びましょう</Text>
+            <Text style={styles.appTitle}>{BRAND.name}</Text>
+            <Text style={styles.subtitle}>{BRAND.tagline}</Text>
           </View>
 
           {/* Login Card */}
@@ -197,11 +192,6 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     marginBottom: SPACING['2xl'],
-  },
-  logo: {
-    width: 120,
-    height: 120,
-    marginBottom: SPACING.lg,
   },
   appTitle: {
     fontSize: TYPOGRAPHY.fontSize['4xl'],

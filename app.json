@@ -1,15 +1,13 @@
 {
   "expo": {
-    "name": "LetsLearnKorean",
+    "name": "HARUHAN",
     "slug": "LetsLearnKorean",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/logo2.png",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/logo2.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFFAF4"
     },
     "assetBundlePatterns": [
       "**/*"

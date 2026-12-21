@@ -1,6 +1,8 @@
-# iOS 기기에서 앱 테스트하기
+# HARUHAN · iOS 기기에서 앱 테스트하기
 
-이 가이드는 LetsLearnKorean 앱을 실제 iPhone이나 iPad에서 테스트하는 방법을 설명합니다.
+[프로젝트 소개](../README.md) · [리뉴얼 계획](../HARUHAN_ROADMAP.md)
+
+이 가이드는 HARUHAN 앱을 실제 iPhone이나 iPad에서 테스트하는 방법을 설명합니다.
 
 ## 📱 테스트 방법 개요
 
@@ -79,7 +81,7 @@ eas build --profile development --platform ios
 #### Step 5: 앱 실행 및 개발
 
 1. **설치된 앱 실행**
-   - 홈 화면에서 "LetsLearnKorean" 앱 찾기
+   - 홈 화면에서 "HARUHAN" 앱 찾기
    - 앱 실행
 
 2. **개발 서버 시작**

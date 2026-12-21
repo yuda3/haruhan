@@ -1,4 +1,6 @@
-# TestFlight 배포 가이드
+# HARUHAN · TestFlight 배포 가이드
+
+[프로젝트 소개](README.md) · [리뉴얼 계획](HARUHAN_ROADMAP.md)
 
 ## 사전 준비사항
 
@@ -20,23 +22,18 @@
 
 ### 1단계: iOS 빌드 생성
 
-#### Preview 빌드 (TestFlight용)
-```bash
-eas build --platform ios --profile preview
-```
+기존 HARUHAN 앱의 번들 ID와 EAS 프로젝트 연결을 유지합니다. TestFlight에는 스토어 배포용 빌드를 사용합니다.
 
-또는 프로덕션 빌드:
 ```bash
-eas build --platform ios --profile production
+npm run build:ios:production
 ```
 
 ### 2단계: App Store Connect에 제출
 
-빌드가 완료되면 자동으로 App Store Connect에 업로드됩니다.
+빌드가 끝나면 다음 명령으로 해당 production 빌드를 선택해 제출합니다.
 
-또는 수동으로 제출:
 ```bash
-eas submit --platform ios
+npm run submit:ios
 ```
 
 ### 3단계: App Store Connect에서 설정
@@ -51,7 +48,7 @@ eas submit --platform ios
 ## 빌드 프로파일 설명
 
 ### Preview
-- TestFlight 배포용
+- 등록된 기기 내부 배포용
 - 내부 테스터용
 - 시뮬레이터 빌드 없음
 

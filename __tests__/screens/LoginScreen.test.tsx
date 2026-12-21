@@ -5,7 +5,7 @@ import { LoginScreen } from '../../screens/LoginScreen';
 import { useAuth } from '../../contexts/AuthContext';
 
 // Mock dependencies
-jest.mock('../../contexts/AuthContext');
+jest.mock('../../contexts/AuthContext', () => ({ useAuth: jest.fn() }));
 jest.mock('../../contexts/ThemeContext', () => ({
   useTheme: () => ({
     colors: {
@@ -60,6 +60,8 @@ describe('LoginScreen', () => {
   it('should render login screen', () => {
     const { getByText, getByPlaceholderText } = render(<LoginScreen />);
     
+    expect(getByText('HARUHAN')).toBeTruthy();
+    expect(getByText('毎日ちょっと、韓国語。')).toBeTruthy();
     expect(getByText('ようこそ')).toBeTruthy();
     expect(getByText('名前を入力して学習を始めましょう')).toBeTruthy();
     expect(getByPlaceholderText('田中太郎')).toBeTruthy();

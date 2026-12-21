@@ -1,6 +1,11 @@
-# 앱스토어 배포 완벽 가이드 (한글)
+# HARUHAN · 앱스토어 배포 완벽 가이드 (한글)
+
+[프로젝트 소개](../README.md) · [리뉴얼 계획](../HARUHAN_ROADMAP.md)
 
 ## 개요
+
+기존 스토어 항목에서 표시 이름을 HARUHAN으로 수정합니다. 신규 앱 등록 절차는 기존 항목이 없을 때만 사용합니다. [app.json](../app.json)의 Expo slug와 EAS projectId, iOS 번들 ID, Android 패키지명은 유지합니다.
+
 이 프로젝트는 **Expo**를 사용하여 개발되었으며, **하나의 코드베이스**로 Android와 iOS 앱을 동시에 개발하고 배포할 수 있습니다.
 
 ## 사전 준비사항
@@ -52,7 +57,7 @@ eas build --profile development --platform android
     ```bash
     npm start
     ```
-2.  에뮬레이터에서 설치된 '''LetsLearnKorean''' 앱을 실행합니다.
+2.  에뮬레이터에서 설치된 **HARUHAN** 앱을 실행합니다.
 3.  앱이 개발 서버에 자동으로 연결되며, 이제 코드를 수정하면 에뮬레이터 화면에 즉시 반영됩니다.
 
 ---
@@ -86,7 +91,7 @@ eas build --platform android --profile production
 1. **Google Play Console**에 로그인
 2. **앱 만들기** 클릭
 3. 앱 정보 입력:
-   - 앱 이름: **LetsLearnKorean**
+   - 앱 이름: **HARUHAN**
    - 기본 언어: 한국어
    - 앱 또는 게임: 앱
    - 무료 또는 유료: 무료
@@ -104,8 +109,8 @@ eas build --platform android --profile production
 
 ### 4단계: 스토어 등록정보 작성
 
-- **앱 이름**: LetsLearnKorean
-- **간단한 설명**: 일본어 학습을 위한 한국어 학습 앱
+- **앱 이름**: HARUHAN
+- **간단한 설명**: K-POPや旅行で使える韓国語を、クイズで楽しく学ぼう。
 - **자세한 설명**: 앱의 주요 기능 설명
 - **스크린샷**: 최소 2개 이상 (1080x1920 권장)
 - **아이콘**: 512x512 PNG
@@ -116,14 +121,14 @@ eas build --platform android --profile production
 
 ### 1단계: iOS 빌드 생성
 
-#### Preview 빌드 (TestFlight용)
+#### Preview 빌드 (등록된 기기 내부 배포용)
 ```bash
 npm run build:ios:preview
 # 또는
 eas build --platform ios --profile preview
 ```
 
-#### Production 빌드 (App Store용)
+#### Production 빌드 (TestFlight 및 App Store용)
 ```bash
 npm run build:ios:production
 # 또는
@@ -136,12 +141,14 @@ eas build --platform ios --profile production
 2. **나의 앱** > **+** > **신규 앱**
 3. 앱 정보 입력:
    - **플랫폼**: iOS
-   - **이름**: LetsLearnKorean
+   - **이름**: HARUHAN
    - **기본 언어**: 한국어
    - **번들 ID**: com.letslearnkorean.app (이미 설정됨)
-   - **SKU**: 고유 식별자 (예: LETSLEARNKOREAN001)
+   - **SKU**: 기존 앱의 SKU 유지. 신규 등록 예시 HARUHAN001
 
 ### 3단계: TestFlight 테스트 (선택사항)
+
+먼저 `npm run submit:ios`로 production 빌드를 App Store Connect에 제출합니다.
 
 1. **TestFlight** 탭으로 이동
 2. 빌드가 처리될 때까지 대기 (10-30분)

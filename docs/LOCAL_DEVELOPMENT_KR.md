@@ -1,4 +1,6 @@
-# 로컬 개발 및 테스트 가이드
+# HARUHAN · 로컬 개발 및 테스트 가이드
+
+[프로젝트 소개](../README.md) · [리뉴얼 계획](../HARUHAN_ROADMAP.md)
 
 ## 🚀 빠른 시작 (Xcode 불필요)
 
@@ -127,7 +129,7 @@ Expo를 사용하면 대부분 네이티브 코드를 건드릴 필요가 없지
 npx expo prebuild --platform ios
 
 # Xcode에서 열기
-open ios/LetsLearnKorean.xcworkspace
+open ios/*.xcworkspace
 ```
 
 ⚠️ **주의**: `prebuild`를 실행하면 더 이상 Expo Go를 사용할 수 없습니다.
@@ -168,7 +170,7 @@ npm run android
 npm run build:ios:preview
 npm run build:android:preview
 
-# 빌드 완료 후 TestFlight나 내부 테스팅으로 배포
+# preview는 내부 배포용입니다. TestFlight에는 production 빌드를 사용합니다.
 ```
 
 ---
