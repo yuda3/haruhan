@@ -36,8 +36,10 @@ describe('DailyReviewScreen', () => {
     const quiz = wrap(<DailyQuizScreen kind="grammar" onClose={onClose} />);
     fireEvent.press(await quiz.findByText('はじめる'));
     await solve(quiz, first, false);
-    fireEvent.press(await quiz.findByText('つぎへ'));
+    expect(await quiz.findByText('明日、もう一度出します。')).toBeTruthy();
+    fireEvent.press(quiz.getByText('つぎへ'));
     await solve(quiz, second, true);
+    expect(quiz.queryByText('明日、もう一度出します。')).toBeNull();
     await waitFor(async () => expect((await storageService.getDaily(0)).answers.grammar).toEqual([false, true]));
     expect((await storageService.getDailyReview()).queue).toEqual([]);
     jest.setSystemTime(new Date(2026, 11, 25, 0));

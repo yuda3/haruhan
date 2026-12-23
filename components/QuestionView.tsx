@@ -214,7 +214,10 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
         <TouchableOpacity style={styles.close} onPress={onClose} accessibilityRole="button" accessibilityLabel="やめる">
           <Icon name="close" color={colors.primary[800]} />
         </TouchableOpacity>
-        <StepBar value={index + 1} total={total} track={colors.primary[100]} />
+        {/* 横並びに直接置くと、iPhone では画面の幅まで広がって右の数字を押し出す */}
+        <View style={styles.flex}>
+          <StepBar value={index + 1} total={total} track={colors.primary[100]} />
+        </View>
         <Text style={[styles.count, ink]} accessibilityLabel={`${total}問中${index + 1}問目`}>
           {index + 1}/{total}
         </Text>

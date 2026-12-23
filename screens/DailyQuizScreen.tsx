@@ -87,6 +87,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
       title={DAILY_STEPS.find((s) => s.kind === kind)!.title}
       index={index}
       total={QUESTIONS_PER_STEP}
+      followUp={progress.answers[kind][index] === false ? '明日、もう一度出します。' : undefined}
       nextTitle={dayDone ? '結果を見る' : isLast ? 'おわる' : 'つぎへ'}
       onAnswer={answer}
       onNext={() => {

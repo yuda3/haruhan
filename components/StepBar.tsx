@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../contexts/ThemeContext';
 
-/** 「3問中2問」を区切りのある棒で見せる。 */
+/** 「3問中2問」を区切りのある棒で見せる。幅は親に合わせる。 */
 export const StepBar: React.FC<{ value: number; total: number; track: string }> = ({ value, total, track }) => {
   const { colors } = useTheme();
   return (
@@ -15,6 +15,6 @@ export const StepBar: React.FC<{ value: number; total: number; track: string }> 
 };
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 6, flexGrow: 1 },
+  row: { flexDirection: 'row', gap: 6 },
   segment: { flex: 1, height: 10, borderRadius: 5 },
 });
