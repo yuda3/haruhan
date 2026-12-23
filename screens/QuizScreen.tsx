@@ -388,13 +388,9 @@ export const QuizScreen: React.FC<QuizScreenProps> = ({
           <Text style={[styles.errorText, { color: colors.primary[800] }]}>
             問題が見つかりませんでした
           </Text>
-          <Button
-            title="戻る"
-            onPress={onExit}
-            variant="primary"
-            size="lg"
-            style={{ marginTop: SPACING.lg }}
-          />
+          <View style={{ marginTop: SPACING.lg }}>
+            <Button title="戻る" onPress={onExit} variant="primary" size="lg" />
+          </View>
         </View>
       </SafeAreaView>
     );
@@ -407,13 +403,9 @@ export const QuizScreen: React.FC<QuizScreenProps> = ({
           <Text style={[styles.errorText, { color: colors.primary[800] }]}>
             問題の読み込み中にエラーが発生しました
           </Text>
-          <Button
-            title="戻る"
-            onPress={onExit}
-            variant="primary"
-            size="lg"
-            style={{ marginTop: SPACING.lg }}
-          />
+          <View style={{ marginTop: SPACING.lg }}>
+            <Button title="戻る" onPress={onExit} variant="primary" size="lg" />
+          </View>
         </View>
       </SafeAreaView>
     );

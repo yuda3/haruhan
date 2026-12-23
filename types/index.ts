@@ -28,7 +28,7 @@ export interface Question {
   idol?: 'BTS' | 'BLACKPINK' | 'NewJeans' | 'Stray Kids' | 'multiple';
   frequency?: 'extremely_high' | 'very_high' | 'high' | 'medium';
   usage?: 'greeting' | 'cheering' | 'reaction' | 'thanks' | 'closing' | 'interaction' | 'QA' | 'announcement' | 'update' | 'reassurance' | 'gratitude' | 'apology' | 'response' | 'promise' | 'request' | 'conversation' | 'mukbang';
-  emotion?: 'happy' | 'moved' | 'longing' | 'surprise' | 'love' | 'grateful' | 'caring' | 'determined';
+  emotion?: 'happy' | 'excited' | 'moved' | 'longing' | 'surprise' | 'love' | 'grateful' | 'caring' | 'determined';
   formality?: 'casual' | 'polite' | 'formal';
   realExample?: string; // "BTS V LIVE 2024.3" など
 }

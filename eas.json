@@ -8,28 +8,14 @@
       "developmentClient": true,
       "distribution": "internal",
       "ios": {
-        "simulator": false,
-        "image": "sdk-54"
-      },
-      "cache": {
-        "key": "v7-reanimated-317-patch"
-      },
-      "android": {
-        "image": "ubuntu-22.04-jdk-17-ndk-r25b"
+        "simulator": false
       }
     },
     "development-device": {
       "developmentClient": true,
       "distribution": "internal",
       "ios": {
-        "simulator": false,
-        "image": "sdk-54"
-      },
-      "cache": {
-        "key": "v7-reanimated-317-patch"
-      },
-      "android": {
-        "image": "ubuntu-22.04-jdk-17-ndk-r25b"
+        "simulator": false
       }
     },
     "preview": {
@@ -38,28 +24,18 @@
         "EXPO_PUBLIC_DESIGN_LAB": "1"
       },
       "ios": {
-        "simulator": false,
-        "image": "sdk-54"
-      },
-      "cache": {
-        "key": "v7-reanimated-317-patch"
+        "simulator": false
       },
       "android": {
-        "buildType": "apk",
-        "image": "ubuntu-22.04-jdk-17-ndk-r25b"
+        "buildType": "apk"
       }
     },
     "production": {
       "ios": {
-        "simulator": false,
-        "image": "sdk-54"
-      },
-      "cache": {
-        "key": "v7-reanimated-317-patch"
+        "simulator": false
       },
       "android": {
-        "buildType": "app-bundle",
-        "image": "ubuntu-22.04-jdk-17-ndk-r25b"
+        "buildType": "app-bundle"
       }
     }
   },

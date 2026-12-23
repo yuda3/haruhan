@@ -16,7 +16,6 @@ import { MainNavigator } from './navigation/MainNavigator';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import './global.css';
 
 function AppContent() {
   const { user, isLoading: authLoading } = useAuth();

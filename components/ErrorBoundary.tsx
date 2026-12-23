@@ -4,7 +4,7 @@ import { ErrorBoundary as ReactErrorBoundary } from 'react-error-boundary';
 import { COLORS, TYPOGRAPHY, SPACING } from '../constants/theme';
 
 interface ErrorFallbackProps {
-  error: Error;
+  error: unknown;
   resetErrorBoundary: () => void;
 }
 
@@ -19,7 +19,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetErrorBoundary
         </Text>
         {__DEV__ && (
           <View style={styles.errorDetails}>
-            <Text style={styles.errorText}>{error.message}</Text>
+            <Text style={styles.errorText}>{error instanceof Error ? error.message : String(error)}</Text>
           </View>
         )}
         <TouchableOpacity style={styles.button} onPress={resetErrorBoundary}>

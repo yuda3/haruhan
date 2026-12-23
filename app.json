@@ -12,17 +12,6 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "ccacheEnabled": false
-          }
-        }
-      ],
-      "./plugins/withFollyDisableCoroutines"
-    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.letslearnkorean.app",
@@ -42,7 +31,6 @@
         "backgroundColor": "#ffffff"
       },
       "permissions": [],
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {

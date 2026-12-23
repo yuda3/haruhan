@@ -60,21 +60,13 @@ export const Button: React.FC<ButtonProps> = ({
       },
     };
 
-    const combinedStyle: ViewStyle = {
+    return {
       ...baseStyle,
       ...sizeStyles[size],
       ...variantStyles[variant],
+      ...(fullWidth && { width: '100%' }),
+      ...(disabled && { opacity: 0.5 }),
     };
-
-    if (fullWidth) {
-      combinedStyle.width = '100%';
-    }
-
-    if (disabled) {
-      combinedStyle.opacity = 0.5;
-    }
-
-    return combinedStyle;
   };
 
   const getTextStyle = (): TextStyle => {
