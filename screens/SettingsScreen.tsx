@@ -1,5 +1,5 @@
 import { BRAND } from '../constants/brand';
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,8 @@ import {
 } from 'react-native';
 import { Card } from '../components/Card';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
 
@@ -29,7 +31,7 @@ const HELP = `■ 今日の問題
 聞き取り・文法・並べかえを3問ずつ、1日9問です。ぜんぶ解いたら、その日はおしまい。途中でやめても、お休みした日があっても、続きから始められます。
 
 ■ もう一度チャレンジ
-「今日の問題」でまちがえた問題は、次の日にもう一度出ます。正解すると、1週間後にもう1回。1日5問までで、やらなくてもレベルは下がりません。
+「今日の問題」でまちがえた問題は、次の日にもう一度出ます。何問出るかは、まちがえた日のホームに見えます。正解すると、1週間後にもう1回。1日5問までで、やらなくてもレベルは下がりません。
 
 ■ レベル
 1日分を終えるたびに、次のレベルに近づきます。はじめは1日で1つ、10レベルごとに少しずつゆっくりになります。まちがえても上がり、お休みしても下がりません。
@@ -81,51 +83,17 @@ const SettingItem: React.FC<SettingItemProps> = ({
 
 export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpenKisekae }) => {
   const { colors, mode, toggleTheme } = useTheme();
-  const handleClearData = () => {
-    if (Platform.OS === 'web') {
-      // Web環境での処理
-      const confirmMessage = '정말로 모든 데이터를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.\n\n本当にすべてのデータを削除しますか？この操作は取り消せません。';
-      if (window.confirm(confirmMessage)) {
-        storageService.clearAll()
-          .then(() => {
-            window.alert('성공 / 成功\n\n모든 데이터가 삭제되었습니다. 앱을 다시 시작해주세요.\n\nすべてのデータが削除されました。アプリを再起動してください。');
-          })
-          .catch((error) => {
-            console.error('Error clearing data:', error);
-            window.alert('오류 / エラー\n\n데이터 삭제에 실패했습니다.\n\nデータの削除に失敗しました。');
-          });
-      }
-    } else {
-      // ネイティブ環境での処理
-      Alert.alert(
-        '모든 데이터 삭제 / データをクリア',
-        '정말로 모든 데이터를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.\n\n本当にすべてのデータを削除しますか？この操作は取り消せません。',
-        [
-          {
-            text: '취소 / キャンセル',
-            style: 'cancel',
-          },
-          {
-            text: '삭제 / 削除',
-            style: 'destructive',
-            onPress: async () => {
-              try {
-                await storageService.clearAll();
-                Alert.alert(
-                  '성공 / 成功',
-                  '모든 데이터가 삭제되었습니다. 앱을 다시 시작해주세요.\n\nすべてのデータが削除されました。アプリを再起動してください。'
-                );
-              } catch (error) {
-                console.error('Error clearing data:', error);
-                Alert.alert(
-                  '오류 / エラー',
-                  '데이터 삭제에 실패했습니다.\n\nデータの削除に失敗しました。'
-                );
-              }
-            },
-          },
-        ]
-      );
+  const { logout } = useAuth();
+  const [confirming, setConfirming] = useState(false);
+
+  const clearData = async () => {
+    try {
+      await storageService.clearAll();
+      // 名前の入力画面に戻る
+      await logout();
+    } catch (error) {
+      console.error('Error clearing data:', error);
+      showMessage('エラー', 'データを削除できませんでした。');
     }
   };
 
@@ -189,7 +157,7 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             titleJa="すべてのデータをクリア"
             titleKo="모든 데이터 삭제"
             colors={colors}
-            onPress={handleClearData}
+            onPress={() => setConfirming(true)}
           />
         </View>
 
@@ -218,6 +186,14 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
           Version {BRAND.version}
         </Text>
       </ScrollView>
+      <ConfirmDialog
+        visible={confirming}
+        title="本当に、全部消しますか？"
+        message="名前、レベル、学習の記録、きせかえの設定が、すべて消えます。元に戻すことはできません。"
+        confirmTitle="全部消す"
+        onConfirm={clearData}
+        onCancel={() => setConfirming(false)}
+      />
     </SafeAreaView>
   );
 };

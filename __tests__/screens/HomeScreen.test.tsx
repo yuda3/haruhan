@@ -115,9 +115,26 @@ describe('HomeScreen', () => {
     expect(actions.onStartDailyReview).toHaveBeenCalledTimes(1);
     waiting.unmount();
 
-    await storageService.saveDailyReview({ ...today, answers: [true] });
+    await storageService.saveDailyReview({
+      ...today,
+      items: [{ id: 'o1-01', stage: 2, due: '2026-01-17' }],
+      answers: [true],
+    });
     const done = await open();
     fireEvent.press(done.getByText('1問中1問せいかい'));
     expect(actions.onStartDailyReview).toHaveBeenCalledTimes(1);
+  });
+
+  it('まちがえた日には、明日また出ることを知らせる', async () => {
+    const at = (id: string, due: string) => ({ id, stage: 1 as const, due });
+    const items = [at('o1-01', '2026-01-11'), at('o1-02', '2026-01-11'), at('o1-03', '2026-01-17')];
+    await storageService.saveDailyReview({ date: '2026-01-10', items, queue: [], answers: [] });
+    const screen = await open();
+    fireEvent.press(screen.getByText('まちがえた2問が、明日また出ます'));
+    expect(actions.onStartDailyReview).not.toHaveBeenCalled();
+    screen.unmount();
+
+    await storageService.saveDailyReview({ date: '2026-01-10', items, queue: ['o1-04'], answers: [true] });
+    expect((await open()).getByText('1問中1問せいかい・明日は2問')).toBeTruthy();
   });
 });

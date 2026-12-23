@@ -51,6 +51,10 @@ export const openReview = (
   return { date: today, items, queue, answers: [] };
 };
 
+/** 明日出る数。今日の分を解き終えたあとに見せる。 */
+export const countTomorrow = ({ items, date }: DailyReview): number =>
+  Math.min(items.filter(({ due }) => due <= addDays(date, 1)).length, REVIEW_RULES.perDay);
+
 const schedule = (review: DailyReview, id: string, next: ReviewItem | null): DailyReview => {
   const others = review.items.filter((item) => item.id !== id);
   return { ...review, items: next ? [...others, next] : others };

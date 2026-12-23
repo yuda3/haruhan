@@ -19,7 +19,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { phraseOfTheDay } from '../data/dailyPhrases';
 import { dailyLevel, unitFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
-import { DailyReview } from '../utils/dailyReview';
+import { countTomorrow, DailyReview } from '../utils/dailyReview';
 import { msUntilMidnight } from '../utils/localDate';
 
 const WALK = require('../assets/haru/walk.png');
@@ -150,7 +150,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </View>
         </View>
 
-        {review.queue.length > 0 && <ReviewCard review={review} onPress={onStartDailyReview} />}
+        {(review.queue.length > 0 || countTomorrow(review) > 0) && <ReviewCard review={review} onPress={onStartDailyReview} />}
 
         {DAILY_STEPS.map((step, index) => {
           const isDone = solved(step.kind) >= QUESTIONS_PER_STEP;
@@ -290,8 +290,18 @@ const ReviewCard: React.FC<{ review: DailyReview; onPress: () => void }> = ({ re
   const ink = { color: colors.primary[800] };
   const total = review.queue.length;
   const left = total - review.answers.length;
+  const tomorrow = countTomorrow(review);
+  // 今日の分がなければ、まちがえた問題が明日出ることだけを知らせる
+  const waiting = total === 0;
+  const score = `${total}問中${review.answers.filter(Boolean).length}問せいかい`;
   const note =
-    left > 0 ? `前にまちがえた${left}問` : `${total}問中${review.answers.filter(Boolean).length}問せいかい`;
+    left > 0
+      ? `前にまちがえた${left}問`
+      : waiting
+        ? `まちがえた${tomorrow}問が、明日また出ます`
+        : tomorrow > 0
+          ? `${score}・明日は${tomorrow}問`
+          : score;
   return (
     <TouchableOpacity
       testID="review-card"
@@ -302,7 +312,7 @@ const ReviewCard: React.FC<{ review: DailyReview; onPress: () => void }> = ({ re
       accessibilityLabel={`もう一度チャレンジ ${note}`}
     >
       <View style={[styles.number, { backgroundColor: colors.background.ivory }]}>
-        {left > 0 ? (
+        {left > 0 || waiting ? (
           <Icon name="book" color={colors.primary[800]} />
         ) : (
           <Icon name="check" color={colors.mint[700]} strokeWidth={3} />
@@ -315,7 +325,7 @@ const ReviewCard: React.FC<{ review: DailyReview; onPress: () => void }> = ({ re
       {left > 0 ? (
         <Icon name="chevron" color={colors.primary[800]} size={18} />
       ) : (
-        <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>
+        !waiting && <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>
       )}
     </TouchableOpacity>
   );

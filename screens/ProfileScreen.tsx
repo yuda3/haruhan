@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Card } from '../components/Card';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Avatar } from '../components/Avatar';
 import { CharacterPicker } from '../components/CharacterPicker';
 import { LoadingIndicator } from '../components/LoadingIndicator';
@@ -102,6 +103,7 @@ const BADGE_DEFINITIONS: Badge[] = [
 export const ProfileScreen: React.FC = () => {
   const { user, logout, updateCharacter } = useAuth();
   const [editingCharacter, setEditingCharacter] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [savingCharacter, setSavingCharacter] = useState(false);
   const selectCharacter = async (character: string) => {
     setSavingCharacter(true);
@@ -377,11 +379,27 @@ export const ProfileScreen: React.FC = () => {
         {/* Logout Button */}
         <TouchableOpacity
           style={[styles.logoutButton, { backgroundColor: colors.coral[100] }]}
-          onPress={logout}
+          onPress={() => setLeaving(true)}
+          accessibilityRole="button"
         >
           <Text style={[styles.logoutText, { color: colors.coral[600] }]}>ログアウト</Text>
         </TouchableOpacity>
       </ScrollView>
+      {/* 名前を入れ直すと別の人として始まるので、ログアウトすると記録には戻れない */}
+      <ConfirmDialog
+        visible={leaving}
+        title="本当に、ログアウトしますか？"
+        message="同じ名前でもう一度始めても、レベルや学習の記録は戻りません。"
+        confirmTitle="ログアウトする"
+        onConfirm={async () => {
+          try {
+            await logout();
+          } catch {
+            Alert.alert('エラー', 'ログアウトできませんでした。');
+          }
+        }}
+        onCancel={() => setLeaving(false)}
+      />
     </SafeAreaView>
   );
 };
