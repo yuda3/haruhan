@@ -1,4 +1,4 @@
-import { DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
 import { Expression, UserLevel } from '../types';
 import {
   DAILY_UNITS,
@@ -64,7 +64,7 @@ const grammarQuestion = ({ id, sentence, hint, answer, wrong, ja, note }: Gramma
 };
 
 /** 種類に合う問題群から pick で選び、問題の形にする。 */
-const build = (kind: DailyKind, pick: <T>(groups: T[][]) => T[]): DailyQuestion[] => {
+const build = (kind: DailyKind, pick: <T extends { id: string }>(groups: T[][]) => T[]): DailyQuestion[] => {
   if (kind === 'order') return pick(ORDER_ITEMS).map(orderQuestion);
   if (kind === 'listening') return pick(LISTENING_ITEMS).map(listeningQuestion);
   return pick(GRAMMAR_ITEMS).map(grammarQuestion);
@@ -84,6 +84,10 @@ export const getMixedQuestions = (kind: DailyKind, startGroup: number, turn: num
     const days = Math.floor(pool.length / QUESTIONS_PER_STEP);
     return threeOf(shuffle(pool, `${kind}-${Math.floor(turn / days)}`), turn % days);
   });
+
+/** 復習で出し直すとき、番号から問題を探す。 */
+export const questionById = (id: string): DailyQuestion | undefined =>
+  DAILY_STEPS.flatMap(({ kind }) => build(kind, (groups) => groups.flat().filter((item) => item.id === id)))[0];
 
 type Position = Pick<DailyProgress, 'group' | 'day' | 'startGroup' | 'finishedDays'>;
 

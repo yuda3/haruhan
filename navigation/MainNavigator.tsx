@@ -7,6 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { Icon } from '../components/Icon';
 import { HomeScreen } from '../screens/HomeScreen';
 import { DailyQuizScreen } from '../screens/DailyQuizScreen';
+import { DailyReviewScreen } from '../screens/DailyReviewScreen';
 import { UpcomingScreen } from '../screens/UpcomingScreen';
 import { ThemeScreen } from '../screens/ThemeScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
@@ -30,6 +31,7 @@ type HomeStackParamList = {
   Themes: undefined;
   Upcoming: undefined;
   DailyQuiz: { kind: DailyKind };
+  DailyReview: undefined;
   QuizSetup: { category?: QuizCategory };
   Quiz: undefined;
   Result: undefined;
@@ -149,11 +151,17 @@ function HomeStack() {
         {(props) => (
           <HomeScreen
             onStartDaily={(kind) => props.navigation.navigate('DailyQuiz', { kind })}
+            onStartDailyReview={() => props.navigation.navigate('DailyReview')}
             onOpenReview={() => props.navigation.getParent()?.navigate('PracticeTab')}
             onOpenThemes={() => props.navigation.navigate('Themes')}
             onOpenUpcoming={() => props.navigation.navigate('Upcoming')}
             onOpenProfile={() => props.navigation.getParent()?.navigate('ProfileTab')}
           />
+        )}
+      </Stack.Screen>
+      <Stack.Screen name="DailyReview">
+        {(props: NativeStackScreenProps<HomeStackParamList, 'DailyReview'>) => (
+          <DailyReviewScreen onClose={() => props.navigation.goBack()} />
         )}
       </Stack.Screen>
       <Stack.Screen name="DailyQuiz">
@@ -451,7 +459,7 @@ export function MainNavigator() {
           tabBarLabel: 'ホーム',
           tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
           // 問題を解いている間と、予告を見ている間はタブを隠す
-          tabBarStyle: ['DailyQuiz', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
+          tabBarStyle: ['DailyQuiz', 'DailyReview', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
             ? { display: 'none' }
             : tabBarStyle,
         })}

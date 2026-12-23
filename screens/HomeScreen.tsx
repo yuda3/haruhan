@@ -19,6 +19,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { phraseOfTheDay } from '../data/dailyPhrases';
 import { dailyLevel, unitFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
+import { DailyReview } from '../utils/dailyReview';
 import { msUntilMidnight } from '../utils/localDate';
 
 const WALK = require('../assets/haru/walk.png');
@@ -30,6 +31,7 @@ const HARU_INK = '#493D38';
 
 interface HomeScreenProps {
   onStartDaily: (kind: DailyKind) => void;
+  onStartDailyReview: () => void;
   onOpenReview: () => void;
   onOpenThemes: () => void;
   onOpenProfile: () => void;
@@ -38,23 +40,26 @@ interface HomeScreenProps {
 
 interface HomeData {
   daily: DailyProgress;
+  review: DailyReview;
   streak: number;
   reviewCount: number;
   phrase: ReturnType<typeof phraseOfTheDay>;
 }
 
 const loadHome = async (level: number): Promise<HomeData> => {
-  const [daily, stats, results] = await Promise.all([
+  const [daily, review, stats, results] = await Promise.all([
     storageService.getDaily(level),
+    storageService.getDailyReview(),
     storageService.getLearningStats(),
     storageService.getQuizResults(),
   ]);
   const toReview = new Set(results.flatMap((r) => r.incorrectAnswers.map((id) => `${r.category}:${id}`)));
-  return { daily, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
+  return { daily, review, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartDaily,
+  onStartDailyReview,
   onOpenReview,
   onOpenThemes,
   onOpenProfile,
@@ -96,7 +101,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     );
   }
 
-  const { daily, streak, reviewCount, phrase } = data;
+  const { daily, review, streak, reviewCount, phrase } = data;
   const solved = (kind: DailyKind) => daily.answers[kind].length;
   const current = DAILY_STEPS.find((s) => solved(s.kind) < QUESTIONS_PER_STEP)?.kind;
   const total = DAILY_STEPS.length * QUESTIONS_PER_STEP;
@@ -144,6 +149,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <LevelRow status={levelOf(daily)} />
           </View>
         </View>
+
+        {review.queue.length > 0 && <ReviewCard review={review} onPress={onStartDailyReview} />}
 
         {DAILY_STEPS.map((step, index) => {
           const isDone = solved(step.kind) >= QUESTIONS_PER_STEP;
@@ -277,6 +284,43 @@ const StepNumber: React.FC<{ value: number; current: boolean }> = ({ value, curr
   return <Text style={[styles.numberText, { color: current ? onAccent : colors.primary[700] }]}>{value}</Text>;
 };
 
+/** 前にまちがえた問題。今日の9問とは別で、やってもやらなくてもよい。 */
+const ReviewCard: React.FC<{ review: DailyReview; onPress: () => void }> = ({ review, onPress }) => {
+  const { colors, mode } = useTheme();
+  const ink = { color: colors.primary[800] };
+  const total = review.queue.length;
+  const left = total - review.answers.length;
+  const note =
+    left > 0 ? `前にまちがえた${left}問` : `${total}問中${review.answers.filter(Boolean).length}問せいかい`;
+  return (
+    <TouchableOpacity
+      testID="review-card"
+      style={[styles.reviewCard, { backgroundColor: LAVENDER_PANEL[mode] }]}
+      onPress={onPress}
+      disabled={left === 0}
+      accessibilityRole="button"
+      accessibilityLabel={`もう一度チャレンジ ${note}`}
+    >
+      <View style={[styles.number, { backgroundColor: colors.background.ivory }]}>
+        {left > 0 ? (
+          <Icon name="book" color={colors.primary[800]} />
+        ) : (
+          <Icon name="check" color={colors.mint[700]} strokeWidth={3} />
+        )}
+      </View>
+      <View style={styles.flex}>
+        <Text style={[styles.stepTitle, ink]} numberOfLines={1} adjustsFontSizeToFit>もう一度チャレンジ</Text>
+        <Text style={[styles.stepNote, ink]}>{note}</Text>
+      </View>
+      {left > 0 ? (
+        <Icon name="chevron" color={colors.primary[800]} size={18} />
+      ) : (
+        <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>
+      )}
+    </TouchableOpacity>
+  );
+};
+
 interface TileProps {
   icon: 'book' | 'mic';
   title: string;
@@ -329,6 +373,7 @@ const styles = StyleSheet.create({
   doneText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
   haru: { marginVertical: -SPACING.sm },
   start: { marginTop: 14 },
+  reviewCard: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, paddingHorizontal: 18, borderRadius: 22 },
   upcoming: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: SPACING.md, borderRadius: 22 },
   phrase: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   phraseLabel: { fontSize: 13 },

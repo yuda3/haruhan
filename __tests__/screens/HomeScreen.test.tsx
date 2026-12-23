@@ -14,6 +14,7 @@ jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 
 const actions = {
   onStartDaily: jest.fn(),
+  onStartDailyReview: jest.fn(),
   onOpenReview: jest.fn(),
   onOpenThemes: jest.fn(),
   onOpenProfile: jest.fn(),
@@ -98,5 +99,25 @@ describe('HomeScreen', () => {
     const screen = await open();
     fireEvent.press(screen.getByText('3問'));
     expect(actions.onOpenReview).toHaveBeenCalled();
+  });
+
+  it('前にまちがえた問題があるときだけカードを出し、終わったら押せない', async () => {
+    const none = await open();
+    expect(none.queryByTestId('review-card')).toBeNull();
+    none.unmount();
+
+    const items = [{ id: 'o1-01', stage: 1 as const, due: '2026-01-10' }];
+    const today = { date: '2026-01-10', items, queue: ['o1-01'], answers: [] as boolean[] };
+    await storageService.saveDailyReview(today);
+    const waiting = await open();
+    expect(waiting.getByText('あと9問でおしまい')).toBeTruthy();
+    fireEvent.press(waiting.getByText('前にまちがえた1問'));
+    expect(actions.onStartDailyReview).toHaveBeenCalledTimes(1);
+    waiting.unmount();
+
+    await storageService.saveDailyReview({ ...today, answers: [true] });
+    const done = await open();
+    fireEvent.press(done.getByText('1問中1問せいかい'));
+    expect(actions.onStartDailyReview).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
 import { DailyProgress, isDayDone } from '../constants/daily';
-import { nextPosition } from '../data/dailyQuestions';
+import { nextPosition, questionById } from '../data/dailyQuestions';
+import { DailyReview, openReview } from '../utils/dailyReview';
 import { fromVersion200 } from '../utils/migrateDaily';
 import { daysBetween, localDate } from '../utils/localDate';
 
@@ -15,6 +16,7 @@ const KEYS = {
   APPEARANCE: '@appearance',
   LAUNCH_SEEN: '@launch_seen',
   DAILY: (userId: string) => `@daily_${userId}`,
+  DAILY_REVIEW: (userId: string) => `@daily_review_${userId}`,
   CATEGORY_PROGRESS: (userId: string) => `@category_progress_${userId}`,
   BADGES: (userId: string) => `@badges_${userId}`,
 };
@@ -282,6 +284,25 @@ export const storageService = {
     const userId = await this.getCurrentUserId();
     if (!userId) throw new Error('No current user ID found');
     await AsyncStorage.setItem(KEYS.DAILY(userId), JSON.stringify(progress));
+  },
+
+  // 「今日の問題」でまちがえた問題の復習
+  async getDailyReview(): Promise<DailyReview> {
+    let saved: DailyReview | null = null;
+    try {
+      const userId = await this.getCurrentUserId();
+      const raw = userId && (await AsyncStorage.getItem(KEYS.DAILY_REVIEW(userId)));
+      if (raw) saved = JSON.parse(raw);
+    } catch (error) {
+      console.error('Error getting daily review:', error);
+    }
+    return openReview(saved, localDate(), (id) => !!questionById(id));
+  },
+
+  async saveDailyReview(review: DailyReview): Promise<void> {
+    const userId = await this.getCurrentUserId();
+    if (!userId) throw new Error('No current user ID found');
+    await AsyncStorage.setItem(KEYS.DAILY_REVIEW(userId), JSON.stringify(review));
   },
 
   // 起動アニメーション（最初の1回だけ見せる）
