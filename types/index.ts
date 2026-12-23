@@ -33,6 +33,15 @@ export interface Question {
   realExample?: string; // "BTS V LIVE 2024.3" など
 }
 
+/** 結果画面で読み返す1つの表現。 */
+export interface Expression {
+  text: string;
+  meaning: string;
+  note?: string;
+  /** 読み上げる韓国語。なければ音声ボタンを出さない。 */
+  speech?: string;
+}
+
 export type QuizCategory =
   | 'basic'       // 基本フレーズ
   // K-POP関連カテゴリ

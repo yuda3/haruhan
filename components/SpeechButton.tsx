@@ -33,6 +33,8 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
       return;
     }
 
+    // ほかの表現を読み上げていたら、止めてから読む
+    await Speech.stop();
     setIsSpeaking(true);
     Speech.speak(text, {
       language,

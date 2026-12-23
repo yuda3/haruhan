@@ -142,4 +142,34 @@ describe('DailyQuizScreen', () => {
     fireEvent.press(second.getByText('おわる'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('9問すべて終えると、まちがえた表現とできた表現を分けて見せる', async () => {
+    const daily = await storageService.getDaily(0);
+    await storageService.saveDaily({
+      ...daily,
+      answers: { listening: [true, false, false], grammar: [false, true, true], order: [true, true] },
+    });
+    const q = questions('order')[2];
+    if (q.kind !== 'order') throw new Error();
+    const screen = await open('order');
+    await screen.findByText(q.ja);
+    q.accepted[0].split(' ').forEach((w) => fireEvent.press(screen.getByLabelText(w)));
+    fireEvent.press(screen.getByText('答え合わせ'));
+    fireEvent.press(await screen.findByText('結果を見る'));
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByText('9問中6問せいかい')).toBeTruthy();
+    expect(screen.getByText(DAILY_UNITS[0][0].canDo)).toBeTruthy();
+    expect(screen.getAllByTestId('correct')).toHaveLength(6);
+    const missed = screen.getAllByTestId('missed');
+    expect(missed).toHaveLength(3);
+    const [, second, reply] = questions('listening');
+    if (reply.kind !== 'listening') throw new Error();
+    expect(within(missed[0]).getByText(second.ja)).toBeTruthy();
+    expect(within(missed[1]).getByText(`合う返事は「${reply.answer}」`)).toBeTruthy();
+    fireEvent.press(within(missed[1]).getByLabelText('音声を聞く'));
+    await waitFor(() => expect(Speech.speak).toHaveBeenLastCalledWith(reply.ko, expect.anything()));
+    fireEvent.press(screen.getByText('ホームへ'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

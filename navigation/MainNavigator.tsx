@@ -17,6 +17,7 @@ import { QuizSetupScreen } from '../screens/QuizSetupScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { ResultScreen } from '../screens/ResultScreen';
 import { DailyKind } from '../constants/daily';
+import { CATEGORY_CONFIGS } from '../data/categoryConfig';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { getRandomQuizzes, getQuizzesByCategory, getQuizzesByIds } from '../data/quizzes';
@@ -57,16 +58,12 @@ function HomeStack() {
     score: number;
     correctAnswers: number[];
     incorrectAnswers: number[];
-    quizStartTime: number;
-    timeSpent: number;
   }>({
     questions: getRandomQuizzes(5),
     category: 'basic',
     score: 0,
     correctAnswers: [],
     incorrectAnswers: [],
-    quizStartTime: Date.now(),
-    timeSpent: 0,
   });
 
   const handleStartQuiz = () => {
@@ -77,7 +74,6 @@ function HomeStack() {
       score: 0,
       correctAnswers: [],
       incorrectAnswers: [],
-      quizStartTime: Date.now(),
     });
   };
 
@@ -89,7 +85,6 @@ function HomeStack() {
       score: 0,
       correctAnswers: [],
       incorrectAnswers: [],
-      quizStartTime: Date.now(),
     });
   };
 
@@ -131,7 +126,6 @@ function HomeStack() {
       score: 0,
       correctAnswers: [],
       incorrectAnswers: [],
-      quizStartTime: Date.now(),
     });
   };
 
@@ -141,7 +135,6 @@ function HomeStack() {
       score,
       correctAnswers: correct,
       incorrectAnswers: incorrect,
-      timeSpent: Math.floor((Date.now() - quizState.quizStartTime) / 1000),
     });
   };
 
@@ -200,7 +193,6 @@ function HomeStack() {
                   score: 0,
                   correctAnswers: [],
                   incorrectAnswers: [],
-                  quizStartTime: Date.now(),
                 });
                 props.navigation.navigate('Quiz');
               }
@@ -244,17 +236,11 @@ function HomeStack() {
       <Stack.Screen name="Result">
         {(props) => (
           <ResultScreen
-            {...props}
-            score={quizState.score}
-            totalQuestions={quizState.questions.length}
-            onRetry={() => props.navigation.navigate('QuizSetup')}
-            onHome={() => props.navigation.navigate('HomeMain')}
-            onShare={() => {
-              // Share functionality placeholder - can be implemented with expo-sharing
-            }}
-            correctAnswers={quizState.correctAnswers}
+            label={`テーマ・${CATEGORY_CONFIGS.find((c) => c.id === quizState.category)?.titleJa ?? 'クイズ'}`}
+            questions={quizState.questions}
             incorrectAnswers={quizState.incorrectAnswers}
-            timeSpent={quizState.timeSpent}
+            action={{ title: 'もう一度', onPress: () => props.navigation.navigate('QuizSetup') }}
+            secondAction={{ title: 'ホームへ', onPress: () => props.navigation.navigate('HomeMain') }}
           />
         )}
       </Stack.Screen>
@@ -272,8 +258,6 @@ function PracticeStack() {
     score: number;
     correctAnswers: number[];
     incorrectAnswers: number[];
-    quizStartTime: number;
-    timeSpent: number;
     isReviewMode: boolean;
   }>({
     questions: getRandomQuizzes(5),
@@ -281,8 +265,6 @@ function PracticeStack() {
     score: 0,
     correctAnswers: [],
     incorrectAnswers: [],
-    quizStartTime: Date.now(),
-    timeSpent: 0,
     isReviewMode: false,
   });
 
@@ -333,7 +315,6 @@ function PracticeStack() {
       score: 0,
       correctAnswers: [],
       incorrectAnswers: [],
-      quizStartTime: Date.now(),
       isReviewMode,
     });
   };
@@ -344,7 +325,6 @@ function PracticeStack() {
       score,
       correctAnswers: correct,
       incorrectAnswers: incorrect,
-      timeSpent: Math.floor((Date.now() - quizState.quizStartTime) / 1000),
     });
   };
 
@@ -385,14 +365,10 @@ function PracticeStack() {
       <PracticeStackNav.Screen name="PracticeResult">
         {(props: NativeStackScreenProps<PracticeStackParamList, 'PracticeResult'>) => (
           <ResultScreen
-            {...props}
-            score={quizState.score}
-            totalQuestions={quizState.questions.length}
-            onRetry={() => props.navigation.navigate('PracticeMain')}
-            onHome={() => props.navigation.navigate('PracticeMain')}
-            correctAnswers={quizState.correctAnswers}
+            label={quizState.isReviewMode ? '復習' : '練習'}
+            questions={quizState.questions}
             incorrectAnswers={quizState.incorrectAnswers}
-            timeSpent={quizState.timeSpent}
+            action={{ title: '練習にもどる', onPress: () => props.navigation.navigate('PracticeMain') }}
           />
         )}
       </PracticeStackNav.Screen>

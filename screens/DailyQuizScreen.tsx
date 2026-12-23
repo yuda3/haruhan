@@ -5,12 +5,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
 import { Companion } from '../components/Companion';
 import { DailyIntro } from '../components/DailyIntro';
+import { DailyResult } from '../components/DailyResult';
 import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { SpeechButton } from '../components/SpeechButton';
 import { StepBar } from '../components/StepBar';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, isDayDone, QUESTIONS_PER_STEP } from '../constants/daily';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -44,6 +45,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   const insets = useSafeAreaInsets();
   const [progress, setProgress] = useState<DailyProgress | null>(null);
   const [showIntro, setShowIntro] = useState(false);
+  const [showResult, setShowResult] = useState(false);
   const [index, setIndex] = useState(0);
   /** 選んだ choices の番号。並べかえは選んだ順、ほかは1つだけ。 */
   const [picked, setPicked] = useState<number[]>([]);
@@ -62,6 +64,8 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
     // 途中でユーザー情報が変わっても、解いている問題は入れ替えない
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  if (progress && showResult) return <DailyResult progress={progress} onClose={onClose} />;
 
   const background = { backgroundColor: colors.background.ivory };
   const question = progress && getDailyQuestions(kind, progress.level, progress.day)[index];
@@ -105,9 +109,13 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
     }
   };
 
+  const isLast = index + 1 === QUESTIONS_PER_STEP;
+  const dayDone = isDayDone(progress);
+
   const goNext = () => {
     Speech.stop();
-    if (index + 1 === QUESTIONS_PER_STEP) return onClose();
+    if (dayDone) return setShowResult(true);
+    if (isLast) return onClose();
     setIndex(index + 1);
     setPicked([]);
     setResult(null);
@@ -291,7 +299,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
             )}
             {note && <Text style={[styles.note, ink]}>{note}</Text>}
           </ScrollView>
-          <Button title={index + 1 === QUESTIONS_PER_STEP ? 'おわる' : 'つぎへ'} onPress={goNext} fullWidth />
+          <Button title={dayDone ? '結果を見る' : isLast ? 'おわる' : 'つぎへ'} onPress={goNext} fullWidth />
         </View>
       ) : (
         <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>

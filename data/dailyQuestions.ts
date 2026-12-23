@@ -1,5 +1,5 @@
 import { DailyKind, QUESTIONS_PER_STEP } from '../constants/daily';
-import { UserLevel } from '../types';
+import { Expression, UserLevel } from '../types';
 import { GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from './dailyItems';
 
 interface Base {
@@ -68,4 +68,15 @@ export const getDailyQuestions = (kind: DailyKind, level: number, day: number): 
       choices: shuffle([answer, ...wrong], id),
     };
   });
+};
+
+/** 結果画面で読み返すための形にする。 */
+export const toExpression = (q: DailyQuestion): Expression => {
+  if (q.kind === 'order') {
+    const [text, ...others] = q.accepted;
+    const note = others.length > 0 ? `「${others.join('」「')}」の順でも正解です。` : undefined;
+    return { text, meaning: q.ja, note, speech: text };
+  }
+  const note = q.kind === 'listening' && q.isReply ? `合う返事は「${q.answer}」` : q.note;
+  return { text: q.ko, meaning: q.ja, note, speech: q.ko };
 };
