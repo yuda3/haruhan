@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import * as Speech from 'expo-speech';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
+import { Companion } from '../components/Companion';
+import { DailyIntro } from '../components/DailyIntro';
 import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { SpeechButton } from '../components/SpeechButton';
@@ -41,6 +43,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   const { colors, mode, onAccent } = useTheme();
   const insets = useSafeAreaInsets();
   const [progress, setProgress] = useState<DailyProgress | null>(null);
+  const [showIntro, setShowIntro] = useState(false);
   const [index, setIndex] = useState(0);
   /** 選んだ choices の番号。並べかえは選んだ順、ほかは1つだけ。 */
   const [picked, setPicked] = useState<number[]>([]);
@@ -50,6 +53,8 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
     storageService.getDaily(dailyLevel(user?.level)).then((saved) => {
       setProgress(saved);
       setIndex(saved.answers[kind].length);
+      // その日のテーマは、まだ1問も答えていないときだけ見せる
+      setShowIntro(Object.values(saved.answers).every((answers) => answers.length === 0));
     });
     return () => {
       Speech.stop();
@@ -66,6 +71,10 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
         <LoadingIndicator />
       </View>
     );
+  }
+
+  if (showIntro) {
+    return <DailyIntro progress={progress} onStart={() => setShowIntro(false)} onClose={onClose} />;
   }
 
   const response = picked.map((i) => question.choices[i]).join(' ');
@@ -260,7 +269,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
         >
           {/* 絵のふちが透けるので、ダークモードでは明るい丸に乗せる */}
           <View style={[styles.haru, mode === 'dark' && styles.haruDark]}>
-            <Image source={correct ? JUMP : HEART} style={mode === 'dark' ? styles.haruImageDark : styles.haruImage} />
+            <Companion character={user?.character} size={mode === 'dark' ? 74 : 92} pose={correct ? JUMP : HEART} />
           </View>
           <Text style={[styles.resultTitle, { color: tone[800] }]}>{correct ? 'せいかい！' : 'おしい！'}</Text>
           <ScrollView style={styles.sheetScroll} contentContainerStyle={styles.sheetContent}>
@@ -329,8 +338,6 @@ const styles = StyleSheet.create({
   sheet: { maxHeight: '62%', paddingHorizontal: 20, paddingTop: 20, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   haru: { position: 'absolute', right: 18, top: -34, width: 92, height: 92 },
   haruDark: { alignItems: 'center', justifyContent: 'center', borderRadius: 46, backgroundColor: HARU_BACKGROUND },
-  haruImage: { width: 92, height: 92 },
-  haruImageDark: { width: 74, height: 74 },
   resultTitle: { fontSize: 22, fontWeight: '700' },
   sheetScroll: { flexGrow: 0, flexShrink: 1, marginTop: 14, marginBottom: 16 },
   sheetContent: { gap: 12 },

@@ -79,7 +79,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const updateCharacter = async (character: string) => {
-    if (!user) return;
+    if (!user || user.character === character) return;
     const updatedUser: User = { ...user, character };
     await storageService.saveUser(updatedUser);
     setUser(updatedUser);

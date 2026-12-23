@@ -5,6 +5,7 @@ import * as Speech from 'expo-speech';
 import { DailyKind } from '../../constants/daily';
 import { AuthProvider } from '../../contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
+import { DAILY_UNITS } from '../../data/dailyItems';
 import { getDailyQuestions } from '../../data/dailyQuestions';
 import { DailyQuizScreen } from '../../screens/DailyQuizScreen';
 import { storageService } from '../../services/storageService';
@@ -15,8 +16,16 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 
 const onClose = jest.fn();
-const open = (kind: DailyKind) =>
+const show = (kind: DailyKind) =>
   render(<AuthProvider><ThemeProvider><DailyQuizScreen kind={kind} onClose={onClose} /></ThemeProvider></AuthProvider>);
+/** その日の最初なら、テーマの画面を閉じて問題へ進む。 */
+const open = async (kind: DailyKind) => {
+  const screen = show(kind);
+  await screen.findByText(/はじめる|答え合わせ/);
+  const start = screen.queryByText('はじめる');
+  if (start) fireEvent.press(start);
+  return screen;
+};
 const questions = (kind: DailyKind) => getDailyQuestions(kind, 0, 0);
 
 describe('DailyQuizScreen', () => {
@@ -26,11 +35,30 @@ describe('DailyQuizScreen', () => {
     await AsyncStorage.setItem('@current_user_id', 'u1');
   });
 
+  it('その日の最初だけ、今日のテーマを見せる', async () => {
+    const first = show('listening');
+    expect(await first.findByText('レベル1・1日目')).toBeTruthy();
+    const { title, canDo, point } = DAILY_UNITS[0][0];
+    [title, canDo, point].forEach((text) => expect(first.getByText(text)).toBeTruthy());
+    expect(first.queryByText('答え合わせ')).toBeNull();
+    fireEvent.press(first.getByLabelText('やめる'));
+    expect(onClose).toHaveBeenCalled();
+    fireEvent.press(first.getByText('はじめる'));
+    expect(first.getByText('答え合わせ')).toBeTruthy();
+    first.unmount();
+
+    const daily = await storageService.getDaily(0);
+    await storageService.saveDaily({ ...daily, answers: { ...daily.answers, listening: [true] } });
+    const second = show('listening');
+    expect(await second.findByText('答え合わせ')).toBeTruthy();
+    expect(second.queryByText('はじめる')).toBeNull();
+  });
+
   it('並べかえ: 戻して並べ直せ、全部並べるまで答え合わせできない', async () => {
     const [q] = questions('order');
     if (q.kind !== 'order') throw new Error();
     const words = q.accepted[0].split(' ');
-    const screen = open('order');
+    const screen = await open('order');
     await screen.findByText(q.ja);
     const tap = (w: string) => fireEvent.press(screen.getByLabelText(w));
 
@@ -46,7 +74,7 @@ describe('DailyQuizScreen', () => {
     await AsyncStorage.setItem('@user', JSON.stringify({ id: 'u1', name: '田中', createdAt: '2026-01-01' }));
     await storageService.saveDaily({ ...(await storageService.getDaily(2)) });
     const [q] = getDailyQuestions('order', 2, 0);
-    const screen = open('order');
+    const screen = await open('order');
     expect(await screen.findByText(/使わない言葉が1つあります/)).toBeTruthy();
     q.choices.forEach((_, i) => fireEvent.press(screen.getByTestId(`block-${i}`)));
     fireEvent.press(screen.getByText('答え合わせ'));
@@ -56,7 +84,7 @@ describe('DailyQuizScreen', () => {
   it('聞きとり: 普通とゆっくりで聞け、まちがえると正解を見せる', async () => {
     const [q] = questions('listening');
     if (q.kind !== 'listening') throw new Error();
-    const screen = open('listening');
+    const screen = await open('listening');
     fireEvent.press(await screen.findByLabelText('音声を聞く'));
     fireEvent.press(screen.getByLabelText('ゆっくり聞く'));
     expect((Speech.speak as jest.Mock).mock.calls.map(([t, o]) => [t, o.rate])).toEqual([[q.ko, 0.85], [q.ko, 0.5]]);
@@ -74,7 +102,7 @@ describe('DailyQuizScreen', () => {
     if (q.kind !== 'listening') throw new Error();
     const daily = await storageService.getDaily(0);
     await storageService.saveDaily({ ...daily, answers: { ...daily.answers, listening: [true, true] } });
-    const screen = open('listening');
+    const screen = await open('listening');
     expect(await screen.findByText('聞こえた言葉に合う返事は？')).toBeTruthy();
     expect(screen.queryByText(q.ja)).toBeNull();
     fireEvent.press(screen.getByLabelText(q.answer));
@@ -87,7 +115,7 @@ describe('DailyQuizScreen', () => {
 
   it('途中でやめても続きから始まり、3問で終わって学習記録に1回だけ入る', async () => {
     const qs = questions('grammar');
-    const solve = async (screen: ReturnType<typeof open>, i: number) => {
+    const solve = async (screen: ReturnType<typeof show>, i: number) => {
       const q = qs[i];
       if (q.kind !== 'grammar') throw new Error();
       fireEvent.press(await screen.findByLabelText(q.answer));
@@ -95,11 +123,11 @@ describe('DailyQuizScreen', () => {
       expect(await screen.findByText(q.note!)).toBeTruthy();
       await waitFor(async () => expect((await storageService.getDaily(0)).answers.grammar).toHaveLength(i + 1));
     };
-    const first = open('grammar');
+    const first = await open('grammar');
     await solve(first, 0);
     first.unmount(); // 解説を見たところで閉じる
 
-    const second = open('grammar');
+    const second = await open('grammar');
     await second.findByText('2/3');
     await solve(second, 1);
     expect(await storageService.getLearningStats()).toBeNull();

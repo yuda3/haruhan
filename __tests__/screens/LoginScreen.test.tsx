@@ -270,6 +270,18 @@ describe('LoginScreen', () => {
     });
   });
 
+  it('처음에는 하루이고, 십이지 친구를 고르면 그 동물로 로그인한다', async () => {
+    const { getAllByRole, getByLabelText, getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen />);
+    expect(getAllByRole('radio')).toHaveLength(18);
+    expect(getByTestId('haru:greeting')).toBeChecked();
+    fireEvent.press(getByLabelText('りゅう'));
+    expect(getByLabelText('りゅう')).toBeChecked();
+    expect(getByTestId('haru:greeting')).not.toBeChecked();
+    fireEvent.changeText(getByPlaceholderText('田中太郎'), '田中太郎');
+    fireEvent.press(getByText('学習を始める'));
+    await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中太郎', '🐲'));
+  });
+
   describe('로그인 성공', () => {
     it('should call login with trimmed name and selected character', async () => {
       mockLogin.mockResolvedValue(undefined);

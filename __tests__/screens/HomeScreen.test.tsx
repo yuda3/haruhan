@@ -44,6 +44,7 @@ describe('HomeScreen', () => {
   it('はじめは1問目から始める', async () => {
     const screen = await open();
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
+    expect(screen.getByText('はじめまして')).toBeTruthy();
     fireEvent.press(screen.getByText('学習を始める'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
     expect(screen.getByText('0問')).toBeTruthy();

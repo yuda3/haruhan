@@ -2,7 +2,7 @@ import React from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
-import { HaruPicker } from '../components/HaruPicker';
+import { CharacterPicker } from '../components/CharacterPicker';
 import { ProgressBar } from '../components/ProgressBar';
 import { ACCENT_OPTIONS, ICON_OPTIONS, IconColorId } from '../constants/appearance';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
@@ -19,7 +19,7 @@ export const KisekaeScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       await updateCharacter(character);
     } catch (error) {
       console.error('Error changing character:', error);
-      Alert.alert('ハルを変更できませんでした', '時間をおいてもう一度お試しください。');
+      Alert.alert('キャラクターを変更できませんでした', '時間をおいてもう一度お試しください。');
     }
   };
 
@@ -60,7 +60,7 @@ export const KisekaeScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <Text style={[styles.backText, { color: colors.primary[700] }]}>‹ 設定</Text>
       </TouchableOpacity>
       <Text style={[styles.title, { color: colors.primary[800] }]}>きせかえ</Text>
-      <Text style={[styles.lead, { color: colors.primary[600] }]}>好きな色とハルを選んで、自分だけのHARUHANに。</Text>
+      <Text style={[styles.lead, { color: colors.primary[600] }]}>好きな色となかまを選んで、自分だけのHARUHANに。</Text>
 
       {heading('アプリアイコン', 'ホーム画面のアイコンが変わります。')}
       <View style={styles.grid}>
@@ -103,8 +103,8 @@ export const KisekaeScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <Button title="クイズを始める" onPress={() => {}} size="lg" fullWidth />
       </View>
 
-      {heading('いっしょに学ぶハル', 'ホームとプロフィールに出てきます。')}
-      <HaruPicker selected={user?.character} onSelect={changeCharacter} />
+      {heading('いっしょに学ぶなかま', 'ホームや問題の画面に出てきます。')}
+      <CharacterPicker selected={user?.character} onSelect={changeCharacter} />
     </ScrollView>
   );
 };

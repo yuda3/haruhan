@@ -3,6 +3,7 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Platform } from 'react-native';
+import { Avatar } from '../components/Avatar';
 import { Icon } from '../components/Icon';
 import { HomeScreen } from '../screens/HomeScreen';
 import { DailyQuizScreen } from '../screens/DailyQuizScreen';
@@ -484,7 +485,7 @@ export function MainNavigator() {
         component={ProfileStack}
         options={{
           tabBarLabel: 'プロフィール',
-          tabBarIcon: ({ color }) => <Icon name="user" color={color} />,
+          tabBarIcon: () => <Avatar character={user?.character} size={28} />,
         }}
       />
       <Tab.Screen

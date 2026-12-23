@@ -11,6 +11,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { Card } from '../components/Card';
 import { Avatar } from '../components/Avatar';
+import { CharacterPicker } from '../components/CharacterPicker';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
@@ -99,7 +100,20 @@ const BADGE_DEFINITIONS: Badge[] = [
 ];
 
 export const ProfileScreen: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateCharacter } = useAuth();
+  const [editingCharacter, setEditingCharacter] = useState(false);
+  const [savingCharacter, setSavingCharacter] = useState(false);
+  const selectCharacter = async (character: string) => {
+    setSavingCharacter(true);
+    try {
+      await updateCharacter(character);
+      setEditingCharacter(false);
+    } catch {
+      Alert.alert('エラー', 'キャラクターを保存できませんでした。');
+    } finally {
+      setSavingCharacter(false);
+    }
+  };
   const { colors } = useTheme();
   const [stats, setStats] = useState<LearningStats | null>(null);
   const [badges, setBadges] = useState<Badge[]>([]);
@@ -247,6 +261,20 @@ export const ProfileScreen: React.FC = () => {
           <Text style={[styles.userName, { color: colors.primary[800] }]}>
             {user?.name || 'ユーザー'}
           </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityState={{ expanded: editingCharacter }}
+            disabled={savingCharacter}
+            onPress={() => setEditingCharacter((open) => !open)}
+            style={{ padding: 12 }}
+          >
+            <Text style={{ color: colors.primary[800] }}>
+              {editingCharacter ? '閉じる' : 'キャラクターを変更'}
+            </Text>
+          </TouchableOpacity>
+          {editingCharacter && (
+            <CharacterPicker selected={user?.character} onSelect={selectCharacter} disabled={savingCharacter} />
+          )}
           <TouchableOpacity
             style={styles.levelContainer}
             onPress={handleLevelChange}

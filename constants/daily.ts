@@ -26,3 +26,7 @@ export interface DailyProgress {
 
 export const isDayDone = ({ answers }: Pick<DailyProgress, 'answers'>): boolean =>
   DAILY_STEPS.every(({ kind }) => answers[kind].length >= QUESTIONS_PER_STEP);
+
+/** 例: レベル1・1日目。2周目からは「2周目・」がつく。 */
+export const dayLabel = ({ level, day, round }: Pick<DailyProgress, 'level' | 'day' | 'round'>): string =>
+  `${round > 1 ? `${round}周目・` : ''}レベル${level + 1}・${day + 1}日目`;

@@ -1,18 +1,20 @@
 import React, { useCallback, useState } from 'react';
-import { AppState, Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
+import { Companion } from '../components/Companion';
 import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, dayLabel, QUESTIONS_PER_STEP } from '../constants/daily';
 import { findHaru } from '../constants/haru';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { DAILY_UNITS } from '../data/dailyItems';
 import { phraseOfTheDay } from '../data/dailyPhrases';
 import { dailyLevel } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
@@ -20,6 +22,7 @@ import { msUntilMidnight } from '../utils/localDate';
 
 const WALK = require('../assets/haru/walk.png');
 const JUMP = require('../assets/haru/jump.png');
+const HARU_SIZE = 88;
 /** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
 const HARU_INK = '#493D38';
 
@@ -31,7 +34,7 @@ interface HomeScreenProps {
 }
 
 interface HomeData {
-  answers: DailyProgress['answers'];
+  daily: DailyProgress;
   streak: number;
   reviewCount: number;
   phrase: ReturnType<typeof phraseOfTheDay>;
@@ -44,7 +47,7 @@ const loadHome = async (level: number): Promise<HomeData> => {
     storageService.getQuizResults(),
   ]);
   const toReview = new Set(results.flatMap((r) => r.incorrectAnswers.map((id) => `${r.category}:${id}`)));
-  return { answers: daily.answers, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
+  return { daily, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenReview, onOpenThemes, onOpenProfile }) => {
@@ -84,8 +87,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
     );
   }
 
-  const { answers, streak, reviewCount, phrase } = data;
-  const solved = (kind: DailyKind) => answers[kind].length;
+  const { daily, streak, reviewCount, phrase } = data;
+  const solved = (kind: DailyKind) => daily.answers[kind].length;
   const current = DAILY_STEPS.find((s) => solved(s.kind) < QUESTIONS_PER_STEP)?.kind;
   const total = DAILY_STEPS.length * QUESTIONS_PER_STEP;
   const remaining = DAILY_STEPS.reduce((sum, s) => sum - solved(s.kind), total);
@@ -124,6 +127,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
           <Text style={[styles.title, ink]} accessibilityRole="header">今日の問題</Text>
           <Text style={[styles.titleNote, sub]}>
             {remaining > 0 ? `あと${remaining}問でおしまい` : 'ぜんぶできた！'}
+          </Text>
+          <Text style={[styles.theme, sub]}>
+            {dayLabel(daily)}　<Text style={[styles.themeTitle, ink]}>{DAILY_UNITS[daily.level][daily.day].title}</Text>
           </Text>
         </View>
 
@@ -169,7 +175,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
                   )}
                 </View>
                 {isDone && <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>}
-                {isCurrent && <Image source={findHaru(user?.character)?.image ?? WALK} style={styles.haru} />}
+                {isCurrent && (
+                  <View style={styles.haru}>
+                    <Companion
+                      character={user?.character}
+                      size={HARU_SIZE}
+                      pose={findHaru(user?.character)?.image ?? WALK}
+                    />
+                  </View>
+                )}
               </View>
               {isCurrent && (
                 <View style={styles.start}>
@@ -186,7 +200,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
 
         {remaining === 0 && (
           <View style={[styles.card, styles.currentCard, haruPanel, styles.stepRow]}>
-            <Image source={JUMP} style={styles.haru} />
+            <View style={styles.haru}>
+              <Companion character={user?.character} size={HARU_SIZE} pose={JUMP} />
+            </View>
             <View style={styles.flex}>
               <Text style={[styles.stepTitle, styles.onHaru]}>今日もおつかれさま！</Text>
               <Text style={[styles.stepNote, styles.onHaru]}>また明日、いっしょに。</Text>
@@ -267,6 +283,8 @@ const styles = StyleSheet.create({
   streakText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
   title: { fontSize: 26, fontWeight: '700' },
+  theme: { width: '100%', fontSize: 15, lineHeight: 22 },
+  themeTitle: { fontWeight: '700' },
   titleNote: { fontSize: TYPOGRAPHY.fontSize.base },
   card: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1 },
   currentCard: { padding: SPACING.md, borderWidth: 2 },
@@ -278,7 +296,7 @@ const styles = StyleSheet.create({
   stepBar: { width: 84, marginTop: 8 },
   onHaru: { color: HARU_INK },
   doneText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
-  haru: { width: 88, height: 88, marginVertical: -SPACING.sm },
+  haru: { marginVertical: -SPACING.sm },
   start: { marginTop: 14 },
   phrase: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   phraseLabel: { fontSize: 13 },

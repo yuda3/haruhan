@@ -13,8 +13,9 @@ import {
   ScrollView,
 } from 'react-native';
 import { Button } from '../components/Button';
-import { HaruPicker } from '../components/HaruPicker';
-import { findHaru, HARU_POSES } from '../constants/haru';
+import { CharacterPicker } from '../components/CharacterPicker';
+import { Companion } from '../components/Companion';
+import { HARU_POSES } from '../constants/haru';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -80,7 +81,7 @@ export const LoginScreen: React.FC = () => {
             accessibilityLabel={BRAND.name}
           />
           <View style={styles.haruWindow}>
-            <Image source={(findHaru(selectedCharacter) ?? HARU_POSES[0]).image} style={styles.haru} />
+            <Companion character={selectedCharacter} size={160} />
           </View>
 
           <View style={styles.card}>
@@ -107,8 +108,8 @@ export const LoginScreen: React.FC = () => {
               )}
             </View>
 
-            <Text style={styles.label}>いっしょに学ぶハルをえらぶ</Text>
-            <HaruPicker selected={selectedCharacter} onSelect={setSelectedCharacter} />
+            <Text style={styles.label}>いっしょに学ぶなかまをえらぶ</Text>
+            <CharacterPicker selected={selectedCharacter} onSelect={setSelectedCharacter} />
           </View>
 
           <Button title="学習を始める" onPress={handleLogin} size="lg" fullWidth />
@@ -141,15 +142,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: SPACING.lg,
   },
-  // カードの上からハルが顔を出す
+  // カードの上からキャラクターが顔を出す
   haruWindow: {
     height: 136,
     alignItems: 'center',
     overflow: 'hidden',
-  },
-  haru: {
-    width: 160,
-    height: 160,
   },
   card: {
     padding: 20,

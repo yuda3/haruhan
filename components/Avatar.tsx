@@ -1,13 +1,12 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { findHaru, HARU_POSES } from '../constants/haru';
 import { useTheme } from '../contexts/ThemeContext';
+import { Companion } from './Companion';
 
-/** 選んだハル。以前のバージョンで動物の絵文字を選んだ人にはその絵文字を出す。 */
+/** 選んだキャラクターの丸いアイコン。 */
 export const Avatar: React.FC<{ character?: string; size: number }> = ({ character, size }) => {
   const { colors } = useTheme();
-  const isEmoji = !!character && character !== '👤' && !findHaru(character);
   return (
     <View
       style={[
@@ -15,14 +14,7 @@ export const Avatar: React.FC<{ character?: string; size: number }> = ({ charact
         { width: size, height: size, borderRadius: size / 2, borderColor: colors.sage[500] },
       ]}
     >
-      {isEmoji ? (
-        <Text style={{ fontSize: size * 0.5 }}>{character}</Text>
-      ) : (
-        <Image
-          source={(findHaru(character) ?? HARU_POSES[0]).image}
-          style={{ width: size * 0.84, height: size * 0.84 }}
-        />
-      )}
+      <Companion character={character} size={size * 0.84} />
     </View>
   );
 };
