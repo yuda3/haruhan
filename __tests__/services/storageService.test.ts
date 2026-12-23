@@ -113,7 +113,6 @@ describe('storageService', () => {
         currentStreak: 3,
         longestStreak: 5,
         lastStudyDate: yesterdayStr,
-        dailyGoal: 5,
         categoryStats: {
           basic: {
             quizzesTaken: 5,
@@ -166,7 +165,6 @@ describe('storageService', () => {
         currentStreak: 3,
         longestStreak: 5,
         lastStudyDate: today,
-        dailyGoal: 5,
         categoryStats: {},
       };
 
@@ -215,7 +213,6 @@ describe('storageService', () => {
         currentStreak: 7,
         longestStreak: 10,
         lastStudyDate: threeDaysAgoStr,
-        dailyGoal: 5,
         categoryStats: {},
       };
 
@@ -264,7 +261,6 @@ describe('storageService', () => {
         currentStreak: 9,
         longestStreak: 9,
         lastStudyDate: yesterdayStr,
-        dailyGoal: 5,
         categoryStats: {},
       };
 

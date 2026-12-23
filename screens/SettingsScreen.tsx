@@ -1,5 +1,5 @@
 import { BRAND } from '../constants/brand';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -13,7 +13,6 @@ import {
 } from 'react-native';
 import { Card } from '../components/Card';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
-import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
 
@@ -54,25 +53,7 @@ const SettingItem: React.FC<SettingItemProps> = ({
 );
 
 export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpenKisekae }) => {
-  const { user } = useAuth();
   const { colors, mode, toggleTheme } = useTheme();
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [dailyGoal, setDailyGoal] = useState(5);
-
-  useEffect(() => {
-    if (user) {
-      loadDailyGoal();
-    } else {
-      setDailyGoal(5);
-    }
-  }, [user]);
-
-  const loadDailyGoal = async () => {
-    const goal = await storageService.getDailyGoal();
-    setDailyGoal(goal);
-  };
-
   const handleClearData = () => {
     if (Platform.OS === 'web') {
       // Web環境での処理
@@ -142,85 +123,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
     }
   };
 
-  const handleDailyGoalChange = () => {
-    Alert.alert(
-      '일일 목표 / 1日の目標',
-      '하루에 완료하고 싶은 퀴즈 수를 선택하세요\n\n1日に完了したいクイズの数を選択してください',
-      [
-        {
-          text: '3개 / 3個',
-          onPress: () => updateGoal(3),
-        },
-        {
-          text: '5개 / 5個',
-          onPress: () => updateGoal(5),
-        },
-        {
-          text: '10개 / 10個',
-          onPress: () => updateGoal(10),
-        },
-        {
-          text: '더보기 / さらに表示',
-          onPress: showMoreGoalOptions,
-          },
-        {
-          text: '취소 / キャンセル',
-          style: 'cancel',
-        },
-      ]
-    );
-  };
-
-  const showMoreGoalOptions = () => {
-    Alert.alert(
-      '일일 목표 / 1日の目標',
-      '하루에 완료하고 싶은 퀴즈 수를 선택하세요\n\n1日に完了したいクイズの数を選択してください',
-      [
-        {
-          text: '15개 / 15個',
-          onPress: () => updateGoal(15),
-        },
-        {
-          text: '20개 / 20個',
-          onPress: () => updateGoal(20),
-        },
-        {
-          text: '돌아가기 / 戻る',
-          onPress: handleDailyGoalChange,
-        },
-        {
-          text: '취소 / キャンセル',
-          style: 'cancel',
-        },
-      ]
-    );
-  };
-
-  const updateGoal = async (goal: number) => {
-    try {
-      await storageService.updateDailyGoal(goal);
-      setDailyGoal(goal);
-      if (Platform.OS === 'web') {
-        window.alert(`성공 / 成功\n\n일일 목표를 ${goal}개로 설정했습니다.\n\n1日の目標を${goal}個に設定しました。`);
-      } else {
-        Alert.alert(
-          '성공 / 成功',
-          `일일 목표를 ${goal}개로 설정했습니다.\n\n1日の目標を${goal}個に設定しました。`
-        );
-      }
-    } catch (error) {
-      console.error('Error updating daily goal:', error);
-      if (Platform.OS === 'web') {
-        window.alert('오류 / エラー\n\n목표 설정에 실패했습니다.\n\n目標の設定に失敗しました。');
-      } else {
-        Alert.alert(
-          '오류 / エラー',
-          '목표 설정에 실패했습니다.\n\n目標の設定に失敗しました。'
-        );
-      }
-    }
-  };
-
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background.ivory }]}>
       <ScrollView
@@ -255,64 +157,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
                 onValueChange={toggleTheme}
                 trackColor={{ false: colors.primary[200], true: colors.sage[400] }}
                 thumbColor={mode === 'dark' ? colors.sage[600] : colors.primary[100]}
-              />
-            }
-          />
-        </View>
-
-        {/* Learning Goal Section */}
-        <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>学習目標</Text>
-          <SettingItem
-            icon="🎯"
-            titleJa="1日の目標"
-            titleKo="일일 목표"
-            colors={colors}
-            onPress={handleDailyGoalChange}
-            rightElement={
-              <View style={styles.goalValueContainer}>
-                <Text style={[styles.goalValue, { color: colors.sage[600] }]}>
-                  {dailyGoal}個
-                </Text>
-                <Text style={[styles.settingArrow, { color: colors.primary[400] }]}>›</Text>
-              </View>
-            }
-          />
-        </View>
-
-        {/* Notifications Section */}
-        <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>通知</Text>
-          <SettingItem
-            icon="🔔"
-            titleJa="通知を有効にする"
-            titleKo="알림 활성화"
-            colors={colors}
-            rightElement={
-              <Switch
-                value={notificationsEnabled}
-                onValueChange={setNotificationsEnabled}
-                trackColor={{ false: colors.primary[200], true: colors.sage[400] }}
-                thumbColor={notificationsEnabled ? colors.sage[600] : colors.primary[100]}
-              />
-            }
-          />
-        </View>
-
-        {/* Sound Section */}
-        <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>サウンド</Text>
-          <SettingItem
-            icon="🔊"
-            titleJa="サウンドを有効にする"
-            titleKo="사운드 활성화"
-            colors={colors}
-            rightElement={
-              <Switch
-                value={soundEnabled}
-                onValueChange={setSoundEnabled}
-                trackColor={{ false: colors.primary[200], true: colors.sage[400] }}
-                thumbColor={soundEnabled ? colors.sage[600] : colors.primary[100]}
               />
             }
           />
@@ -418,15 +262,6 @@ const styles = StyleSheet.create({
   settingArrow: {
     fontSize: 24,
     marginLeft: SPACING.sm,
-  },
-  goalValueContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.xs,
-  },
-  goalValue: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    fontWeight: '700',
   },
   versionText: {
     textAlign: 'center',

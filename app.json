@@ -14,9 +14,6 @@
       "bundleIdentifier": "com.letslearnkorean.app",
       "buildNumber": "2",
       "infoPlist": {
-        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized learning content and improve your experience.",
-        "NSPhotoLibraryUsageDescription": "We need access to your photo library to allow you to upload profile pictures.",
-        "NSCameraUsageDescription": "We need access to your camera to allow you to take profile pictures.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
