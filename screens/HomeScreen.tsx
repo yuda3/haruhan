@@ -5,14 +5,16 @@ import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
+import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { DAILY_STEPS, DailyKind } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
 import { findHaru } from '../constants/haru';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { phraseOfTheDay } from '../data/dailyPhrases';
+import { dailyLevel } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
 import { msUntilMidnight } from '../utils/localDate';
 
@@ -29,20 +31,20 @@ interface HomeScreenProps {
 }
 
 interface HomeData {
-  done: DailyKind[];
+  answers: DailyProgress['answers'];
   streak: number;
   reviewCount: number;
   phrase: ReturnType<typeof phraseOfTheDay>;
 }
 
-const loadHome = async (): Promise<HomeData> => {
-  const [done, stats, results] = await Promise.all([
-    storageService.getDailyDone(),
+const loadHome = async (level: number): Promise<HomeData> => {
+  const [daily, stats, results] = await Promise.all([
+    storageService.getDaily(level),
     storageService.getLearningStats(),
     storageService.getQuizResults(),
   ]);
   const toReview = new Set(results.flatMap((r) => r.incorrectAnswers.map((id) => `${r.category}:${id}`)));
-  return { done, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
+  return { answers: daily.answers, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenReview, onOpenThemes, onOpenProfile }) => {
@@ -58,7 +60,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
       const refresh = async () => {
         clearTimeout(midnight);
         midnight = setTimeout(refresh, msUntilMidnight());
-        const next = await loadHome();
+        const next = await loadHome(dailyLevel(user?.level));
         if (active) setData(next);
       };
       refresh();
@@ -70,7 +72,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
         clearTimeout(midnight);
         appState.remove();
       };
-    }, [user?.id])
+    }, [user?.id, user?.level])
   );
 
   const safeArea = [styles.safeArea, { backgroundColor: colors.background.ivory }];
@@ -82,9 +84,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
     );
   }
 
-  const { done, streak, reviewCount, phrase } = data;
-  const remaining = DAILY_STEPS.filter((s) => !done.includes(s.kind));
-  const current = remaining[0]?.kind;
+  const { answers, streak, reviewCount, phrase } = data;
+  const solved = (kind: DailyKind) => answers[kind].length;
+  const current = DAILY_STEPS.find((s) => solved(s.kind) < QUESTIONS_PER_STEP)?.kind;
+  const total = DAILY_STEPS.length * QUESTIONS_PER_STEP;
+  const remaining = DAILY_STEPS.reduce((sum, s) => sum - solved(s.kind), total);
   const ink = { color: colors.primary[800] };
   const sub = { color: colors.primary[600] };
   const panel = {
@@ -117,14 +121,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
         </View>
 
         <View style={styles.titleRow}>
-          <Text style={[styles.title, ink]} accessibilityRole="header">今日の3問</Text>
+          <Text style={[styles.title, ink]} accessibilityRole="header">今日の問題</Text>
           <Text style={[styles.titleNote, sub]}>
-            {remaining.length > 0 ? `あと${remaining.length}問でおしまい` : 'ぜんぶできた！'}
+            {remaining > 0 ? `あと${remaining}問でおしまい` : 'ぜんぶできた！'}
           </Text>
         </View>
 
         {DAILY_STEPS.map((step, index) => {
-          const isDone = done.includes(step.kind);
+          const isDone = solved(step.kind) >= QUESTIONS_PER_STEP;
           const isCurrent = step.kind === current;
           return (
             <View
@@ -153,7 +157,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
                 </View>
                 <View style={styles.flex}>
                   <Text style={[styles.stepTitle, isCurrent ? styles.onHaru : ink]}>{step.title}</Text>
-                  <Text style={[styles.stepNote, isCurrent ? styles.onHaru : sub]}>{step.description}</Text>
+                  <Text style={[styles.stepNote, isCurrent ? styles.onHaru : sub]}>
+                    {isCurrent && solved(step.kind) > 0
+                      ? `${solved(step.kind)} / ${QUESTIONS_PER_STEP}問`
+                      : `${QUESTIONS_PER_STEP}問・${step.description}`}
+                  </Text>
+                  {isCurrent && solved(step.kind) > 0 && (
+                    <View style={styles.stepBar}>
+                      <StepBar value={solved(step.kind)} total={QUESTIONS_PER_STEP} track="#FFFFFF" />
+                    </View>
+                  )}
                 </View>
                 {isDone && <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>}
                 {isCurrent && <Image source={findHaru(user?.character)?.image ?? WALK} style={styles.haru} />}
@@ -161,7 +174,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
               {isCurrent && (
                 <View style={styles.start}>
                   <Button
-                    title={done.length > 0 ? '学習をつづける' : '学習を始める'}
+                    title={remaining < total ? '学習をつづける' : '学習を始める'}
                     onPress={() => onStartDaily(step.kind)}
                     fullWidth
                   />
@@ -171,7 +184,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
           );
         })}
 
-        {remaining.length === 0 && (
+        {remaining === 0 && (
           <View style={[styles.card, styles.currentCard, haruPanel, styles.stepRow]}>
             <Image source={JUMP} style={styles.haru} />
             <View style={styles.flex}>
@@ -194,7 +207,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
           <Tile
             icon="book"
             title="復習"
-            note={reviewCount > 0 ? `${reviewCount}問` : 'まだありません'}
+            note={`${reviewCount}問`}
             background={colors.mint[100]}
             color={colors.primary[800]}
             onPress={onOpenReview}
@@ -262,6 +275,7 @@ const styles = StyleSheet.create({
   numberText: { fontSize: TYPOGRAPHY.fontSize.lg, fontWeight: '700' },
   stepTitle: { fontSize: TYPOGRAPHY.fontSize.lg, fontWeight: '700' },
   stepNote: { fontSize: TYPOGRAPHY.fontSize.sm, marginTop: 2 },
+  stepBar: { width: 84, marginTop: 8 },
   onHaru: { color: HARU_INK },
   doneText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
   haru: { width: 88, height: 88, marginVertical: -SPACING.sm },

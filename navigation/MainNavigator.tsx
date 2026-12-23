@@ -1,9 +1,11 @@
 import React from 'react';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { Icon } from '../components/Icon';
 import { HomeScreen } from '../screens/HomeScreen';
+import { DailyQuizScreen } from '../screens/DailyQuizScreen';
 import { ThemeScreen } from '../screens/ThemeScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
@@ -12,6 +14,7 @@ import { KisekaeScreen } from '../screens/KisekaeScreen';
 import { QuizSetupScreen } from '../screens/QuizSetupScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { ResultScreen } from '../screens/ResultScreen';
+import { DailyKind } from '../constants/daily';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { getRandomQuizzes, getQuizzesByCategory, getQuizzesByIds } from '../data/quizzes';
@@ -22,6 +25,7 @@ import { storageService } from '../services/storageService';
 type HomeStackParamList = {
   HomeMain: undefined;
   Themes: undefined;
+  DailyQuiz: { kind: DailyKind };
   QuizSetup: { category?: QuizCategory };
   Quiz: undefined;
   Result: undefined;
@@ -148,12 +152,16 @@ function HomeStack() {
       <Stack.Screen name="HomeMain">
         {(props) => (
           <HomeScreen
-            // TODO: 3種類の問題ができたら、ここから始める（ロードマップ 出荷基準 4）
-            onStartDaily={() => Alert.alert('準備中', '「今日の3問」はもうすぐ始まります。')}
+            onStartDaily={(kind) => props.navigation.navigate('DailyQuiz', { kind })}
             onOpenReview={() => props.navigation.getParent()?.navigate('PracticeTab')}
             onOpenThemes={() => props.navigation.navigate('Themes')}
             onOpenProfile={() => props.navigation.getParent()?.navigate('ProfileTab')}
           />
+        )}
+      </Stack.Screen>
+      <Stack.Screen name="DailyQuiz">
+        {(props: NativeStackScreenProps<HomeStackParamList, 'DailyQuiz'>) => (
+          <DailyQuizScreen kind={props.route.params.kind} onClose={() => props.navigation.goBack()} />
         )}
       </Stack.Screen>
       <Stack.Screen name="Themes">
@@ -431,18 +439,20 @@ export function MainNavigator() {
   const { colors } = useTheme();
   const { user } = useAuth();
 
+  const tabBarStyle = {
+    backgroundColor: colors.background.ivory,
+    borderTopColor: colors.primary[200],
+    borderTopWidth: 1,
+    paddingBottom: Platform.OS === 'ios' ? 20 : 8,
+    paddingTop: 8,
+    height: Platform.OS === 'ios' ? 88 : 68,
+  } as const;
+
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors.background.ivory,
-          borderTopColor: colors.primary[200],
-          borderTopWidth: 1,
-          paddingBottom: Platform.OS === 'ios' ? 20 : 8,
-          paddingTop: 8,
-          height: Platform.OS === 'ios' ? 88 : 68,
-        },
+        tabBarStyle,
         tabBarActiveTintColor: colors.sage[600],
         tabBarInactiveTintColor: colors.primary[600],
         tabBarLabelStyle: {
@@ -454,10 +464,12 @@ export function MainNavigator() {
       <Tab.Screen
         name="HomeTab"
         component={HomeStack}
-        options={{
+        options={({ route }) => ({
           tabBarLabel: 'ホーム',
           tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
-        }}
+          // 問題を解いている間はタブを隠す
+          tabBarStyle: getFocusedRouteNameFromRoute(route) === 'DailyQuiz' ? { display: 'none' } : tabBarStyle,
+        })}
       />
       <Tab.Screen
         name="PracticeTab"

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { User, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
+import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
-import { DailyKind } from '../constants/daily';
+import { DailyProgress } from '../constants/daily';
 import { daysBetween, localDate } from '../utils/localDate';
 
 const KEYS = {
@@ -148,7 +148,10 @@ export const storageService = {
     }
   },
 
-  async updateLearningStats(result: QuizResult): Promise<void> {
+  async updateLearningStats(
+    // 「今日の問題」にはカテゴリがない
+    result: Pick<QuizResult, 'score' | 'totalQuestions' | 'correctAnswers'> & { category?: QuizCategory }
+  ): Promise<void> {
     try {
       const stats = await this.getLearningStats();
       const today = localDate();
@@ -163,13 +166,9 @@ export const storageService = {
           longestStreak: 1,
           lastStudyDate: today,
           dailyGoal: 5, // デフォルト値
-          categoryStats: {
-            [result.category]: {
-              quizzesTaken: 1,
-              averageScore: result.score,
-              bestScore: result.score,
-            },
-          },
+          categoryStats: result.category
+            ? { [result.category]: { quizzesTaken: 1, averageScore: result.score, bestScore: result.score } }
+            : {},
         };
         await this.saveLearningStats(newStats);
         return;
@@ -191,7 +190,7 @@ export const storageService = {
         newStreak = 1;
       }
 
-      const categoryStats = stats.categoryStats[result.category];
+      const categoryStats = result.category && stats.categoryStats[result.category];
       const updatedCategoryStats = categoryStats
         ? {
             quizzesTaken: categoryStats.quizzesTaken + 1,
@@ -216,7 +215,7 @@ export const storageService = {
         dailyGoal: stats.dailyGoal || 5, // 既存の目標値を維持、なければデフォルト5
         categoryStats: {
           ...stats.categoryStats,
-          [result.category]: updatedCategoryStats,
+          ...(result.category && { [result.category]: updatedCategoryStats }),
         },
       };
 
@@ -256,24 +255,24 @@ export const storageService = {
     return parseAppearance(await AsyncStorage.getItem(KEYS.APPEARANCE));
   },
 
-  // 今日の3問。日付が変わったら空に戻る
-  async getDailyDone(): Promise<DailyKind[]> {
+  // 今日の問題。日付が変わったら新しく始める
+  async getDaily(level: number): Promise<DailyProgress> {
+    const fresh: DailyProgress = { date: localDate(), level, answers: { order: [], listening: [], grammar: [] } };
     try {
       const userId = await this.getCurrentUserId();
       const raw = userId && (await AsyncStorage.getItem(KEYS.DAILY(userId)));
       const saved = raw ? JSON.parse(raw) : null;
-      return saved?.date === localDate() ? saved.done : [];
+      return saved?.date === fresh.date && saved.answers ? saved : fresh;
     } catch (error) {
       console.error('Error getting daily progress:', error);
-      return [];
+      return fresh;
     }
   },
 
-  async completeDaily(kind: DailyKind): Promise<void> {
+  async saveDaily(progress: DailyProgress): Promise<void> {
     const userId = await this.getCurrentUserId();
     if (!userId) throw new Error('No current user ID found');
-    const done = [...new Set([...(await this.getDailyDone()), kind])];
-    await AsyncStorage.setItem(KEYS.DAILY(userId), JSON.stringify({ date: localDate(), done }));
+    await AsyncStorage.setItem(KEYS.DAILY(userId), JSON.stringify(progress));
   },
 
   // 起動アニメーション（最初の1回だけ見せる）

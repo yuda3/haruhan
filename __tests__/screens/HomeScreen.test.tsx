@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AuthProvider } from '../../contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
 import { HomeScreen } from '../../screens/HomeScreen';
+import { DailyKind } from '../../constants/daily';
 import { storageService } from '../../services/storageService';
 
 jest.mock('@react-navigation/native', () => ({
@@ -16,6 +17,10 @@ const actions = {
   onOpenReview: jest.fn(),
   onOpenThemes: jest.fn(),
   onOpenProfile: jest.fn(),
+};
+const solve = async (kind: DailyKind, count = 3) => {
+  const daily = await storageService.getDaily(0);
+  await storageService.saveDaily({ ...daily, answers: { ...daily.answers, [kind]: Array(count).fill(true) } });
 };
 const open = async () => {
   const screen = render(<AuthProvider><ThemeProvider><HomeScreen {...actions} /></ThemeProvider></AuthProvider>);
@@ -38,29 +43,38 @@ describe('HomeScreen', () => {
 
   it('はじめは1問目から始める', async () => {
     const screen = await open();
-    expect(screen.getByText('あと3問でおしまい')).toBeTruthy();
+    expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
     fireEvent.press(screen.getByText('学習を始める'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('order');
-    expect(screen.getByText('まだありません')).toBeTruthy();
+    expect(screen.getByText('0問')).toBeTruthy();
   });
 
   it('解いた問題に印をつけ、次の問題へ進む', async () => {
-    await storageService.completeDaily('order');
+    await solve('order');
     const screen = await open();
     expect(within(screen.getByTestId('step-order')).getByText('できた！')).toBeTruthy();
     fireEvent.press(within(screen.getByTestId('step-listening')).getByText('学習をつづける'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
   });
 
-  it('3問終わればおしまい。0時を過ぎると新しい3問になる', async () => {
-    await storageService.completeDaily('order');
-    await storageService.completeDaily('listening');
-    await storageService.completeDaily('grammar');
+  it('1問だけ解いてやめても、続きから始められる', async () => {
+    await solve('order', 1);
+    const screen = await open();
+    expect(screen.getByText('あと8問でおしまい')).toBeTruthy();
+    expect(screen.getByText('1 / 3問')).toBeTruthy();
+    fireEvent.press(screen.getByText('学習をつづける'));
+    expect(actions.onStartDaily).toHaveBeenCalledWith('order');
+  });
+
+  it('3種類終わればおしまい。0時を過ぎると新しい問題になる', async () => {
+    await solve('order');
+    await solve('listening');
+    await solve('grammar');
     const screen = await open();
     expect(screen.getByText('今日もおつかれさま！')).toBeTruthy();
     expect(screen.queryByText('学習をつづける')).toBeNull();
     await act(async () => { await jest.advanceTimersByTimeAsync(11 * 60 * 1000); });
-    expect(screen.getByText('あと3問でおしまい')).toBeTruthy();
+    expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
   });
 
   it('連続日数は昨日まで続いていれば出し、途切れたら出さない', async () => {
