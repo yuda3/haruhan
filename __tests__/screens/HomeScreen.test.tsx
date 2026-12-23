@@ -45,25 +45,25 @@ describe('HomeScreen', () => {
     const screen = await open();
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
     fireEvent.press(screen.getByText('学習を始める'));
-    expect(actions.onStartDaily).toHaveBeenCalledWith('order');
+    expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
     expect(screen.getByText('0問')).toBeTruthy();
   });
 
   it('解いた問題に印をつけ、次の問題へ進む', async () => {
-    await solve('order');
+    await solve('listening');
     const screen = await open();
-    expect(within(screen.getByTestId('step-order')).getByText('できた！')).toBeTruthy();
-    fireEvent.press(within(screen.getByTestId('step-listening')).getByText('学習をつづける'));
-    expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
+    expect(within(screen.getByTestId('step-listening')).getByText('できた！')).toBeTruthy();
+    fireEvent.press(within(screen.getByTestId('step-grammar')).getByText('学習をつづける'));
+    expect(actions.onStartDaily).toHaveBeenCalledWith('grammar');
   });
 
   it('1問だけ解いてやめても、続きから始められる', async () => {
-    await solve('order', 1);
+    await solve('listening', 1);
     const screen = await open();
     expect(screen.getByText('あと8問でおしまい')).toBeTruthy();
     expect(screen.getByText('1 / 3問')).toBeTruthy();
     fireEvent.press(screen.getByText('学習をつづける'));
-    expect(actions.onStartDaily).toHaveBeenCalledWith('order');
+    expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
   });
 
   it('3種類終わればおしまい。0時を過ぎると新しい問題になる', async () => {

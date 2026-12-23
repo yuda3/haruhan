@@ -14,14 +14,15 @@ import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { DailyQuestion, dailyLevel, getDailyQuestions } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
+import { localDate } from '../utils/localDate';
 
 const JUMP = require('../assets/haru/jump.png');
 const HEART = require('../assets/haru/heart.png');
 
-const INSTRUCTIONS: Record<DailyKind, string> = {
-  order: '日本語に合うように、ならべよう',
-  listening: '聞こえた言葉の意味は？',
-  grammar: '空いているところに入る言葉は？',
+const instructionFor = (q: DailyQuestion): string => {
+  if (q.kind === 'order') return '日本語に合うように、ならべよう';
+  if (q.kind === 'grammar') return '空いているところに入る言葉は？';
+  return q.isReply ? '聞こえた言葉に合う返事は？' : '聞こえた言葉の意味は？';
 };
 
 const say = (text: string, rate: number) => {
@@ -58,7 +59,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   }, []);
 
   const background = { backgroundColor: colors.background.ivory };
-  const question = progress && getDailyQuestions(kind, progress.level, progress.date)[index];
+  const question = progress && getDailyQuestions(kind, progress.level, progress.day)[index];
   if (!question) {
     return (
       <View style={[styles.screen, background]}>
@@ -75,7 +76,8 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   const check = async () => {
     const correct = question.kind === 'order' ? question.accepted.includes(response) : response === question.answer;
     const answers = [...progress.answers[kind], correct];
-    const next = { ...progress, answers: { ...progress.answers, [kind]: answers } };
+    // 0時をまたいで終えたら、終えた日を今日として数える
+    const next = { ...progress, date: localDate(), answers: { ...progress.answers, [kind]: answers } };
     setResult(correct ? 'correct' : 'wrong');
     setProgress(next);
     try {
@@ -230,6 +232,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   const answerKo = question.kind === 'order' ? (correct ? response : question.accepted[0]) : question.ko;
   const others = question.kind === 'order' ? question.accepted.filter((a) => a !== answerKo) : [];
   const note = others.length > 0 ? `「${others.join('」「')}」の順でも正解です。` : question.note;
+  const reply = question.kind === 'listening' && question.isReply ? question.answer : null;
   const tone = correct ? colors.mint : colors.coral;
 
   return (
@@ -246,7 +249,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
 
       <ScrollView key={question.id} style={styles.flex} contentContainerStyle={styles.content}>
         <Text style={[styles.kind, { color: colors.coral[700] }]}>{step.title}</Text>
-        <Text style={[styles.instruction, ink]} accessibilityRole="header">{INSTRUCTIONS[kind]}</Text>
+        <Text style={[styles.instruction, ink]} accessibilityRole="header">{instructionFor(question)}</Text>
         {body(question)}
       </ScrollView>
 
@@ -268,6 +271,15 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
               </View>
               <SpeechButton text={answerKo} size="lg" soft />
             </View>
+            {reply && (
+              <View style={[styles.answer, { backgroundColor: card.backgroundColor }]}>
+                <View style={styles.flex}>
+                  <Text style={[styles.answerJa, sub]}>合う返事</Text>
+                  <Text style={[styles.answerKo, ink]}>{reply}</Text>
+                </View>
+                <SpeechButton text={reply} size="lg" soft />
+              </View>
+            )}
             {note && <Text style={[styles.note, ink]}>{note}</Text>}
           </ScrollView>
           <Button title={index + 1 === QUESTIONS_PER_STEP ? 'おわる' : 'つぎへ'} onPress={goNext} fullWidth />

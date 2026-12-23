@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
-import { DailyProgress } from '../constants/daily';
+import { DailyProgress, isDayDone } from '../constants/daily';
+import { DAILY_UNITS, DAYS_PER_LEVEL } from '../data/dailyItems';
 import { daysBetween, localDate } from '../utils/localDate';
 
 const KEYS = {
@@ -255,14 +256,23 @@ export const storageService = {
     return parseAppearance(await AsyncStorage.getItem(KEYS.APPEARANCE));
   },
 
-  // 今日の問題。日付が変わったら新しく始める
-  async getDaily(level: number): Promise<DailyProgress> {
-    const fresh: DailyProgress = { date: localDate(), level, answers: { order: [], listening: [], grammar: [] } };
+  // 今日の問題。1日分を終えた次の日に、次の日の分へ進む。休んだり途中でやめたりした日は、同じところから
+  async getDaily(startLevel: number): Promise<DailyProgress> {
+    const date = localDate();
+    const answers: DailyProgress['answers'] = { order: [], listening: [], grammar: [] };
+    const fresh: DailyProgress = { date, level: startLevel, day: 0, round: 1, answers };
     try {
       const userId = await this.getCurrentUserId();
       const raw = userId && (await AsyncStorage.getItem(KEYS.DAILY(userId)));
-      const saved = raw ? JSON.parse(raw) : null;
-      return saved?.date === fresh.date && saved.answers ? saved : fresh;
+      const saved: DailyProgress | null = raw ? JSON.parse(raw) : null;
+      // day がないのは、日付で問題を決めていたころの記録
+      if (typeof saved?.day !== 'number') return fresh;
+      if (saved.date === date || !isDayDone(saved)) return { ...saved, date };
+
+      const { level, day, round } = saved;
+      if (day + 1 < DAYS_PER_LEVEL) return { date, level, day: day + 1, round, answers };
+      if (level + 1 < DAILY_UNITS.length) return { date, level: level + 1, day: 0, round, answers };
+      return { date, level: 0, day: 0, round: round + 1, answers };
     } catch (error) {
       console.error('Error getting daily progress:', error);
       return fresh;

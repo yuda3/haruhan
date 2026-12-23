@@ -1,6 +1,5 @@
 import { DailyKind, QUESTIONS_PER_STEP } from '../constants/daily';
 import { UserLevel } from '../types';
-import { daysBetween } from '../utils/localDate';
 import { GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from './dailyItems';
 
 interface Base {
@@ -13,10 +12,12 @@ interface Base {
 
 export type DailyQuestion =
   | (Base & { kind: 'order'; accepted: string[] })
-  | (Base & { kind: 'listening'; ko: string; answer: string })
+  /** isReply なら、意味ではなく合う返事（韓国語）を選ぶ。 */
+  | (Base & { kind: 'listening'; ko: string; answer: string; isReply: boolean })
   | (Base & { kind: 'grammar'; ko: string; answer: string; before: string; after: string; hint?: string });
 
 const LEVELS: UserLevel[] = ['beginner', 'intermediate', 'advanced'];
+/** コースを始めるレベル。始めたあとは、7日ごとに自動で上がる。 */
 export const dailyLevel = (level?: UserLevel): number => Math.max(LEVELS.indexOf(level ?? 'beginner'), 0);
 
 /** 同じ seed なら同じ順。アプリを開き直しても選択肢が動かないようにする。 */
@@ -32,38 +33,27 @@ const shuffle = <T>(items: T[], seed: string): T[] => {
   return out;
 };
 
-/** 毎日3問ずつ進み、最後まで行くと最初に戻る。 */
-const pick = <T>(items: T[], date: string): T[] => {
-  const start = daysBetween('2026-01-01', date) * QUESTIONS_PER_STEP;
-  return Array.from({ length: QUESTIONS_PER_STEP }, (_, i) => items[(start + i) % items.length]);
-};
+/** day（0〜6）日目の3問。 */
+const pick = <T>(items: T[], day: number): T[] => items.slice(day * QUESTIONS_PER_STEP, (day + 1) * QUESTIONS_PER_STEP);
 
-export const getDailyQuestions = (kind: DailyKind, level: number, date: string): DailyQuestion[] => {
+export const getDailyQuestions = (kind: DailyKind, level: number, day: number): DailyQuestion[] => {
   if (kind === 'order') {
-    return pick(ORDER_ITEMS[level], date).map(({ id, ja, words, alt = [], decoy }) => {
+    return pick(ORDER_ITEMS[level], day).map(({ id, ja, words, alt = [], decoy }) => {
       const accepted = [words.join(' '), ...alt];
       const blocks = decoy ? [...words, decoy] : words;
       // はじめから正解の順に並ばないようにする
-      let choices = shuffle(blocks, id + date);
-      for (let n = 0; accepted.includes(choices.join(' ')); n++) choices = shuffle(blocks, id + date + n);
+      let choices = shuffle(blocks, id);
+      for (let n = 0; accepted.includes(choices.join(' ')); n++) choices = shuffle(blocks, id + n);
       return { kind, id, ja, accepted, choices };
     });
   }
   if (kind === 'listening') {
-    const items = LISTENING_ITEMS[level];
-    return pick(items, date).map((item) => {
-      const others = shuffle(items.filter((i) => i.id !== item.id), item.id + date).slice(0, 2);
-      return {
-        kind,
-        id: item.id,
-        ko: item.ko,
-        ja: item.ja,
-        answer: item.ja,
-        choices: shuffle([item, ...others].map((i) => i.ja), date + item.id),
-      };
+    return pick(LISTENING_ITEMS[level], day).map(({ id, ko, ja, wrong = [], reply }) => {
+      const answer = reply?.answer ?? ja;
+      return { kind, id, ko, ja, answer, isReply: !!reply, choices: shuffle([answer, ...(reply?.wrong ?? wrong)], id) };
     });
   }
-  return pick(GRAMMAR_ITEMS[level], date).map(({ id, sentence, hint, answer, wrong, ja, note }) => {
+  return pick(GRAMMAR_ITEMS[level], day).map(({ id, sentence, hint, answer, wrong, ja, note }) => {
     const [before, after] = sentence.split('＿');
     return {
       kind,
@@ -75,7 +65,7 @@ export const getDailyQuestions = (kind: DailyKind, level: number, date: string):
       before,
       after,
       ko: before + answer + after,
-      choices: shuffle([answer, ...wrong], date + id),
+      choices: shuffle([answer, ...wrong], id),
     };
   });
 };

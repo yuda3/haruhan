@@ -8,7 +8,6 @@ import { ThemeProvider } from '../../contexts/ThemeContext';
 import { getDailyQuestions } from '../../data/dailyQuestions';
 import { DailyQuizScreen } from '../../screens/DailyQuizScreen';
 import { storageService } from '../../services/storageService';
-import { localDate } from '../../utils/localDate';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -18,7 +17,7 @@ jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 const onClose = jest.fn();
 const open = (kind: DailyKind) =>
   render(<AuthProvider><ThemeProvider><DailyQuizScreen kind={kind} onClose={onClose} /></ThemeProvider></AuthProvider>);
-const questions = (kind: DailyKind) => getDailyQuestions(kind, 0, localDate());
+const questions = (kind: DailyKind) => getDailyQuestions(kind, 0, 0);
 
 describe('DailyQuizScreen', () => {
   beforeEach(async () => {
@@ -46,7 +45,7 @@ describe('DailyQuizScreen', () => {
   it('並べかえ: 使わない言葉があることを伝え、入れたら不正解にする', async () => {
     await AsyncStorage.setItem('@user', JSON.stringify({ id: 'u1', name: '田中', createdAt: '2026-01-01' }));
     await storageService.saveDaily({ ...(await storageService.getDaily(2)) });
-    const [q] = getDailyQuestions('order', 2, localDate());
+    const [q] = getDailyQuestions('order', 2, 0);
     const screen = open('order');
     expect(await screen.findByText(/使わない言葉が1つあります/)).toBeTruthy();
     q.choices.forEach((_, i) => fireEvent.press(screen.getByTestId(`block-${i}`)));
@@ -68,6 +67,22 @@ describe('DailyQuizScreen', () => {
     expect(await screen.findByText('おしい！')).toBeTruthy();
     expect(screen.getByText(q.ko)).toBeTruthy();
     expect(screen.getByLabelText(`${q.answer} 正解`)).toBeTruthy();
+  });
+
+  it('聞きとり: 返事を選ぶ問題は、答えたあとに質問の意味も見せる', async () => {
+    const q = questions('listening')[2];
+    if (q.kind !== 'listening') throw new Error();
+    const daily = await storageService.getDaily(0);
+    await storageService.saveDaily({ ...daily, answers: { ...daily.answers, listening: [true, true] } });
+    const screen = open('listening');
+    expect(await screen.findByText('聞こえた言葉に合う返事は？')).toBeTruthy();
+    expect(screen.queryByText(q.ja)).toBeNull();
+    fireEvent.press(screen.getByLabelText(q.answer));
+    fireEvent.press(screen.getByText('答え合わせ'));
+    expect(await screen.findByText('せいかい！')).toBeTruthy();
+    expect(screen.getByText(q.ko)).toBeTruthy();
+    expect(screen.getByText(q.ja)).toBeTruthy();
+    expect(screen.getByText('合う返事')).toBeTruthy();
   });
 
   it('途中でやめても続きから始まり、3問で終わって学習記録に1回だけ入る', async () => {

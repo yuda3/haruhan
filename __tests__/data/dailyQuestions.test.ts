@@ -1,22 +1,21 @@
 import { DAILY_STEPS } from '../../constants/daily';
-import { GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from '../../data/dailyItems';
+import { DAILY_UNITS, DAYS_PER_LEVEL, GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from '../../data/dailyItems';
 import { dailyLevel, getDailyQuestions } from '../../data/dailyQuestions';
-import { localDate } from '../../utils/localDate';
 
-const dates = Array.from({ length: 20 }, (_, i) => localDate(new Date(2026, 11, 20 + i)));
+const days = Array.from({ length: DAYS_PER_LEVEL }, (_, i) => i);
 const all = [0, 1, 2].flatMap((level) =>
-  dates.flatMap((date) => DAILY_STEPS.flatMap(({ kind }) => getDailyQuestions(kind, level, date)))
+  days.flatMap((day) => DAILY_STEPS.flatMap(({ kind }) => getDailyQuestions(kind, level, day)))
 );
 
 describe('今日の問題', () => {
-  it('レベル・種類ごとに20問あり、番号は重複しない', () => {
+  it('レベル・種類ごとに21問あり、番号は重複しない', () => {
     const items = [...ORDER_ITEMS, ...LISTENING_ITEMS, ...GRAMMAR_ITEMS];
-    items.forEach((level) => expect(level).toHaveLength(20));
-    expect(new Set(items.flat().map((i) => i.id)).size).toBe(180);
+    items.forEach((level) => expect(level).toHaveLength(21));
+    expect(new Set(items.flat().map((i) => i.id)).size).toBe(189);
   });
 
-  it('20日で全問が出る', () => {
-    expect(new Set(all.map((q) => q.id)).size).toBe(180);
+  it('7日で全問が出る', () => {
+    expect(new Set(all.map((q) => q.id)).size).toBe(189);
   });
 
   it('どの問題も選択肢が重複せず、正解がちょうど1つある', () => {
@@ -36,9 +35,25 @@ describe('今日の問題', () => {
   });
 
   it('同じ日なら同じ問題・同じ並びで、翌日は変わる', () => {
-    const today = getDailyQuestions('grammar', 0, '2026-12-23');
-    expect(getDailyQuestions('grammar', 0, '2026-12-23')).toEqual(today);
-    expect(getDailyQuestions('grammar', 0, '2026-12-24')[0].id).not.toBe(today[0].id);
+    const today = getDailyQuestions('grammar', 0, 0);
+    expect(getDailyQuestions('grammar', 0, 0)).toEqual(today);
+    expect(getDailyQuestions('grammar', 0, 1)[0].id).not.toBe(today[0].id);
+  });
+
+  it('どの日にもテーマの説明がある', () => {
+    expect(DAILY_UNITS.map((level) => level.length)).toEqual([7, 7, 7]);
+    DAILY_UNITS.flat().forEach((u) => expect(u.title && u.canDo && u.point).toBeTruthy());
+  });
+
+  it('聞きとりは、原稿の誤答か返事をそのまま選択肢にする', () => {
+    LISTENING_ITEMS.flat().forEach((item) => expect(!!item.wrong).toBe(!item.reply));
+    const [meaning, , reply] = getDailyQuestions('listening', 0, 0);
+    expect(meaning).toMatchObject({ isReply: false, answer: 'こんにちは。私はユナです。' });
+    expect([...meaning.choices].sort()).toEqual(
+      ['こんにちは。私はユナです。', 'こんにちは。ユナさんですか？', 'さようなら、ユナさん。'].sort()
+    );
+    expect(reply).toMatchObject({ isReply: true, ja: 'お名前は何ですか？', answer: '다나카예요.' });
+    expect([...reply.choices].sort()).toEqual(['네, 맞아요.', '다나카예요.', '일본이에요.']);
   });
 
   it('レベル未設定なら初級', () => {
