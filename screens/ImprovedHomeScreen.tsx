@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Card } from '../components/Card';
+import { HaruCard } from '../components/HaruCard';
 import { Button } from '../components/Button';
 import { ProgressBar } from '../components/ProgressBar';
 import { LoadingIndicator } from '../components/LoadingIndicator';
@@ -242,6 +243,8 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
             </Text>
           </View>
         </TouchableOpacity>
+
+        <HaruCard />
 
         {/* Today's Progress Card */}
         <Card style={styles.progressCard} variant="elevated">

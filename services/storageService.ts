@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
+import { DesignChoices, parseDesign } from '../constants/designLab';
 
 const KEYS = {
   USER: '@user',
@@ -7,6 +8,7 @@ const KEYS = {
   QUIZ_RESULTS: (userId: string) => `@quiz_results_${userId}`,
   LEARNING_STATS: (userId: string) => `@learning_stats_${userId}`,
   THEME_MODE: '@theme_mode',
+  DESIGN_LAB: '@design_lab',
   CATEGORY_PROGRESS: (userId: string) => `@category_progress_${userId}`,
   BADGES: (userId: string) => `@badges_${userId}`,
 };
@@ -247,6 +249,15 @@ export const storageService = {
       console.error('Error getting theme mode:', error);
       return 'light';
     }
+  },
+
+  // Design lab (開発・プレビュービルド用の見た目の選択)
+  async saveDesign(design: DesignChoices): Promise<void> {
+    await AsyncStorage.setItem(KEYS.DESIGN_LAB, JSON.stringify(design));
+  },
+
+  async getDesign(): Promise<DesignChoices> {
+    return parseDesign(await AsyncStorage.getItem(KEYS.DESIGN_LAB));
   },
 
   // Clear all data

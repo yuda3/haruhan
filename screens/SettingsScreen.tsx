@@ -53,7 +53,7 @@ const SettingItem: React.FC<SettingItemProps> = ({
   </TouchableOpacity>
 );
 
-export const SettingsScreen: React.FC = () => {
+export const SettingsScreen: React.FC<{ onOpenDesignLab?: () => void }> = ({ onOpenDesignLab }) => {
   const { user } = useAuth();
   const { colors, mode, toggleTheme } = useTheme();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -251,6 +251,19 @@ export const SettingsScreen: React.FC = () => {
             }
           />
         </View>
+
+        {onOpenDesignLab && (
+          <View style={styles.section}>
+            <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>開発用</Text>
+            <SettingItem
+              icon="🎨"
+              titleJa="デザイン実験室"
+              titleKo="디자인 실험실"
+              colors={colors}
+              onPress={onOpenDesignLab}
+            />
+          </View>
+        )}
 
         {/* Learning Goal Section */}
         <View style={styles.section}>

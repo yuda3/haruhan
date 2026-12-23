@@ -27,7 +27,7 @@ export const Button: React.FC<ButtonProps> = ({
   fullWidth = false,
   icon,
 }) => {
-  const { colors } = useTheme();
+  const { colors, onAccent } = useTheme();
 
   const getButtonStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
@@ -85,7 +85,7 @@ export const Button: React.FC<ButtonProps> = ({
     };
 
     const variantStyles: Record<ButtonVariant, TextStyle> = {
-      primary: { color: '#FFFFFF' },
+      primary: { color: onAccent },
       secondary: { color: '#FFFFFF' },
       outline: { color: colors.primary[700] },
     };
@@ -112,7 +112,7 @@ export const Button: React.FC<ButtonProps> = ({
       accessibilityHint={loading ? '読み込み中' : undefined}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'outline' ? colors.primary[700] : '#FFFFFF'} />
+        <ActivityIndicator color={getTextStyle().color} />
       ) : (
         <>
           {icon && <>{icon}</>}
