@@ -31,12 +31,12 @@ HARUHAN은 일본어 사용자를 위한 한국어 학습 앱입니다. 콘서�
 
 ## 개발 환경
 
-Expo SDK 54, React Native 0.81, React 19.1, TypeScript를 사용합니다. Node.js 20.19.4 이상과 npm을 준비하세요.
+Expo SDK 58, React Native 0.88, React 19.3, TypeScript를 사용합니다. Node.js 22.13 이상(22 계열) 또는 24.3 이상(24 계열)과 npm을 준비하세요.
 
 ```bash
 git clone https://github.com/yuda3/haruhan.git
 cd haruhan
-npm ci --legacy-peer-deps
+npm ci
 ```
 
 처음에는 Android Studio 또는 macOS의 Xcode 환경에서 해당 플랫폼의 개발 빌드를 설치합니다. 이후에는 개발 서버를 시작하면 됩니다.
