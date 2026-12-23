@@ -8,14 +8,14 @@ export const ZODIAC = [
   ['🐵', 'さる'], ['🐔', 'にわとり'], ['🐶', 'いぬ'], ['🐷', 'ぶた'],
 ] as const;
 
-export function ZodiacAvatar({ value, size }: { value?: string; size: number }) {
+export function ZodiacAvatar({ value, size, thumbsUp }: { value?: string; size: number; thumbsUp?: boolean }) {
   const index = ZODIAC.findIndex(([key]) => key === value);
   if (index < 0) return <Text style={{ fontSize: size * 0.65 }}>{value || '👤'}</Text>;
 
   return (
     <View style={{ width: size, height: size, overflow: 'hidden' }}>
       <Image
-        source={require('../assets/zodiac.png')}
+        source={thumbsUp ? require('../assets/zodiac-thumb.png') : require('../assets/zodiac.png')}
         accessible={false}
         resizeMode="stretch"
         fadeDuration={0}

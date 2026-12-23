@@ -22,6 +22,7 @@ export const DailyResult: React.FC<{ progress: DailyProgress; onClose: () => voi
   );
   return (
     <ResultView
+      dailyFinish={leveledUp(progress) ? 'still' : 'spin'}
       label={unit.title}
       title="今日もおつかれさま！"
       total={results.length}

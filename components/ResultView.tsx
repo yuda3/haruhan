@@ -9,6 +9,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { Expression } from '../types';
 import { Button } from './Button';
 import { Companion } from './Companion';
+import { DailyCelebration } from './DailyCelebration';
 import { Icon } from './Icon';
 import { SpeechButton } from './SpeechButton';
 
@@ -33,6 +34,8 @@ interface ResultViewProps {
   canDo?: string;
   /** false なら、はげますポーズにする。 */
   cheer?: boolean;
+  /** レベルアップで一度回った場合はポーズだけを見せる。 */
+  dailyFinish?: 'spin' | 'still';
   action: Action;
   secondAction?: Action;
 }
@@ -47,6 +50,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
   correct,
   canDo,
   cheer = true,
+  dailyFinish,
   action,
   secondAction,
 }) => {
@@ -62,6 +66,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
   );
 
   const dark = mode === 'dark';
+  const size = dark ? COMPANION - 20 : COMPANION;
   const ink = { color: colors.primary[800] };
   const sub = { color: colors.primary[600] };
   const accent = { color: colors.coral[700] };
@@ -77,7 +82,11 @@ export const ResultView: React.FC<ResultViewProps> = ({
         <View style={styles.header}>
           {/* 絵のふちが透けるので、ダークモードでは明るい丸に乗せる */}
           <View style={[styles.companion, dark && styles.companionDark]}>
-            <Companion character={user?.character} size={dark ? COMPANION - 20 : COMPANION} pose={cheer ? JUMP : HEART} />
+            {dailyFinish === 'spin' ? (
+              <DailyCelebration character={user?.character} size={size} />
+            ) : (
+              <Companion character={user?.character} size={size} pose={cheer ? JUMP : HEART} thumbsUp={dailyFinish === 'still'} />
+            )}
           </View>
           <View style={styles.flex}>
             <Text style={[styles.label, accent]}>{label}</Text>

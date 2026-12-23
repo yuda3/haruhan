@@ -23,7 +23,6 @@ import { countTomorrow, DailyReview } from '../utils/dailyReview';
 import { msUntilMidnight } from '../utils/localDate';
 
 const WALK = require('../assets/haru/walk.png');
-const JUMP = require('../assets/haru/jump.png');
 const HARU_SIZE = 88;
 
 /** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
@@ -220,7 +219,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {remaining === 0 && (
           <View style={[styles.card, styles.currentCard, haruPanel, styles.stepRow]}>
             <View style={styles.haru}>
-              <Companion character={user?.character} size={HARU_SIZE} pose={JUMP} />
+              <Companion character={user?.character} size={HARU_SIZE} thumbsUp />
             </View>
             <View style={styles.flex}>
               <Text style={[styles.stepTitle, styles.onHaru]}>今日もおつかれさま！</Text>

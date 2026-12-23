@@ -6,9 +6,7 @@ import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { Button } from './Button';
-import { Companion } from './Companion';
-
-const JUMP = require('../assets/haru/jump.png');
+import { DailyCelebration } from './DailyCelebration';
 
 /** 紙ふぶきの位置（画面の左・上からの％）。文字に重ならないよう、下のほうは両端だけに置く。 */
 const CONFETTI: [left: number, top: number][] = [
@@ -46,7 +44,7 @@ export const LevelUpView: React.FC<LevelUpViewProps> = ({ level, finishedDays, o
       <ScrollView style={styles.flex} contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md }]}>
         {/* 絵のふちが透けるので、ダークモードでは明るい丸に乗せる */}
         <View style={dark && styles.companionDark}>
-          <Companion character={user?.character} size={dark ? 160 : 180} pose={JUMP} />
+          <DailyCelebration character={user?.character} size={dark ? 160 : 180} />
         </View>
         <View style={styles.text} accessible accessibilityRole="header" accessibilityLabel={`レベルアップ！レベル${level}`}>
           <Text style={[styles.title, { color: colors.coral[700] }]}>レベルアップ！</Text>

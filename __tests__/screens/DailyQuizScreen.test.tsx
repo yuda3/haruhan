@@ -157,12 +157,14 @@ describe('DailyQuizScreen', () => {
     fireEvent.press(screen.getByText('答え合わせ'));
     fireEvent.press(await screen.findByText('結果を見る'));
     // レベルが上がった日は、結果の前にお祝いを見せる
+    expect(screen.getByTestId('daily-spin')).toBeTruthy();
     expect(screen.getByLabelText('レベルアップ！レベル2')).toBeTruthy();
     expect(screen.getByText('これまでに1日ぶん学びました')).toBeTruthy();
     expect(screen.queryByText('ホームへ')).toBeNull();
     fireEvent.press(screen.getByText('結果を見る'));
 
     expect(onClose).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('daily-spin')).toBeNull();
     expect(screen.getByText('9問中6問せいかい')).toBeTruthy();
     expect(screen.getByLabelText('レベル2、あと1日でLv.3')).toBeTruthy();
     expect(screen.getByText(DAILY_UNITS[0][0].canDo)).toBeTruthy();
@@ -189,6 +191,7 @@ describe('DailyQuizScreen', () => {
     questions('order')[2].choices.forEach((_, i) => fireEvent.press(screen.getByTestId(`block-${i}`)));
     fireEvent.press(screen.getByText('答え合わせ'));
     fireEvent.press(await screen.findByText('結果を見る'));
+    expect(screen.getByTestId('daily-spin')).toBeTruthy();
     expect(screen.queryByText('レベルアップ！')).toBeNull();
     expect(screen.getByLabelText('レベル10、あと1日でLv.11')).toBeTruthy();
   });
