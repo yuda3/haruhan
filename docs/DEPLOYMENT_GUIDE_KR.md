@@ -103,7 +103,7 @@ eas build --platform android --profile production
 1. **프로덕션** > **새 릴리스 만들기**
 2. EAS에서 빌드한 `.aab` 파일 업로드
 3. 출시 정보 작성:
-   - 출시 이름: v1.0.0
+   - 출시 이름: `app.json`의 version과 같게
    - 출시 노트 작성
 4. **검토** > **프로덕션으로 출시**
 
@@ -160,7 +160,7 @@ eas build --platform ios --profile production
 1. **App Store** 탭으로 이동
 2. **+버전 또는 플랫폼** > **iOS**
 3. 버전 정보 입력:
-   - **버전**: 1.0.0
+   - **버전**: `app.json`의 version과 같게
    - **스크린샷**: 각 기기 크기별로 필요
    - **설명 · 키워드**: [스토어 설명문 초안](STORE_LISTING.md)에서 복사
    - **지원 URL**: 지원 웹사이트

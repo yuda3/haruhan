@@ -2,7 +2,7 @@
   "expo": {
     "name": "HARUHAN",
     "slug": "LetsLearnKorean",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/app-icons/coral.png",
     "userInterfaceStyle": "automatic",
@@ -12,14 +12,14 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.letslearnkorean.app",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.letslearnkorean.app",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/app-icons/coral-android.png",
         "backgroundColor": "#FD8471"
