@@ -103,6 +103,20 @@ HARUHAN（ハルハン）は、日常会話を中心に、韓国語を少しず�
 HARUHANは、これからも少しずつ育っていきます。
 ```
 
+## 이미지
+
+[docs/store](store) 폴더에 있다. 번호 순서대로 올린다.
+
+| 올리는 곳 | 파일 | 크기 |
+| --- | --- | --- |
+| App Store · iPhone 6.9인치 | `iphone-1`~`6` | 1320 × 2868 |
+| App Store · iPad 13인치 (iPad를 지원하는 앱은 필수) | `ipad-1`~`6` | 2064 × 2752 |
+| Google Play · 휴대전화 | `android-1`~`6` | 1080 × 1920 |
+| Google Play · 그래픽 이미지 | `android-feature.jpg` | 1024 × 500 |
+| Google Play · 앱 아이콘 | `android-icon-512.png` | 512 × 512 |
+
+앱의 웹 버전을 찍어서 만들었다(버전 2.0.0). 휴대전화와 글꼴이 조금 다를 수 있으니, 실기기 화면과 비교한 뒤 올린다.
+
 ## 등록하기 전에 확인할 것
 
 - [ ] 「HARUHAN」의 상표와 Google Play에서 같은 이름이 쓰이는지
