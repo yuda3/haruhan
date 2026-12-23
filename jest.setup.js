@@ -10,3 +10,4 @@ jest.mock('react-native-reanimated', () => ({
   withSpring: (value) => value,
   withTiming: (value) => value,
 }));
+jest.mock('expo-alternate-app-icons', () => ({ supportsAlternateIcons: false }));

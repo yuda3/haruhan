@@ -4,7 +4,7 @@
     "slug": "LetsLearnKorean",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/logo2.png",
+    "icon": "./assets/app-icons/coral.png",
     "userInterfaceStyle": "automatic",
     "splash": {
       "backgroundColor": "#FFFAF4"
@@ -27,19 +27,66 @@
       "package": "com.letslearnkorean.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo2.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/app-icons/coral-android.png",
+        "backgroundColor": "#FD8471"
       },
       "permissions": [],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/logo2.png"
+      "favicon": "./assets/app-icons/coral.png"
     },
     "extra": {
       "eas": {
         "projectId": "029271ea-477c-4826-9a2c-e20aca043c1a"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Mint",
+            "ios": "./assets/app-icons/mint.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/mint-android.png",
+              "backgroundColor": "#7DD5BF"
+            }
+          },
+          {
+            "name": "Lavender",
+            "ios": "./assets/app-icons/lavender.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/lavender-android.png",
+              "backgroundColor": "#BAA3EE"
+            }
+          },
+          {
+            "name": "Sky",
+            "ios": "./assets/app-icons/sky.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/sky-android.png",
+              "backgroundColor": "#7CC6F6"
+            }
+          },
+          {
+            "name": "Cream",
+            "ios": "./assets/app-icons/cream.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/cream-android.png",
+              "backgroundColor": "#FDE9CA"
+            }
+          },
+          {
+            "name": "Butter",
+            "ios": "./assets/app-icons/butter.png",
+            "android": {
+              "foregroundImage": "./assets/app-icons/butter-android.png",
+              "backgroundColor": "#FDD56C"
+            }
+          }
+        ]
+      ]
+    ]
   }
 }

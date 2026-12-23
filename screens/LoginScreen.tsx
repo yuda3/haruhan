@@ -16,6 +16,7 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
 import { validateName } from '../utils/nameValidation';
 
 const CHARACTERS = [
@@ -39,6 +40,7 @@ export const LoginScreen: React.FC = () => {
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const { login } = useAuth();
+  const { colors } = useTheme();
 
   const handleLogin = async () => {
     const validation = validateName(name);
@@ -87,7 +89,7 @@ export const LoginScreen: React.FC = () => {
         >
           {/* Header */}
           <View style={styles.header}>
-            <Text style={styles.appTitle}>{BRAND.name}</Text>
+            <Text style={[styles.appTitle, { color: colors.sage[600] }]}>{BRAND.name}</Text>
             <Text style={styles.subtitle}>{BRAND.tagline}</Text>
           </View>
 
@@ -127,7 +129,10 @@ export const LoginScreen: React.FC = () => {
                     key={char.emoji}
                     style={[
                       styles.characterButton,
-                      selectedCharacter === char.emoji && styles.characterButtonSelected,
+                      selectedCharacter === char.emoji && {
+                        borderColor: colors.sage[500],
+                        backgroundColor: colors.sage[50],
+                      },
                     ]}
                     onPress={() => setSelectedCharacter(char.emoji)}
                     activeOpacity={0.7}
@@ -195,7 +200,6 @@ const styles = StyleSheet.create({
   },
   appTitle: {
     fontSize: TYPOGRAPHY.fontSize['4xl'],
-    color: COLORS.sage[600],
     fontWeight: '700',
     marginBottom: SPACING.sm,
   },
@@ -269,8 +273,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   characterButtonSelected: {
-    borderColor: COLORS.sage[500],
-    backgroundColor: COLORS.sage[50],
     borderWidth: 3,
   },
   characterEmoji: {

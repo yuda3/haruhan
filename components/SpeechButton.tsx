@@ -19,7 +19,7 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
   variant = 'icon',
   style,
 }) => {
-  const { colors } = useTheme();
+  const { colors, onAccent } = useTheme();
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const handleSpeak = async () => {
@@ -61,7 +61,7 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
             width: sizeMap[size],
             height: sizeMap[size],
             borderRadius: 50,
-            backgroundColor: isSpeaking ? colors.sage[600] : colors.sage[500],
+            backgroundColor: colors.sage[500],
             alignItems: 'center',
             justifyContent: 'center',
           },
@@ -70,9 +70,9 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
         activeOpacity={0.7}
       >
         {isSpeaking ? (
-          <ActivityIndicator color="#FFFFFF" size="small" />
+          <ActivityIndicator color={onAccent} size="small" />
         ) : (
-          <Text style={{ fontSize: iconSizeMap[size], color: '#FFFFFF' }}>🔊</Text>
+          <Text style={{ fontSize: iconSizeMap[size], color: onAccent }}>🔊</Text>
         )}
       </TouchableOpacity>
     );
@@ -86,7 +86,7 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
           paddingVertical: size === 'sm' ? 6 : size === 'md' ? 8 : 10,
           paddingHorizontal: size === 'sm' ? 12 : size === 'md' ? 16 : 20,
           borderRadius: BORDER_RADIUS.md,
-          backgroundColor: isSpeaking ? colors.sage[600] : colors.sage[500],
+          backgroundColor: colors.sage[500],
           flexDirection: 'row',
           alignItems: 'center',
           gap: 8,
@@ -96,11 +96,11 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
       activeOpacity={0.7}
     >
       {isSpeaking ? (
-        <ActivityIndicator color="#FFFFFF" size="small" />
+        <ActivityIndicator color={onAccent} size="small" />
       ) : (
-        <Text style={{ fontSize: iconSizeMap[size], color: '#FFFFFF' }}>🔊</Text>
+        <Text style={{ fontSize: iconSizeMap[size], color: onAccent }}>🔊</Text>
       )}
-      <Text style={{ fontSize: size === 'sm' ? 12 : size === 'md' ? 14 : 16, color: '#FFFFFF', fontWeight: '600' }}>
+      <Text style={{ fontSize: size === 'sm' ? 12 : size === 'md' ? 14 : 16, color: onAccent, fontWeight: '600' }}>
         {isSpeaking ? '재생 중...' : '듣기'}
       </Text>
     </TouchableOpacity>

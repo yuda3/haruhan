@@ -20,9 +20,6 @@
     },
     "preview": {
       "distribution": "internal",
-      "env": {
-        "EXPO_PUBLIC_DESIGN_LAB": "1"
-      },
       "ios": {
         "simulator": false
       },

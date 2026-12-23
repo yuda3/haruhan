@@ -53,7 +53,7 @@ const SettingItem: React.FC<SettingItemProps> = ({
   </TouchableOpacity>
 );
 
-export const SettingsScreen: React.FC<{ onOpenDesignLab?: () => void }> = ({ onOpenDesignLab }) => {
+export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpenKisekae }) => {
   const { user } = useAuth();
   const { colors, mode, toggleTheme } = useTheme();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -237,6 +237,14 @@ export const SettingsScreen: React.FC<{ onOpenDesignLab?: () => void }> = ({ onO
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>外観</Text>
           <SettingItem
+            icon="🎨"
+            titleJa="きせかえ"
+            titleKo="꾸미기"
+            colors={colors}
+            onPress={onOpenKisekae}
+          />
+          <View style={{ height: SPACING.sm }} />
+          <SettingItem
             icon="🌓"
             titleJa="ダークモード"
             titleKo="다크 모드"
@@ -251,19 +259,6 @@ export const SettingsScreen: React.FC<{ onOpenDesignLab?: () => void }> = ({ onO
             }
           />
         </View>
-
-        {onOpenDesignLab && (
-          <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>開発用</Text>
-            <SettingItem
-              icon="🎨"
-              titleJa="デザイン実験室"
-              titleKo="디자인 실험실"
-              colors={colors}
-              onPress={onOpenDesignLab}
-            />
-          </View>
-        )}
 
         {/* Learning Goal Section */}
         <View style={styles.section}>

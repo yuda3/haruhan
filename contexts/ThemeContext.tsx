@@ -1,22 +1,22 @@
-import React, { createContext, useState, useContext, useEffect, useMemo, ReactNode } from 'react';
+import React, { createContext, useState, useContext, useEffect, useMemo, useRef, ReactNode } from 'react';
 import { ThemeMode } from '../types';
+import { appIconService } from '../services/appIcon';
 import { storageService } from '../services/storageService';
 import { LIGHT_COLORS, DARK_COLORS } from '../constants/theme';
 import {
   ACCENT_OPTIONS,
-  DEFAULT_DESIGN,
-  DESIGN_LAB_ENABLED,
-  DesignChoices,
+  Appearance,
+  DEFAULT_APPEARANCE,
   invertScale,
-} from '../constants/designLab';
+} from '../constants/appearance';
 
 interface ThemeContextType {
   mode: ThemeMode;
   colors: typeof LIGHT_COLORS;
   onAccent: string;
-  design: DesignChoices;
-  setDesign: (changes: Partial<DesignChoices>) => void;
-  resetDesign: () => void;
+  appearance: Appearance;
+  /** アプリアイコンを変えられなかったときは reject する。 */
+  setAppearance: (changes: Partial<Appearance>) => Promise<void>;
   toggleTheme: () => void;
   setThemeMode: (mode: ThemeMode) => void;
 }
@@ -26,16 +26,12 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [mode, setMode] = useState<ThemeMode>('light');
 
-  const [design, setDesignState] = useState<DesignChoices>(DEFAULT_DESIGN);
+  const [appearance, setAppearanceState] = useState<Appearance>(DEFAULT_APPEARANCE);
+  const appearanceRef = useRef(appearance);
 
   useEffect(() => {
     loadTheme();
-    if (DESIGN_LAB_ENABLED) {
-      storageService
-        .getDesign()
-        .then(setDesignState)
-        .catch((error) => console.error('Error loading design:', error));
-    }
+    loadAppearance();
   }, []);
 
   const loadTheme = async () => {
@@ -66,14 +62,36 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
   };
 
-  const applyDesign = (next: DesignChoices) => {
-    setDesignState(next);
-    storageService.saveDesign(next).catch((error) => console.error('Error saving design:', error));
+  const loadAppearance = async () => {
+    try {
+      const saved = await storageService.getAppearance();
+      // アイコンは端末側の状態が正
+      // 読み込み中にユーザーが選び直していたら、その選択を優先する
+      if (appearanceRef.current !== DEFAULT_APPEARANCE) return;
+      const current = { ...saved, icon: appIconService.getCurrent() ?? saved.icon };
+      appearanceRef.current = current;
+      setAppearanceState(current);
+    } catch (error) {
+      console.error('Error loading appearance:', error);
+    }
   };
-  const setDesign = (changes: Partial<DesignChoices>) => applyDesign({ ...design, ...changes });
-  const resetDesign = () => applyDesign(DEFAULT_DESIGN);
 
-  const accent = ACCENT_OPTIONS.find((o) => o.id === design.accent) ?? ACCENT_OPTIONS[0];
+  const setAppearance = async (changes: Partial<Appearance>) => {
+    if (appIconService.isSupported && changes.icon && changes.icon !== appearanceRef.current.icon) {
+      await appIconService.set(changes.icon);
+    }
+    // アイコンの確認ダイアログ中に別の項目が変わっていても上書きしない
+    const next = { ...appearanceRef.current, ...changes };
+    appearanceRef.current = next;
+    setAppearanceState(next);
+    try {
+      await storageService.saveAppearance(next);
+    } catch (error) {
+      console.error('Error saving appearance:', error);
+    }
+  };
+
+  const accent = ACCENT_OPTIONS.find((o) => o.id === appearance.accent) ?? ACCENT_OPTIONS[0];
   // 既存画面はメインカラーを colors.sage で参照しているため、その中身を差し替える
   const colors = useMemo(() => {
     const base = mode === 'light' ? LIGHT_COLORS : DARK_COLORS;
@@ -82,7 +100,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   }, [mode, accent]);
 
   return (
-    <ThemeContext.Provider value={{ mode, colors, onAccent: accent.onAccent, design, setDesign, resetDesign, toggleTheme, setThemeMode }}>
+    <ThemeContext.Provider value={{ mode, colors, onAccent: accent.onAccent, appearance, setAppearance, toggleTheme, setThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );

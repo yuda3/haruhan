@@ -1,32 +1,28 @@
 import { ImageSourcePropType } from 'react-native';
 import { LIGHT_COLORS } from './theme';
 
-/**
- * デザイン実験室: 実機で見比べて決めるための候補。
- * 開発ビルドと EXPO_PUBLIC_DESIGN_LAB=1 のビルドだけで有効。ストア版は常に DEFAULT_DESIGN。
- * 決まったら DEFAULT_DESIGN を書き換え、不要な候補を消す。
- */
-export const DESIGN_LAB_ENABLED = __DEV__ || process.env.EXPO_PUBLIC_DESIGN_LAB === '1';
+/** ユーザーが「きせかえ」で選べる見た目。候補を増やすときはここに足す。 */
 
 export type IconColorId = 'coral' | 'mint' | 'lavender' | 'sky' | 'cream' | 'butter';
 export type AccentId = 'sage' | 'coral' | 'mint' | 'lavender' | 'sky' | 'butter';
 export type HomeHaruId = 'none' | 'greeting' | 'pencil';
 
-export interface DesignChoices {
+export interface Appearance {
   icon: IconColorId;
   accent: AccentId;
   homeHaru: HomeHaruId;
 }
 
-export const DEFAULT_DESIGN: DesignChoices = { icon: 'coral', accent: 'sage', homeHaru: 'none' };
+export const DEFAULT_APPEARANCE: Appearance = { icon: 'coral', accent: 'coral', homeHaru: 'greeting' };
 
+/** コーラルは app.json の標準アイコン。ほかは expo-alternate-app-icons に登録した名前と対応する。 */
 export const ICON_OPTIONS: { id: IconColorId; label: string; image: ImageSourcePropType }[] = [
-  { id: 'coral', label: 'コーラル', image: require('../assets/design-lab/icon-coral.png') },
-  { id: 'mint', label: 'ミント', image: require('../assets/design-lab/icon-mint.png') },
-  { id: 'lavender', label: 'ラベンダー', image: require('../assets/design-lab/icon-lavender.png') },
-  { id: 'sky', label: 'スカイ', image: require('../assets/design-lab/icon-sky.png') },
-  { id: 'cream', label: 'クリーム', image: require('../assets/design-lab/icon-cream.png') },
-  { id: 'butter', label: 'バター', image: require('../assets/design-lab/icon-butter.png') },
+  { id: 'coral', label: 'コーラル', image: require('../assets/kisekae/icon-coral.png') },
+  { id: 'mint', label: 'ミント', image: require('../assets/kisekae/icon-mint.png') },
+  { id: 'lavender', label: 'ラベンダー', image: require('../assets/kisekae/icon-lavender.png') },
+  { id: 'sky', label: 'スカイ', image: require('../assets/kisekae/icon-sky.png') },
+  { id: 'cream', label: 'クリーム', image: require('../assets/kisekae/icon-cream.png') },
+  { id: 'butter', label: 'バター', image: require('../assets/kisekae/icon-butter.png') },
 ];
 
 type Scale = typeof LIGHT_COLORS.sage;
@@ -38,7 +34,7 @@ const scale = (...c: string[]): Scale => ({
 
 /** scale はライトモード用。ダークモードでは明暗を反転して使う。onAccent は 500 の上の文字色。 */
 export const ACCENT_OPTIONS: { id: AccentId; label: string; scale: Scale; onAccent: string }[] = [
-  { id: 'sage', label: 'セージ（今）', scale: LIGHT_COLORS.sage, onAccent: '#FFFFFF' },
+  { id: 'sage', label: 'セージ', scale: LIGHT_COLORS.sage, onAccent: '#FFFFFF' },
   { id: 'coral', label: 'コーラル', scale: LIGHT_COLORS.coral, onAccent: '#3B1A10' },
   { id: 'mint', label: 'ミント', scale: LIGHT_COLORS.mint, onAccent: '#0F2A22' },
   {
@@ -69,26 +65,26 @@ export const HOME_HARU_OPTIONS: {
   message?: string;
   image?: ImageSourcePropType;
 }[] = [
-  { id: 'none', label: 'なし（今）' },
-  { id: 'greeting', label: 'あいさつ', message: 'おかえり！', image: require('../assets/design-lab/haru-greeting.png') },
-  { id: 'pencil', label: '鉛筆', message: '今日も3分、いっしょに。', image: require('../assets/design-lab/haru-pencil.png') },
+  { id: 'none', label: 'なし' },
+  { id: 'greeting', label: 'あいさつ', message: 'おかえり！', image: require('../assets/kisekae/haru-greeting.png') },
+  { id: 'pencil', label: '鉛筆', message: '今日も3分、\nいっしょに。', image: require('../assets/kisekae/haru-pencil.png') },
 ];
 
 export const invertScale = (s: Scale): Scale =>
   scale(s[900], s[800], s[700], s[600], s[500], s[400], s[300], s[200], s[100], s[50]);
 
 /** 保存データが壊れていたり、候補が消えていたりしても既定値で動くようにする。 */
-export const parseDesign = (raw: string | null): DesignChoices => {
+export const parseAppearance = (raw: string | null): Appearance => {
   try {
     const saved = raw ? JSON.parse(raw) : null;
     const pick = <T extends string>(options: { id: T }[], value: unknown, fallback: T): T =>
       options.find((o) => o.id === value)?.id ?? fallback;
     return {
-      icon: pick(ICON_OPTIONS, saved?.icon, DEFAULT_DESIGN.icon),
-      accent: pick(ACCENT_OPTIONS, saved?.accent, DEFAULT_DESIGN.accent),
-      homeHaru: pick(HOME_HARU_OPTIONS, saved?.homeHaru, DEFAULT_DESIGN.homeHaru),
+      icon: pick(ICON_OPTIONS, saved?.icon, DEFAULT_APPEARANCE.icon),
+      accent: pick(ACCENT_OPTIONS, saved?.accent, DEFAULT_APPEARANCE.accent),
+      homeHaru: pick(HOME_HARU_OPTIONS, saved?.homeHaru, DEFAULT_APPEARANCE.homeHaru),
     };
   } catch {
-    return DEFAULT_DESIGN;
+    return DEFAULT_APPEARANCE;
   }
 };

@@ -1,13 +1,13 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { HARU_BACKGROUND, HOME_HARU_OPTIONS } from '../constants/designLab';
+import { HARU_BACKGROUND, HOME_HARU_OPTIONS } from '../constants/appearance';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useTheme } from '../contexts/ThemeContext';
 
 /** ホームに出すハルのカード。「なし」なら何も描かない。 */
 export const HaruCard: React.FC = () => {
-  const { design } = useTheme();
-  const haru = HOME_HARU_OPTIONS.find((o) => o.id === design.homeHaru);
+  const { appearance } = useTheme();
+  const haru = HOME_HARU_OPTIONS.find((o) => o.id === appearance.homeHaru);
   if (!haru?.image) return null;
 
   return (

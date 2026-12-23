@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     fontFamily: 'monospace',
   },
   button: {
-    backgroundColor: COLORS.sage[500],
+    backgroundColor: COLORS.primary[700],
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.xl,
     borderRadius: 12,

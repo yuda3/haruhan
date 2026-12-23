@@ -6,8 +6,7 @@ import { ImprovedHomeScreen } from '../screens/ImprovedHomeScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
-import { DesignLabScreen } from '../screens/DesignLabScreen';
-import { DESIGN_LAB_ENABLED } from '../constants/designLab';
+import { KisekaeScreen } from '../screens/KisekaeScreen';
 import { QuizSetupScreen } from '../screens/QuizSetupScreen';
 import { QuizScreen } from '../screens/QuizScreen';
 import { ResultScreen } from '../screens/ResultScreen';
@@ -25,7 +24,7 @@ type HomeStackParamList = {
   Result: undefined;
   ProfileMain: undefined;
   SettingsMain: undefined;
-  DesignLab: undefined;
+  Kisekae: undefined;
 };
 
 type PracticeStackParamList = {
@@ -416,15 +415,13 @@ function SettingsStack() {
       <Stack.Screen name="SettingsMain">
         {({ navigation }) => (
           <SettingsScreen
-            onOpenDesignLab={DESIGN_LAB_ENABLED ? () => navigation.navigate('DesignLab') : undefined}
+            onOpenKisekae={() => navigation.navigate('Kisekae')}
           />
         )}
       </Stack.Screen>
-      {DESIGN_LAB_ENABLED && (
-        <Stack.Screen name="DesignLab">
-          {({ navigation }) => <DesignLabScreen onBack={() => navigation.goBack()} />}
-        </Stack.Screen>
-      )}
+      <Stack.Screen name="Kisekae">
+        {({ navigation }) => <KisekaeScreen onBack={() => navigation.goBack()} />}
+      </Stack.Screen>
     </Stack.Navigator>
   );
 }

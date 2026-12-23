@@ -28,7 +28,7 @@ export const QuizSetupScreen: React.FC<QuizSetupScreenProps> = ({
   showLevelSelection,
   category,
 }) => {
-  const { colors } = useTheme();
+  const { colors, onAccent } = useTheme();
   const [selectedLevel, setSelectedLevel] = useState<UserLevel>(userLevel || 'beginner');
   const [selectedCount, setSelectedCount] = useState<number>(5);
 
@@ -113,7 +113,7 @@ export const QuizSetupScreen: React.FC<QuizSetupScreenProps> = ({
                   </Text>
                   {selectedLevel === option.value && (
                     <View style={[styles.checkmark, { backgroundColor: colors.sage[500] }]}>
-                      <Text style={styles.checkmarkText}>✓</Text>
+                      <Text style={[styles.checkmarkText, { color: onAccent }]}>✓</Text>
                     </View>
                   )}
                 </TouchableOpacity>
