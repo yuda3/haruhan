@@ -19,9 +19,11 @@ import { HIEUT_STROKES, HIEUT_WIDTH, HieutStroke } from './HieutStroke';
 export const SHOW_AFTER = 300;
 /** これより長引いたら、待ち時間を楽しめるハルの散歩に替える。 */
 export const WALK_AFTER = 2000;
+/** 起動のたびに「ㅎ」を1回書き終えるまで見せる時間。 */
+export const OPENING_DURATION = 1000;
 
-const HIEUT_LOOP = 1600;
-const HIEUT_TIMES: [number, number][] = [[30, 190], [290, 640], [740, 1250]];
+const HIEUT_LOOP = 1130;
+const HIEUT_TIMES: [number, number][] = [[20, 120], [180, 410], [470, 850]];
 const STEP_LOOP = 900;
 const LETTERS_LOOP = 5200;
 const LETTERS_WIDTH = 520;
@@ -92,21 +94,23 @@ const WalkLoading: React.FC = () => {
 
 interface LoadingIndicatorProps {
   message?: string;
+  /** 待たずにすぐ「ㅎ」を出す。 */
+  immediate?: boolean;
 }
 
 /** 画面全体の読み込み表示。短ければ何も出さず、少し待てば「ㅎ」、長引けばハルの散歩を見せる。 */
-export const LoadingIndicator: React.FC<LoadingIndicatorProps> = ({ message = 'よみこみ中…' }) => {
+export const LoadingIndicator: React.FC<LoadingIndicatorProps> = ({ message = 'よみこみ中…', immediate = false }) => {
   const { colors } = useTheme();
-  const [stage, setStage] = useState<'hidden' | 'hieut' | 'walk'>('hidden');
+  const [stage, setStage] = useState<'hidden' | 'hieut' | 'walk'>(immediate ? 'hieut' : 'hidden');
 
   useEffect(() => {
-    const show = setTimeout(() => setStage('hieut'), SHOW_AFTER);
+    const show = setTimeout(() => setStage('hieut'), immediate ? 0 : SHOW_AFTER);
     const walk = setTimeout(() => setStage('walk'), WALK_AFTER);
     return () => {
       clearTimeout(show);
       clearTimeout(walk);
     };
-  }, []);
+  }, [immediate]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.ivory }]}>

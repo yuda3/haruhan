@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { useReducedMotion } from 'react-native-reanimated';
 import App from '../App';
 import { LAUNCH_DURATION, STILL_DURATION } from '../screens/LaunchScreen';
+import { OPENING_DURATION } from '../components/LoadingIndicator';
 import { expo } from '../app.json';
 import { HARU_BACKGROUND } from '../constants/appearance';
 
@@ -40,11 +41,14 @@ describe('起動', () => {
     expect(await AsyncStorage.getItem('@launch_seen')).toBe('1');
   });
 
-  it('2回目からはアニメーションなしで進む', async () => {
+  it('2回目からは「ㅎ」を1秒見せてから進む', async () => {
     await AsyncStorage.setItem('@launch_seen', '1');
     render(<App />);
-    await waitFor(() => expect(screen.getByText('login')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('loading-hieut')).toBeTruthy());
     expect(screen.queryByTestId('launch-haru')).toBeNull();
+    expect(screen.queryByText('login')).toBeNull();
+    await tick(OPENING_DURATION);
+    expect(screen.getByText('login')).toBeTruthy();
     expect(SplashScreen.hide).toHaveBeenCalled();
   });
 

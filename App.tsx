@@ -16,6 +16,7 @@ import { MainNavigator } from './navigation/MainNavigator';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { LoadingIndicator, OPENING_DURATION } from './components/LoadingIndicator';
 import { storageService } from './services/storageService';
 
 // 準備ができるまで、OS が出す静止画の実行画面を残す
@@ -32,6 +33,8 @@ function AppContent() {
 
   // null は確認中
   const [launchSeen, setLaunchSeen] = useState<boolean | null>(null);
+  // 2回目以降の起動で「ㅎ」を見せている間は true
+  const [opening, setOpening] = useState(true);
 
   useEffect(() => {
     storageService.getLaunchSeen().then(setLaunchSeen);
@@ -41,8 +44,11 @@ function AppContent() {
 
   useEffect(() => {
     // 初回は LaunchScreen が絵を表示できた時点で自分で消す
-    if (ready && launchSeen) SplashScreen.hide();
-  }, [ready, launchSeen]);
+    if (!ready || !launchSeen || !opening) return;
+    SplashScreen.hide();
+    const timer = setTimeout(() => setOpening(false), OPENING_DURATION);
+    return () => clearTimeout(timer);
+  }, [ready, launchSeen, opening]);
 
   if (!ready) return null;
 
@@ -51,11 +57,14 @@ function AppContent() {
       <LaunchScreen
         onDone={() => {
           storageService.saveLaunchSeen();
+          setOpening(false);
           setLaunchSeen(true);
         }}
       />
     );
   }
+
+  if (opening) return <LoadingIndicator immediate />;
 
   // Show login screen if no user
   if (!user) {
