@@ -110,7 +110,7 @@ export const UpcomingScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               />
             </View>
             <View style={styles.flex}>
-              {label('今日の問題', '日常会話の7日コース', 'いまここ', dark ? colors.primary[100] : HARU_BACKGROUND)}
+              {label('今日の問題', '日常会話を1日9問', 'いまここ', dark ? colors.primary[100] : HARU_BACKGROUND)}
             </View>
           </View>
 

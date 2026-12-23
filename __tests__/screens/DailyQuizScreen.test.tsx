@@ -156,10 +156,15 @@ describe('DailyQuizScreen', () => {
     q.accepted[0].split(' ').forEach((w) => fireEvent.press(screen.getByLabelText(w)));
     fireEvent.press(screen.getByText('答え合わせ'));
     fireEvent.press(await screen.findByText('結果を見る'));
+    // レベルが上がった日は、結果の前にお祝いを見せる
+    expect(screen.getByLabelText('レベルアップ！レベル2')).toBeTruthy();
+    expect(screen.getByText('これまでに1日ぶん学びました')).toBeTruthy();
+    expect(screen.queryByText('ホームへ')).toBeNull();
+    fireEvent.press(screen.getByText('結果を見る'));
 
     expect(onClose).not.toHaveBeenCalled();
     expect(screen.getByText('9問中6問せいかい')).toBeTruthy();
-    expect(screen.getByLabelText('レベルアップ！レベル2')).toBeTruthy();
+    expect(screen.getByLabelText('レベル2、あと1日でLv.3')).toBeTruthy();
     expect(screen.getByText(DAILY_UNITS[0][0].canDo)).toBeTruthy();
     expect(screen.getAllByTestId('correct')).toHaveLength(6);
     const missed = screen.getAllByTestId('missed');
@@ -172,5 +177,19 @@ describe('DailyQuizScreen', () => {
     await waitFor(() => expect(Speech.speak).toHaveBeenLastCalledWith(reply.ko, expect.anything()));
     fireEvent.press(screen.getByText('ホームへ'));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('レベルが上がらない日は、お祝いを出さずに結果を見せる', async () => {
+    await storageService.saveDaily({
+      ...(await storageService.getDaily(0)),
+      finishedDays: 9,
+      answers: { listening: [true, true, true], grammar: [true, true, true], order: [true, true] },
+    });
+    const screen = await open('order');
+    questions('order')[2].choices.forEach((_, i) => fireEvent.press(screen.getByTestId(`block-${i}`)));
+    fireEvent.press(screen.getByText('答え合わせ'));
+    fireEvent.press(await screen.findByText('結果を見る'));
+    expect(screen.queryByText('レベルアップ！')).toBeNull();
+    expect(screen.getByLabelText('レベル10、あと1日でLv.11')).toBeTruthy();
   });
 });
