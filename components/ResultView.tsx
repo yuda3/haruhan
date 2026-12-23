@@ -23,6 +23,8 @@ interface Action {
 
 interface ResultViewProps {
   label: string;
+  /** 見出しの下に置く、レベルの表示。 */
+  extra?: React.ReactNode;
   title: string;
   total: number;
   missed: Expression[];
@@ -38,6 +40,7 @@ interface ResultViewProps {
 /** 結果画面。点数よりも、まちがえた表現をその場で聞き直せることを優先する。 */
 export const ResultView: React.FC<ResultViewProps> = ({
   label,
+  extra,
   title,
   total,
   missed,
@@ -82,6 +85,8 @@ export const ResultView: React.FC<ResultViewProps> = ({
             <Text style={[styles.score, ink]}>{total}問中{correct.length}問せいかい</Text>
           </View>
         </View>
+
+        {extra}
 
         {canDo && (
           <View style={[styles.canDo, soft]}>

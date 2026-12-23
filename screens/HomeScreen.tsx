@@ -5,25 +5,26 @@ import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
 import { Companion } from '../components/Companion';
 import { Icon } from '../components/Icon';
+import { LevelRow } from '../components/LevelBar';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
 import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
-import { DAILY_STEPS, DailyKind, DailyProgress, dayLabel, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, levelOf, QUESTIONS_PER_STEP } from '../constants/daily';
 import { findHaru } from '../constants/haru';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { UPCOMING } from '../constants/upcoming';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { DAILY_UNITS } from '../data/dailyItems';
 import { phraseOfTheDay } from '../data/dailyPhrases';
-import { dailyLevel } from '../data/dailyQuestions';
+import { dailyLevel, unitFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
 import { msUntilMidnight } from '../utils/localDate';
 
 const WALK = require('../assets/haru/walk.png');
 const JUMP = require('../assets/haru/jump.png');
 const HARU_SIZE = 88;
+
 /** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
 const HARU_INK = '#493D38';
 
@@ -137,8 +138,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             {remaining > 0 ? `あと${remaining}問でおしまい` : 'ぜんぶできた！'}
           </Text>
           <Text style={[styles.theme, sub]}>
-            {dayLabel(daily)}　<Text style={[styles.themeTitle, ink]}>{DAILY_UNITS[daily.level][daily.day].title}</Text>
+            テーマ　<Text style={[styles.themeTitle, ink]}>{unitFor(daily).title}</Text>
           </Text>
+          <View style={styles.level}>
+            <LevelRow status={levelOf(daily)} />
+          </View>
         </View>
 
         {DAILY_STEPS.map((step, index) => {
@@ -311,6 +315,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 26, fontWeight: '700' },
   theme: { width: '100%', fontSize: 15, lineHeight: 22 },
   themeTitle: { fontWeight: '700' },
+  level: { width: '100%', marginTop: 6 },
   titleNote: { fontSize: TYPOGRAPHY.fontSize.base },
   card: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1 },
   currentCard: { padding: SPACING.md, borderWidth: 2 },

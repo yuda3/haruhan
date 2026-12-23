@@ -15,7 +15,7 @@ import { DAILY_STEPS, DailyKind, DailyProgress, isDayDone, QUESTIONS_PER_STEP } 
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { DailyQuestion, dailyLevel, getDailyQuestions } from '../data/dailyQuestions';
+import { DailyQuestion, dailyLevel, questionsFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
 import { localDate } from '../utils/localDate';
 
@@ -68,7 +68,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   if (progress && showResult) return <DailyResult progress={progress} onClose={onClose} />;
 
   const background = { backgroundColor: colors.background.ivory };
-  const question = progress && getDailyQuestions(kind, progress.level, progress.day)[index];
+  const question = progress && questionsFor(progress, kind)[index];
   if (!question) {
     return (
       <View style={[styles.screen, background]}>

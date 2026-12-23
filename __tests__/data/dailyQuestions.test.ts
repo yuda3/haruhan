@@ -1,21 +1,23 @@
-import { DAILY_STEPS } from '../../constants/daily';
-import { DAILY_UNITS, DAYS_PER_LEVEL, GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from '../../data/dailyItems';
+import { DAILY_STEPS, QUESTIONS_PER_STEP } from '../../constants/daily';
+import { DAILY_UNITS, GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from '../../data/dailyItems';
 import { dailyLevel, getDailyQuestions } from '../../data/dailyQuestions';
 
-const days = Array.from({ length: DAYS_PER_LEVEL }, (_, i) => i);
-const all = [0, 1, 2].flatMap((level) =>
-  days.flatMap((day) => DAILY_STEPS.flatMap(({ kind }) => getDailyQuestions(kind, level, day)))
+const all = DAILY_UNITS.flatMap((units, group) =>
+  units.flatMap((_, day) => DAILY_STEPS.flatMap(({ kind }) => getDailyQuestions(kind, group, day)))
 );
+const total = DAILY_UNITS.flat().length * DAILY_STEPS.length * QUESTIONS_PER_STEP;
 
 describe('今日の問題', () => {
-  it('レベル・種類ごとに21問あり、番号は重複しない', () => {
+  it('問題群・種類ごとに1日3問ずつあり、番号は重複しない', () => {
     const items = [...ORDER_ITEMS, ...LISTENING_ITEMS, ...GRAMMAR_ITEMS];
-    items.forEach((level) => expect(level).toHaveLength(21));
-    expect(new Set(items.flat().map((i) => i.id)).size).toBe(189);
+    [ORDER_ITEMS, LISTENING_ITEMS, GRAMMAR_ITEMS].forEach((kind) =>
+      kind.forEach((group, i) => expect(group).toHaveLength(DAILY_UNITS[i].length * QUESTIONS_PER_STEP))
+    );
+    expect(new Set(items.flat().map((i) => i.id)).size).toBe(total);
   });
 
-  it('7日で全問が出る', () => {
-    expect(new Set(all.map((q) => q.id)).size).toBe(189);
+  it('全部の日を終えると全問が出る', () => {
+    expect(new Set(all.map((q) => q.id)).size).toBe(total);
   });
 
   it('どの問題も選択肢が重複せず、正解がちょうど1つある', () => {
@@ -41,7 +43,7 @@ describe('今日の問題', () => {
   });
 
   it('どの日にもテーマの説明がある', () => {
-    expect(DAILY_UNITS.map((level) => level.length)).toEqual([7, 7, 7]);
+    expect(DAILY_UNITS).toHaveLength(3);
     DAILY_UNITS.flat().forEach((u) => expect(u.title && u.canDo && u.point).toBeTruthy());
   });
 

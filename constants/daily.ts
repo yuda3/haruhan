@@ -10,16 +10,18 @@ export type DailyKind = (typeof DAILY_STEPS)[number]['kind'];
 /** 1種類あたりの問題数。 */
 export const QUESTIONS_PER_STEP = 3;
 
-/** 7日コースのどこにいるか。日付ではなく、終えた日数で進む。 */
+/** 進み具合。日付ではなく、終えた日数で進む。 */
 export interface DailyProgress {
   /** 最後に開いた、または答えた日（端末の現地日付）。 */
   date: string;
-  /** 0〜2。 */
-  level: number;
-  /** レベルの中の何日目か。0〜6。 */
+  /** 今日より前に終えた日数。レベルはここから計算する。減ることはない。 */
+  finishedDays: number;
+  /** 次に解く問題群。DAILY_UNITS の長さ以上なら全部終えていて、これまでの問題をまぜて出す。 */
+  group: number;
+  /** 問題群の中の何日目か。0から。 */
   day: number;
-  /** 何周目か。レベル3を終えると、2周目（復習）としてレベル1に戻る。 */
-  round: number;
+  /** はじめた問題群。まぜて出すときは、ここから後ろを使う。 */
+  startGroup: number;
   /** 種類ごとの、答えた順の正誤。 */
   answers: Record<DailyKind, boolean[]>;
 }
@@ -27,6 +29,39 @@ export interface DailyProgress {
 export const isDayDone = ({ answers }: Pick<DailyProgress, 'answers'>): boolean =>
   DAILY_STEPS.every(({ kind }) => answers[kind].length >= QUESTIONS_PER_STEP);
 
-/** 例: レベル1・1日目。2周目からは「2周目・」がつく。 */
-export const dayLabel = ({ level, day, round }: Pick<DailyProgress, 'level' | 'day' | 'round'>): string =>
-  `${round > 1 ? `${round}周目・` : ''}レベル${level + 1}・${day + 1}日目`;
+/**
+ * レベルが上がる速さ。はじめは1日で1つ上がり、perStep レベルごとに1日ずつ長くかかる。maxDays 日で頭打ち。
+ * Lv.1〜9 は1日、Lv.10〜19 は2日、…、Lv.90 からはずっと10日。
+ */
+export const LEVEL_PACE = { perStep: 10, maxDays: 10 };
+
+export const daysForLevel = (level: number): number =>
+  Math.min(Math.floor(level / LEVEL_PACE.perStep) + 1, LEVEL_PACE.maxDays);
+
+export interface LevelStatus {
+  level: number;
+  /** 次のレベルまでの残り日数。 */
+  daysLeft: number;
+  /** 次のレベルまでの進み具合。0以上1未満。 */
+  ratio: number;
+}
+
+/** 正答率は関係なく、終えた日数だけで決まる。 */
+export const levelAt = (finishedDays: number, today = 0): LevelStatus => {
+  let level = 1;
+  let rest = finishedDays;
+  for (; rest >= daysForLevel(level); level++) rest -= daysForLevel(level);
+  const need = daysForLevel(level);
+  return { level, daysLeft: need - rest, ratio: (rest + today) / need };
+};
+
+/** 今のレベル。今日の分を終えたら1日と数え、途中なら解いた数だけ棒を進める。 */
+export const levelOf = (progress: Pick<DailyProgress, 'finishedDays' | 'answers'>): LevelStatus => {
+  if (isDayDone(progress)) return levelAt(progress.finishedDays + 1);
+  const solved = DAILY_STEPS.reduce((sum, { kind }) => sum + progress.answers[kind].length, 0);
+  return levelAt(progress.finishedDays, solved / (DAILY_STEPS.length * QUESTIONS_PER_STEP));
+};
+
+/** 今日の分を終えて、レベルが上がったか。 */
+export const leveledUp = (progress: Pick<DailyProgress, 'finishedDays' | 'answers'>): boolean =>
+  isDayDone(progress) && levelOf(progress).level > levelAt(progress.finishedDays).level;

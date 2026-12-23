@@ -2,15 +2,15 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { DailyProgress, dayLabel } from '../constants/daily';
+import { DailyProgress, levelOf } from '../constants/daily';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { DAILY_UNITS, DAYS_PER_LEVEL } from '../data/dailyItems';
+import { unitFor } from '../data/dailyQuestions';
 import { Button } from './Button';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
-import { StepBar } from './StepBar';
+import { LevelRow } from './LevelBar';
 
 interface DailyIntroProps {
   progress: DailyProgress;
@@ -23,7 +23,7 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
   const { user } = useAuth();
   const { colors, mode } = useTheme();
   const insets = useSafeAreaInsets();
-  const unit = DAILY_UNITS[progress.level][progress.day];
+  const unit = unitFor(progress);
   const ink = { color: colors.primary[800] };
   const accent = { color: colors.coral[700] };
   const card = {
@@ -46,14 +46,10 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
         <View style={mode === 'dark' && styles.companionDark}>
           <Companion character={user?.character} size={mode === 'dark' ? 128 : 160} />
         </View>
-        <Text style={[styles.label, styles.day, accent]}>{dayLabel(progress)}</Text>
+        <Text style={[styles.label, styles.day, accent]}>今日のテーマ</Text>
         <Text style={[styles.title, ink]} accessibilityRole="header">{unit.title}</Text>
-        <View
-          style={styles.days}
-          accessible
-          accessibilityLabel={`${DAYS_PER_LEVEL}日のうち${progress.day + 1}日目`}
-        >
-          <StepBar value={progress.day + 1} total={DAYS_PER_LEVEL} track={colors.primary[100]} />
+        <View style={styles.level}>
+          <LevelRow status={levelOf(progress)} />
         </View>
         <View style={[styles.card, card]}>
           <View>
@@ -82,7 +78,7 @@ const styles = StyleSheet.create({
   label: { fontSize: TYPOGRAPHY.fontSize.sm, lineHeight: 20, fontWeight: '700' },
   day: { marginTop: 12 },
   title: { fontSize: 28, lineHeight: 40, fontWeight: '700', textAlign: 'center' },
-  days: { width: 204, flexDirection: 'row', marginTop: 8 },
+  level: { width: 280, marginTop: 8 },
   card: { width: '100%', marginTop: 20, padding: 18, gap: 14, borderRadius: 22, borderWidth: 1 },
   canDo: { fontSize: 17, lineHeight: 26, fontWeight: '700' },
   point: { fontSize: 15, lineHeight: 25 },

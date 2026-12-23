@@ -37,7 +37,7 @@ describe('DailyQuizScreen', () => {
 
   it('その日の最初だけ、今日のテーマを見せる', async () => {
     const first = show('listening');
-    expect(await first.findByText('レベル1・1日目')).toBeTruthy();
+    expect(await first.findByLabelText('レベル1、あと1日でLv.2')).toBeTruthy();
     const { title, canDo, point } = DAILY_UNITS[0][0];
     [title, canDo, point].forEach((text) => expect(first.getByText(text)).toBeTruthy());
     expect(first.queryByText('答え合わせ')).toBeNull();
@@ -159,6 +159,7 @@ describe('DailyQuizScreen', () => {
 
     expect(onClose).not.toHaveBeenCalled();
     expect(screen.getByText('9問中6問せいかい')).toBeTruthy();
+    expect(screen.getByLabelText('レベルアップ！レベル2')).toBeTruthy();
     expect(screen.getByText(DAILY_UNITS[0][0].canDo)).toBeTruthy();
     expect(screen.getAllByTestId('correct')).toHaveLength(6);
     const missed = screen.getAllByTestId('missed');

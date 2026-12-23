@@ -1,6 +1,15 @@
-import { DailyKind, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
 import { Expression, UserLevel } from '../types';
-import { GRAMMAR_ITEMS, LISTENING_ITEMS, ORDER_ITEMS } from './dailyItems';
+import {
+  DAILY_UNITS,
+  DailyUnit,
+  GRAMMAR_ITEMS,
+  GrammarItem,
+  LISTENING_ITEMS,
+  ListeningItem,
+  ORDER_ITEMS,
+  OrderItem,
+} from './dailyItems';
 
 interface Base {
   id: string;
@@ -17,7 +26,7 @@ export type DailyQuestion =
   | (Base & { kind: 'grammar'; ko: string; answer: string; before: string; after: string; hint?: string });
 
 const LEVELS: UserLevel[] = ['beginner', 'intermediate', 'advanced'];
-/** コースを始めるレベル。始めたあとは、7日ごとに自動で上がる。 */
+/** プロフィールの学習レベル（初級・中級・上級）に合わせた、はじめの問題群。 */
 export const dailyLevel = (level?: UserLevel): number => Math.max(LEVELS.indexOf(level ?? 'beginner'), 0);
 
 /** 同じ seed なら同じ順。アプリを開き直しても選択肢が動かないようにする。 */
@@ -33,41 +42,74 @@ const shuffle = <T>(items: T[], seed: string): T[] => {
   return out;
 };
 
-/** day（0〜6）日目の3問。 */
-const pick = <T>(items: T[], day: number): T[] => items.slice(day * QUESTIONS_PER_STEP, (day + 1) * QUESTIONS_PER_STEP);
+const orderQuestion = ({ id, ja, words, alt = [], decoy }: OrderItem): DailyQuestion => {
+  const accepted = [words.join(' '), ...alt];
+  const blocks = decoy ? [...words, decoy] : words;
+  // はじめから正解の順に並ばないようにする
+  let choices = shuffle(blocks, id);
+  for (let n = 0; accepted.includes(choices.join(' ')); n++) choices = shuffle(blocks, id + n);
+  return { kind: 'order', id, ja, accepted, choices };
+};
 
-export const getDailyQuestions = (kind: DailyKind, level: number, day: number): DailyQuestion[] => {
-  if (kind === 'order') {
-    return pick(ORDER_ITEMS[level], day).map(({ id, ja, words, alt = [], decoy }) => {
-      const accepted = [words.join(' '), ...alt];
-      const blocks = decoy ? [...words, decoy] : words;
-      // はじめから正解の順に並ばないようにする
-      let choices = shuffle(blocks, id);
-      for (let n = 0; accepted.includes(choices.join(' ')); n++) choices = shuffle(blocks, id + n);
-      return { kind, id, ja, accepted, choices };
-    });
-  }
-  if (kind === 'listening') {
-    return pick(LISTENING_ITEMS[level], day).map(({ id, ko, ja, wrong = [], reply }) => {
-      const answer = reply?.answer ?? ja;
-      return { kind, id, ko, ja, answer, isReply: !!reply, choices: shuffle([answer, ...(reply?.wrong ?? wrong)], id) };
-    });
-  }
-  return pick(GRAMMAR_ITEMS[level], day).map(({ id, sentence, hint, answer, wrong, ja, note }) => {
-    const [before, after] = sentence.split('＿');
-    return {
-      kind,
-      id,
-      ja,
-      note,
-      hint,
-      answer,
-      before,
-      after,
-      ko: before + answer + after,
-      choices: shuffle([answer, ...wrong], id),
-    };
+const listeningQuestion = ({ id, ko, ja, wrong = [], reply }: ListeningItem): DailyQuestion => {
+  const answer = reply?.answer ?? ja;
+  const choices = shuffle([answer, ...(reply?.wrong ?? wrong)], id);
+  return { kind: 'listening', id, ko, ja, answer, isReply: !!reply, choices };
+};
+
+const grammarQuestion = ({ id, sentence, hint, answer, wrong, ja, note }: GrammarItem): DailyQuestion => {
+  const [before, after] = sentence.split('＿');
+  const choices = shuffle([answer, ...wrong], id);
+  return { kind: 'grammar', id, ja, note, hint, answer, before, after, ko: before + answer + after, choices };
+};
+
+/** 種類に合う問題群から pick で選び、問題の形にする。 */
+const build = (kind: DailyKind, pick: <T>(groups: T[][]) => T[]): DailyQuestion[] => {
+  if (kind === 'order') return pick(ORDER_ITEMS).map(orderQuestion);
+  if (kind === 'listening') return pick(LISTENING_ITEMS).map(listeningQuestion);
+  return pick(GRAMMAR_ITEMS).map(grammarQuestion);
+};
+
+const threeOf = <T>(items: T[], day: number): T[] =>
+  items.slice(day * QUESTIONS_PER_STEP, (day + 1) * QUESTIONS_PER_STEP);
+
+/** 問題群の day（0から）日目の3問。 */
+export const getDailyQuestions = (kind: DailyKind, group: number, day: number): DailyQuestion[] =>
+  build(kind, (groups) => threeOf(groups[group], day));
+
+/** これまでの問題をまぜた3問。全部出し終えるまで同じ問題は出ず、一回りするごとに順番を変える。 */
+export const getMixedQuestions = (kind: DailyKind, startGroup: number, turn: number): DailyQuestion[] =>
+  build(kind, (groups) => {
+    const pool = groups.slice(startGroup).flat();
+    const days = Math.floor(pool.length / QUESTIONS_PER_STEP);
+    return threeOf(shuffle(pool, `${kind}-${Math.floor(turn / days)}`), turn % days);
   });
+
+type Position = Pick<DailyProgress, 'group' | 'day' | 'startGroup' | 'finishedDays'>;
+
+const isMixed = ({ group }: Position): boolean => group >= DAILY_UNITS.length;
+
+/** 今日出す3問。 */
+export const questionsFor = (progress: Position, kind: DailyKind): DailyQuestion[] =>
+  isMixed(progress)
+    ? getMixedQuestions(kind, progress.startGroup, progress.finishedDays)
+    : getDailyQuestions(kind, progress.group, progress.day);
+
+const MIXED_UNIT: DailyUnit = {
+  title: 'おさらい',
+  canDo: 'これまでの表現を思い出して使える',
+  point: 'これまでに出た問題を、まぜて出します。忘れていても、だいじょうぶ。答えを見て思い出しましょう。',
+};
+
+/** 今日のテーマ。 */
+export const unitFor = (progress: Position): DailyUnit =>
+  isMixed(progress) ? MIXED_UNIT : DAILY_UNITS[progress.group][progress.day];
+
+/** 今日の分を終えたあとの、次の位置。まぜて出す間は動かさず、問題群が増えたらその先頭から始まる。 */
+export const nextPosition = (progress: Position): Pick<DailyProgress, 'group' | 'day'> => {
+  const { group, day } = progress;
+  if (isMixed(progress)) return { group, day };
+  return day + 1 < DAILY_UNITS[group].length ? { group, day: day + 1 } : { group: group + 1, day: 0 };
 };
 
 /** 結果画面で読み返すための形にする。 */

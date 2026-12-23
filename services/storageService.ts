@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
 import { DailyProgress, isDayDone } from '../constants/daily';
-import { DAILY_UNITS, DAYS_PER_LEVEL } from '../data/dailyItems';
+import { nextPosition } from '../data/dailyQuestions';
+import { fromVersion200 } from '../utils/migrateDaily';
 import { daysBetween, localDate } from '../utils/localDate';
 
 const KEYS = {
@@ -255,22 +256,22 @@ export const storageService = {
   },
 
   // 今日の問題。1日分を終えた次の日に、次の日の分へ進む。休んだり途中でやめたりした日は、同じところから
-  async getDaily(startLevel: number): Promise<DailyProgress> {
+  async getDaily(startGroup: number): Promise<DailyProgress> {
     const date = localDate();
     const answers: DailyProgress['answers'] = { order: [], listening: [], grammar: [] };
-    const fresh: DailyProgress = { date, level: startLevel, day: 0, round: 1, answers };
+    const fresh: DailyProgress = { date, finishedDays: 0, group: startGroup, day: 0, startGroup, answers };
     try {
       const userId = await this.getCurrentUserId();
       const raw = userId && (await AsyncStorage.getItem(KEYS.DAILY(userId)));
-      const saved: DailyProgress | null = raw ? JSON.parse(raw) : null;
+      const record = raw ? JSON.parse(raw) : null;
       // day がないのは、日付で問題を決めていたころの記録
-      if (typeof saved?.day !== 'number') return fresh;
+      if (typeof record?.day !== 'number') return fresh;
+      const saved: DailyProgress =
+        typeof record.finishedDays === 'number'
+          ? record
+          : fromVersion200(record, startGroup, await this.getLearningStats());
       if (saved.date === date || !isDayDone(saved)) return { ...saved, date };
-
-      const { level, day, round } = saved;
-      if (day + 1 < DAYS_PER_LEVEL) return { date, level, day: day + 1, round, answers };
-      if (level + 1 < DAILY_UNITS.length) return { date, level: level + 1, day: 0, round, answers };
-      return { date, level: 0, day: 0, round: round + 1, answers };
+      return { ...saved, ...nextPosition(saved), date, finishedDays: saved.finishedDays + 1, answers };
     } catch (error) {
       console.error('Error getting daily progress:', error);
       return fresh;

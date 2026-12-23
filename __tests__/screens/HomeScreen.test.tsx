@@ -46,6 +46,7 @@ describe('HomeScreen', () => {
     const screen = await open();
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
     expect(screen.getByText('はじめまして')).toBeTruthy();
+    expect(screen.getByLabelText('レベル1、あと1日でLv.2')).toBeTruthy();
     expect(screen.queryByText('つぎのHARUHAN')).toBeNull();
     fireEvent.press(screen.getByText('学習を始める'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
