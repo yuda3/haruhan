@@ -226,7 +226,7 @@ export const ProfileScreen: React.FC = () => {
   if (isLoading) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background.ivory }]}>
-        <LoadingIndicator message="データを読み込み中..." fullScreen />
+        <LoadingIndicator />
       </SafeAreaView>
     );
   }

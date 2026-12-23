@@ -6,13 +6,13 @@ import Animated, {
   Easing,
   interpolate,
   SharedValue,
-  useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg from 'react-native-svg';
+import { HieutStroke } from '../components/HieutStroke';
 import { HARU_BACKGROUND } from '../constants/appearance';
 import { BRAND } from '../constants/brand';
 
@@ -45,32 +45,8 @@ const MOVES: [number, number, number, number][] = [
   [1600, 17, -23, 1],
 ];
 
-const STROKES = [
-  { d: 'M195 395V425', length: 30, from: 200, to: 330 },
-  { d: 'M105 432H285', length: 180, from: 410, to: 680 },
-  { d: 'M195 478A52 52 0 0 0 195 582A52 52 0 0 0 195 478', length: 327, from: 780, to: 1270 },
-];
-
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-
-const Stroke: React.FC<{ time: SharedValue<number>; stroke: (typeof STROKES)[number] }> = ({ time, stroke }) => {
-  const { d, length, from, to } = stroke;
-  const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: interpolate(time.value, [from, to], [length, 0], 'clamp'),
-    // 丸い線端が書く前から点として見えるのを防ぐ
-    strokeOpacity: time.value > from ? 1 : 0,
-  }));
-  return (
-    <AnimatedPath
-      d={d}
-      stroke={INK}
-      strokeWidth={26}
-      strokeLinecap="round"
-      strokeDasharray={[length, length + 30]}
-      animatedProps={animatedProps}
-    />
-  );
-};
+/** 「ㅎ」の各画を書く [始まり, 終わり] */
+const STROKE_TIMES: [number, number][] = [[200, 330], [410, 680], [780, 1270]];
 
 const FadeUp: React.FC<{ time: SharedValue<number>; from: number; top: number; children: React.ReactNode }> = ({
   time, from, top, children,
@@ -132,8 +108,8 @@ export const LaunchScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       <StatusBar style="dark" />
       <View style={[styles.stage, { transform: [{ scale: fit }] }]}>
         <Svg width={STAGE.width} height={STAGE.height} style={StyleSheet.absoluteFill} fill="none">
-          {STROKES.map((stroke) => (
-            <Stroke key={stroke.d} time={time} stroke={stroke} />
+          {STROKE_TIMES.map(([from, to], i) => (
+            <HieutStroke key={from} index={i} time={time} from={from} to={to} color={INK} />
           ))}
         </Svg>
         <Animated.View style={[styles.haru, haruStyle]}>

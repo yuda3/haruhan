@@ -172,7 +172,7 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
   if (isLoading) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background.ivory }]}>
-        <LoadingIndicator message="データを読み込み中..." fullScreen />
+        <LoadingIndicator />
       </SafeAreaView>
     );
   }
