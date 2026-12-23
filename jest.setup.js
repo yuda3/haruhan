@@ -4,10 +4,18 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 // ネイティブが必要なアニメーションはテストでは動かさない
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
-  default: { View: require('react-native').View },
+  default: { View: require('react-native').View, createAnimatedComponent: (component) => component },
+  Easing: { linear: (t) => t },
+  interpolate: (_value, _input, output) => output[output.length - 1],
+  useAnimatedProps: (props) => props(),
+  useReducedMotion: jest.fn(() => false),
   useSharedValue: (value) => ({ value }),
   useAnimatedStyle: (style) => style(),
   withSpring: (value) => value,
   withTiming: (value) => value,
 }));
 jest.mock('expo-alternate-app-icons', () => ({ supportsAlternateIcons: false }));
+jest.mock('expo-splash-screen', () => ({
+  preventAutoHideAsync: jest.fn(async () => true),
+  hide: jest.fn(),
+}));

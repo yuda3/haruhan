@@ -9,6 +9,7 @@ const KEYS = {
   LEARNING_STATS: (userId: string) => `@learning_stats_${userId}`,
   THEME_MODE: '@theme_mode',
   APPEARANCE: '@appearance',
+  LAUNCH_SEEN: '@launch_seen',
   CATEGORY_PROGRESS: (userId: string) => `@category_progress_${userId}`,
   BADGES: (userId: string) => `@badges_${userId}`,
 };
@@ -258,6 +259,25 @@ export const storageService = {
 
   async getAppearance(): Promise<Appearance> {
     return parseAppearance(await AsyncStorage.getItem(KEYS.APPEARANCE));
+  },
+
+  // 起動アニメーション（最初の1回だけ見せる）
+  async getLaunchSeen(): Promise<boolean> {
+    try {
+      return (await AsyncStorage.getItem(KEYS.LAUNCH_SEEN)) !== null;
+    } catch (error) {
+      // 読めないときに毎回待たせないよう、見たことにする
+      console.error('Error getting launch flag:', error);
+      return true;
+    }
+  },
+
+  async saveLaunchSeen(): Promise<void> {
+    try {
+      await AsyncStorage.setItem(KEYS.LAUNCH_SEEN, '1');
+    } catch (error) {
+      console.error('Error saving launch flag:', error);
+    }
   },
 
   // Clear all data

@@ -132,6 +132,8 @@ npx expo prebuild --platform ios
 open ios/*.xcworkspace
 ```
 
+`app.json`의 아이콘이나 실행 화면을 바꾼 뒤에는 이미 있는 `ios` 폴더에 반영되지 않습니다. `npx expo prebuild --platform ios --clean`으로 폴더를 새로 만들어 주세요. Xcode에서 직접 고친 내용은 사라집니다.
+
 ⚠️ **주의**: `prebuild`를 실행하면 더 이상 Expo Go를 사용할 수 없습니다.
 
 ### Android 네이티브 프로젝트 생성

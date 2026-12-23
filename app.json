@@ -6,9 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/app-icons/coral.png",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "backgroundColor": "#FFFAF4"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -86,6 +83,14 @@
             }
           }
         ]
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FDEFE4",
+          "image": "./assets/launch/native.png",
+          "imageWidth": 132
+        }
       ]
     ]
   }
