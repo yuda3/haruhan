@@ -16,6 +16,27 @@ import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constant
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
 
+const ABOUT = `${BRAND.tagline}
+
+日常会話を中心に、韓国語を少しずつ学べる無料のアプリです。K-POPや旅行の表現も、テーマ別に練習できます。
+
+学習の記録は、この端末の中だけに保存されます。
+
+バージョン: ${BRAND.version}
+開発: ${BRAND.name} Team`;
+
+const HELP = `■ 今日の問題
+聞き取り・文法・並べかえを3問ずつ、1日9問です。ぜんぶ解いたら、その日はおしまい。途中でやめても、お休みした日があっても、続きから始められます。
+
+■ テーマと練習
+もっと学びたい日は、ホームの「テーマ」か、下の「練習」からどうぞ。ここでまちがえた問題は、ホームの「復習」でもう一度解けます。
+
+■ きせかえ
+アイコン、色、いっしょに学ぶキャラクターを、設定の「きせかえ」で変えられます。
+
+■ 学習の記録
+記録はこの端末の中だけにあります。アプリを削除すると、記録も消えます。`;
+
 interface SettingItemProps {
   icon: string;
   titleJa: string;
@@ -102,9 +123,7 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
     }
   };
 
-  const handleAbout = () => {
-    const title = `${BRAND.name}（ハルハン）について`;
-    const message = `バージョン: ${BRAND.version}\n\nK-POPや旅行で使える韓国語をクイズで学べます。\n\n開発: ${BRAND.name} Team`;
+  const showMessage = (title: string, message: string) => {
     if (Platform.OS === 'web') {
       window.alert(`${title}\n\n${message}`);
     } else {
@@ -112,16 +131,8 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
     }
   };
 
-  const handleHelp = () => {
-    if (Platform.OS === 'web') {
-      window.alert('ヘルプ\n\n使い方:\n\n1. ホーム画面からカテゴリを選択\n2. クイズに挑戦\n3. 結果を確認して復習\n4. 毎日学習して連続記録を伸ばそう！');
-    } else {
-      Alert.alert(
-        'ヘルプ',
-        '使い方:\n\n1. ホーム画面からカテゴリを選択\n2. クイズに挑戦\n3. 結果を確認して復習\n4. 毎日学習して連続記録を伸ばそう！'
-      );
-    }
-  };
+  const handleAbout = () => showMessage(`${BRAND.name}（ハルハン）について`, ABOUT);
+  const handleHelp = () => showMessage('ヘルプ・FAQ', HELP);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background.ivory }]}>
