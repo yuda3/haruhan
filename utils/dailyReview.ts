@@ -7,7 +7,7 @@ export const REVIEW_RULES = {
   /** 最初の復習で正解してから、もう一度出すまでの日数。 */
   secondAfter: 7,
   /** 1日に出す数。あふれた分は次の日にまわす。 */
-  perDay: 3,
+  perDay: 5,
 };
 
 export interface ReviewItem {
