@@ -257,12 +257,16 @@ describe('LoginScreen', () => {
   });
 
   describe('캐릭터 선택', () => {
-    it('should allow character selection', () => {
-      const { getByText } = render(<LoginScreen />);
-      
-      // First character should be selected by default
-      const firstCharacter = getByText('🐭');
-      expect(firstCharacter).toBeTruthy();
+    it('offers the twelve animals and saves the selected legacy key', async () => {
+      const { getByLabelText, getAllByRole, getByPlaceholderText, getByText } = render(<LoginScreen />);
+      expect(getAllByRole('radio')).toHaveLength(12);
+      expect(getByLabelText('ねずみ').props.accessibilityState.checked).toBe(true);
+      fireEvent.press(getByLabelText('りゅう'));
+      expect(getByLabelText('りゅう').props.accessibilityState.checked).toBe(true);
+      expect(getByLabelText('ねずみ').props.accessibilityState.checked).toBe(false);
+      fireEvent.changeText(getByPlaceholderText('田中太郎'), '田中太郎');
+      fireEvent.press(getByText('始める'));
+      await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中太郎', '🐲'));
     });
   });
 

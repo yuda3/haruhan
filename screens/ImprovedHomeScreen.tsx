@@ -1,3 +1,4 @@
+import { ZodiacAvatar } from '../components/Zodiac';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -231,7 +232,7 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
           accessibilityRole="button"
         >
           <View style={[styles.avatar, { backgroundColor: colors.sage[100] }]}>
-            <Text style={styles.avatarText}>{user?.character || '👤'}</Text>
+            <ZodiacAvatar value={user?.character} size={54} />
           </View>
           <View style={styles.headerText}>
             <Text style={[styles.greeting, { color: colors.primary[600] }]}>
@@ -447,9 +448,6 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  avatarText: {
-    fontSize: 30,
   },
   headerText: {
     flex: 1,

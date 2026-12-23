@@ -1,3 +1,4 @@
+import { ZodiacAvatar } from '../components/Zodiac';
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -423,8 +424,7 @@ const TabIcon = ({ focused, icon }: { focused: boolean; icon: string }) => {
 // Profile Tab Icon Component with dynamic character
 const ProfileTabIcon = ({ focused }: { focused: boolean }) => {
   const { user } = useAuth();
-  const character = user?.character || '👤';
-  return <Text style={{ fontSize: focused ? 26 : 24 }}>{character}</Text>;
+  return <ZodiacAvatar value={user?.character} size={focused ? 30 : 27} />;
 };
 
 // Main Tab Navigator

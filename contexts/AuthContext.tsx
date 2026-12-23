@@ -8,6 +8,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (name: string, character?: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateCharacter: (character: string) => Promise<void>;
   updateUserLevel: (level: UserLevel) => Promise<void>;
 }
 
@@ -61,6 +62,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const updateCharacter = async (character: string) => {
+    if (!user || user.character === character) return;
+    const updatedUser = { ...user, character };
+    await storageService.saveUser(updatedUser);
+    setUser(updatedUser);
+  };
+
   const updateUserLevel = async (level: UserLevel) => {
     try {
       if (user) {
@@ -78,7 +86,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout, updateUserLevel }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout, updateCharacter, updateUserLevel }}>
       {children}
     </AuthContext.Provider>
   );

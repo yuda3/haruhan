@@ -1,3 +1,4 @@
+import { ZodiacAvatar, ZodiacPicker } from '../components/Zodiac';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -98,7 +99,20 @@ const BADGE_DEFINITIONS: Badge[] = [
 ];
 
 export const ProfileScreen: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateCharacter } = useAuth();
+  const [editingCharacter, setEditingCharacter] = useState(false);
+  const [savingCharacter, setSavingCharacter] = useState(false);
+  const selectCharacter = async (key: string) => {
+    setSavingCharacter(true);
+    try {
+      await updateCharacter(key);
+      setEditingCharacter(false);
+    } catch {
+      Alert.alert('エラー', 'キャラクターを保存できませんでした。');
+    } finally {
+      setSavingCharacter(false);
+    }
+  };
   const { colors } = useTheme();
   const [stats, setStats] = useState<LearningStats | null>(null);
   const [badges, setBadges] = useState<Badge[]>([]);
@@ -241,11 +255,25 @@ export const ProfileScreen: React.FC = () => {
         {/* Profile Header */}
         <View style={styles.header}>
           <View style={[styles.avatar, { backgroundColor: colors.sage[100] }]}>
-            <Text style={styles.avatarText}>{user?.character || '👤'}</Text>
+            <ZodiacAvatar value={user?.character} size={94} />
           </View>
           <Text style={[styles.userName, { color: colors.primary[800] }]}>
             {user?.name || 'ユーザー'}
           </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityState={{ expanded: editingCharacter }}
+            disabled={savingCharacter}
+            onPress={() => setEditingCharacter(open => !open)}
+            style={{ padding: 12 }}
+          >
+            <Text style={{ color: colors.primary[800] }}>
+              {editingCharacter ? '閉じる' : 'キャラクターを変更'}
+            </Text>
+          </TouchableOpacity>
+          {editingCharacter && (
+            <ZodiacPicker value={user?.character} onSelect={selectCharacter} disabled={savingCharacter} />
+          )}
           <TouchableOpacity
             style={styles.levelContainer}
             onPress={handleLevelChange}
@@ -378,9 +406,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: SPACING.md,
-  },
-  avatarText: {
-    fontSize: 50,
   },
   userName: {
     fontSize: TYPOGRAPHY.fontSize['2xl'],

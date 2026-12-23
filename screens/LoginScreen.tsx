@@ -8,7 +8,6 @@ import {
   SafeAreaView,
   KeyboardAvoidingView,
   Platform,
-  TouchableOpacity,
   Alert,
   ScrollView,
 } from 'react-native';
@@ -18,24 +17,11 @@ import { COLORS, TYPOGRAPHY, SPACING, SHADOWS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { validateName } from '../utils/nameValidation';
 
-const CHARACTERS = [
-  { emoji: '🐭', name: '쥐' },
-  { emoji: '🐮', name: '소' },
-  { emoji: '🐯', name: '호랑이' },
-  { emoji: '🐰', name: '토끼' },
-  { emoji: '🐲', name: '용' },
-  { emoji: '🐍', name: '뱀' },
-  { emoji: '🐴', name: '말' },
-  { emoji: '🐑', name: '양' },
-  { emoji: '🐵', name: '원숭이' },
-  { emoji: '🐔', name: '닭' },
-  { emoji: '🐶', name: '개' },
-  { emoji: '🐷', name: '돼지' },
-];
+import { ZODIAC, ZodiacPicker } from '../components/Zodiac';
 
 export const LoginScreen: React.FC = () => {
   const [name, setName] = useState('');
-  const [selectedCharacter, setSelectedCharacter] = useState<string>(CHARACTERS[0].emoji);
+  const [selectedCharacter, setSelectedCharacter] = useState<string>(ZODIAC[0][0]);
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const { login } = useAuth();
@@ -121,21 +107,7 @@ export const LoginScreen: React.FC = () => {
 
             <View style={styles.characterContainer}>
               <Text style={styles.label}>キャラクターを選ぶ</Text>
-              <View style={styles.characterGrid}>
-                {CHARACTERS.map((char) => (
-                  <TouchableOpacity
-                    key={char.emoji}
-                    style={[
-                      styles.characterButton,
-                      selectedCharacter === char.emoji && styles.characterButtonSelected,
-                    ]}
-                    onPress={() => setSelectedCharacter(char.emoji)}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={styles.characterEmoji}>{char.emoji}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
+              <ZodiacPicker value={selectedCharacter} onSelect={setSelectedCharacter} />
             </View>
 
             <Button
@@ -251,30 +223,6 @@ const styles = StyleSheet.create({
   },
   characterContainer: {
     marginBottom: SPACING.lg,
-  },
-  characterGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-    marginTop: SPACING.sm,
-  },
-  characterButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: COLORS.background.ivory,
-    borderWidth: 2,
-    borderColor: COLORS.primary[200],
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  characterButtonSelected: {
-    borderColor: COLORS.sage[500],
-    backgroundColor: COLORS.sage[50],
-    borderWidth: 3,
-  },
-  characterEmoji: {
-    fontSize: 32,
   },
   featuresContainer: {
     marginTop: SPACING.xl,
