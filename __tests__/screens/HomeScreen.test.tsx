@@ -1,4 +1,5 @@
 import React from 'react';
+import { useReducedMotion } from 'react-native-reanimated';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AuthProvider } from '../../contexts/AuthContext';
@@ -43,6 +44,27 @@ describe('HomeScreen', () => {
   });
   afterEach(() => jest.useRealTimers());
 
+  it('目を開けた子だけが短くまばたきする', async () => {
+    const screen = await open();
+    expect(screen.getByTestId('home-idle')).toBeTruthy();
+    expect(screen.queryByTestId('companion-blink')).toBeNull();
+    act(() => { jest.advanceTimersByTime(1600); });
+    expect(screen.getByTestId('companion-blink')).toBeTruthy();
+    act(() => { jest.advanceTimersByTime(140); });
+    expect(screen.queryByTestId('companion-blink')).toBeNull();
+  });
+
+  it('視差効果を減らす設定なら動かさない', async () => {
+    const reduced = jest.mocked(useReducedMotion);
+    reduced.mockReturnValue(true);
+    try {
+      const screen = await open();
+      expect(screen.queryByTestId('home-idle')).toBeNull();
+    } finally {
+      reduced.mockReturnValue(false);
+    }
+  });
+
   it('はじめは1問目から始める', async () => {
     const screen = await open();
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
@@ -78,6 +100,8 @@ describe('HomeScreen', () => {
     const screen = await open();
     expect(screen.getByText('今日もおつかれさま！')).toBeTruthy();
     expect(screen.queryByText('学習をつづける')).toBeNull();
+    act(() => { jest.advanceTimersByTime(1600); });
+    expect(screen.queryByTestId('companion-blink')).toBeNull();
     fireEvent.press(screen.getByText('つぎのHARUHAN'));
     expect(actions.onOpenUpcoming).toHaveBeenCalled();
     await act(async () => { await jest.advanceTimersByTimeAsync(11 * 60 * 1000); });

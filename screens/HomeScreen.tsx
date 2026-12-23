@@ -3,7 +3,7 @@ import { AppState, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity,
 import { useFocusEffect } from '@react-navigation/native';
 import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
-import { Companion } from '../components/Companion';
+import { HomeCompanion } from '../components/HomeCompanion';
 import { Icon } from '../components/Icon';
 import { LevelRow } from '../components/LevelBar';
 import { LoadingIndicator } from '../components/LoadingIndicator';
@@ -11,7 +11,6 @@ import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
 import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
 import { DAILY_STEPS, DailyKind, DailyProgress, levelOf, QUESTIONS_PER_STEP } from '../constants/daily';
-import { findHaru } from '../constants/haru';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { UPCOMING } from '../constants/upcoming';
 import { useAuth } from '../contexts/AuthContext';
@@ -22,7 +21,6 @@ import { storageService } from '../services/storageService';
 import { countTomorrow, DailyReview } from '../utils/dailyReview';
 import { msUntilMidnight } from '../utils/localDate';
 
-const WALK = require('../assets/haru/walk.png');
 const HARU_SIZE = 88;
 
 /** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
@@ -195,10 +193,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {isDone && <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>}
                 {isCurrent && (
                   <View style={styles.haru}>
-                    <Companion
+                    <HomeCompanion
                       character={user?.character}
                       size={HARU_SIZE}
-                      pose={findHaru(user?.character)?.image ?? WALK}
                     />
                   </View>
                 )}
@@ -219,7 +216,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {remaining === 0 && (
           <View style={[styles.card, styles.currentCard, haruPanel, styles.stepRow]}>
             <View style={styles.haru}>
-              <Companion character={user?.character} size={HARU_SIZE} thumbsUp />
+              <HomeCompanion character={user?.character} size={HARU_SIZE} thumbsUp />
             </View>
             <View style={styles.flex}>
               <Text style={[styles.stepTitle, styles.onHaru]}>今日もおつかれさま！</Text>
