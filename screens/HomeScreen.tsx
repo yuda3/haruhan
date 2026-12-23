@@ -8,10 +8,11 @@ import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
-import { HARU_BACKGROUND } from '../constants/appearance';
+import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
 import { DAILY_STEPS, DailyKind, DailyProgress, dayLabel, QUESTIONS_PER_STEP } from '../constants/daily';
 import { findHaru } from '../constants/haru';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { UPCOMING } from '../constants/upcoming';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { DAILY_UNITS } from '../data/dailyItems';
@@ -31,6 +32,7 @@ interface HomeScreenProps {
   onOpenReview: () => void;
   onOpenThemes: () => void;
   onOpenProfile: () => void;
+  onOpenUpcoming: () => void;
 }
 
 interface HomeData {
@@ -50,7 +52,13 @@ const loadHome = async (level: number): Promise<HomeData> => {
   return { daily, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
 };
 
-export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenReview, onOpenThemes, onOpenProfile }) => {
+export const HomeScreen: React.FC<HomeScreenProps> = ({
+  onStartDaily,
+  onOpenReview,
+  onOpenThemes,
+  onOpenProfile,
+  onOpenUpcoming,
+}) => {
   const { user } = useAuth();
   const { colors, mode } = useTheme();
   const [data, setData] = useState<HomeData | null>(null);
@@ -210,6 +218,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
           </View>
         )}
 
+        {remaining === 0 && UPCOMING.length > 0 && (
+          <TouchableOpacity
+            style={[styles.upcoming, { backgroundColor: LAVENDER_PANEL[mode] }]}
+            onPress={onOpenUpcoming}
+            accessibilityRole="button"
+            accessibilityLabel={`つぎのHARUHAN ${UPCOMING[0].title}を準備中`}
+          >
+            <View style={[styles.number, { backgroundColor: colors.background.ivory }]}>
+              <Icon name={UPCOMING[0].icon} color={colors.primary[800]} />
+            </View>
+            <View style={styles.flex}>
+              <Text style={[styles.phraseLabel, ink]}>つぎのHARUHAN</Text>
+              <Text style={[styles.tileTitle, ink]}>{UPCOMING[0].title}を準備中</Text>
+            </View>
+            <Icon name="chevron" color={colors.primary[800]} size={18} />
+          </TouchableOpacity>
+        )}
+
         <View style={[styles.card, styles.phrase, panel]}>
           <View style={styles.flex}>
             <Text style={[styles.phraseLabel, sub]}>今日のひとこと</Text>
@@ -232,7 +258,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenRevi
             icon="mic"
             title="テーマ"
             note="K-POP・旅行"
-            background={mode === 'dark' ? '#43375A' : '#EBDDF7'}
+            background={LAVENDER_PANEL[mode]}
             color={colors.primary[800]}
             onPress={onOpenThemes}
           />
@@ -298,6 +324,7 @@ const styles = StyleSheet.create({
   doneText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
   haru: { marginVertical: -SPACING.sm },
   start: { marginTop: 14 },
+  upcoming: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: SPACING.md, borderRadius: 22 },
   phrase: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   phraseLabel: { fontSize: 13 },
   phraseKo: { fontSize: TYPOGRAPHY.fontSize['2xl'], fontWeight: '700', marginTop: 2 },

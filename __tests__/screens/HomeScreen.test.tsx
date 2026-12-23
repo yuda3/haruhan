@@ -17,6 +17,7 @@ const actions = {
   onOpenReview: jest.fn(),
   onOpenThemes: jest.fn(),
   onOpenProfile: jest.fn(),
+  onOpenUpcoming: jest.fn(),
 };
 const solve = async (kind: DailyKind, count = 3) => {
   const daily = await storageService.getDaily(0);
@@ -45,6 +46,7 @@ describe('HomeScreen', () => {
     const screen = await open();
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
     expect(screen.getByText('はじめまして')).toBeTruthy();
+    expect(screen.queryByText('つぎのHARUHAN')).toBeNull();
     fireEvent.press(screen.getByText('学習を始める'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
     expect(screen.getByText('0問')).toBeTruthy();
@@ -74,6 +76,8 @@ describe('HomeScreen', () => {
     const screen = await open();
     expect(screen.getByText('今日もおつかれさま！')).toBeTruthy();
     expect(screen.queryByText('学習をつづける')).toBeNull();
+    fireEvent.press(screen.getByText('つぎのHARUHAN'));
+    expect(actions.onOpenUpcoming).toHaveBeenCalled();
     await act(async () => { await jest.advanceTimersByTimeAsync(11 * 60 * 1000); });
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
   });

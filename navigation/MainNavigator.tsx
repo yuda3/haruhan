@@ -7,6 +7,7 @@ import { Avatar } from '../components/Avatar';
 import { Icon } from '../components/Icon';
 import { HomeScreen } from '../screens/HomeScreen';
 import { DailyQuizScreen } from '../screens/DailyQuizScreen';
+import { UpcomingScreen } from '../screens/UpcomingScreen';
 import { ThemeScreen } from '../screens/ThemeScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
@@ -26,6 +27,7 @@ import { storageService } from '../services/storageService';
 type HomeStackParamList = {
   HomeMain: undefined;
   Themes: undefined;
+  Upcoming: undefined;
   DailyQuiz: { kind: DailyKind };
   QuizSetup: { category?: QuizCategory };
   Quiz: undefined;
@@ -156,6 +158,7 @@ function HomeStack() {
             onStartDaily={(kind) => props.navigation.navigate('DailyQuiz', { kind })}
             onOpenReview={() => props.navigation.getParent()?.navigate('PracticeTab')}
             onOpenThemes={() => props.navigation.navigate('Themes')}
+            onOpenUpcoming={() => props.navigation.navigate('Upcoming')}
             onOpenProfile={() => props.navigation.getParent()?.navigate('ProfileTab')}
           />
         )}
@@ -164,6 +167,9 @@ function HomeStack() {
         {(props: NativeStackScreenProps<HomeStackParamList, 'DailyQuiz'>) => (
           <DailyQuizScreen kind={props.route.params.kind} onClose={() => props.navigation.goBack()} />
         )}
+      </Stack.Screen>
+      <Stack.Screen name="Upcoming">
+        {(props) => <UpcomingScreen onBack={() => props.navigation.goBack()} />}
       </Stack.Screen>
       <Stack.Screen name="Themes">
         {(props) => (
@@ -468,8 +474,10 @@ export function MainNavigator() {
         options={({ route }) => ({
           tabBarLabel: 'ホーム',
           tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
-          // 問題を解いている間はタブを隠す
-          tabBarStyle: getFocusedRouteNameFromRoute(route) === 'DailyQuiz' ? { display: 'none' } : tabBarStyle,
+          // 問題を解いている間と、予告を見ている間はタブを隠す
+          tabBarStyle: ['DailyQuiz', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
+            ? { display: 'none' }
+            : tabBarStyle,
         })}
       />
       <Tab.Screen

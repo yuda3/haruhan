@@ -58,6 +58,9 @@ export const ACCENT_OPTIONS: { id: AccentId; label: string; scale: Scale; onAcce
 /** ハルの絵の背景色。絵はこの色の上に乗せる。 */
 export const HARU_BACKGROUND = '#FDEFE4';
 
+/** アクセントカラーと別の色で目立たせたいときの、うすい紫。 */
+export const LAVENDER_PANEL = { light: '#EBDDF7', dark: '#43375A' };
+
 export const invertScale = (s: Scale): Scale =>
   scale(s[900], s[800], s[700], s[600], s[500], s[400], s[300], s[200], s[100], s[50]);
 
