@@ -110,6 +110,7 @@ HARUHANは、これからも少しずつ育っていきます。
 | 올리는 곳 | 파일 | 크기 |
 | --- | --- | --- |
 | App Store · iPhone 6.9인치 | `iphone-1`~`6` | 1320 × 2868 |
+| App Store · iPhone 6.1/6.3인치 (Dynamic Island, 중형 디스플레이) | `iphone63-1`~`6` | 1206 × 2622 |
 | App Store · iPad 13인치 (iPad를 지원하는 앱은 필수) | `ipad-1`~`6` | 2064 × 2752 |
 | Google Play · 휴대전화 | `android-1`~`6` | 1080 × 1920 |
 | Google Play · 그래픽 이미지 | `android-feature.jpg` | 1024 × 500 |
