@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -10,77 +10,27 @@ import {
   FlatList,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Card } from '../components/Card';
-import { HaruCard } from '../components/HaruCard';
-import { Button } from '../components/Button';
-import { ProgressBar } from '../components/ProgressBar';
+import { Icon } from '../components/Icon';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
-import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
-import { LearningStats, CategoryProgress, QuizCategory } from '../types';
+import { CategoryProgress, QuizCategory } from '../types';
 import { CATEGORY_CONFIGS } from '../data/categoryConfig';
 
-interface ImprovedHomeScreenProps {
-  onStartQuiz: () => void;
-  onCategorySelect?: (category: QuizCategory) => void;
-  onNavigateToProfile?: () => void;
-  onNavigateToSettings?: () => void;
-  userName?: string;
+interface ThemeScreenProps {
+  onCategorySelect: (category: QuizCategory) => void;
+  onBack: () => void;
 }
 
-export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
-  onStartQuiz,
-  onCategorySelect,
-  onNavigateToProfile,
-  onNavigateToSettings,
-  userName = 'ユーザー',
-}) => {
-  const { user } = useAuth();
+export const ThemeScreen: React.FC<ThemeScreenProps> = ({ onCategorySelect, onBack }) => {
   const { colors } = useTheme();
-  const [stats, setStats] = useState<LearningStats | null>(null);
-  const [categoryProgress, setCategoryProgress] = useState<CategoryProgress[]>([]);
-  const [todayQuizCount, setTodayQuizCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [categoryProgress, setCategoryProgress] = useState<CategoryProgress[] | null>(null);
 
-  const loadData = React.useCallback(async () => {
-    try {
-      setIsLoading(true);
-      const learningStats = await storageService.getLearningStats();
-      setStats(learningStats);
-
-      const progress = await storageService.getCategoryProgress();
-      setCategoryProgress(progress);
-
-      // 오늘 완료한 총 문제 수 계산
-      const today = new Date().toISOString().split('T')[0];
-      const allResults = await storageService.getQuizResults();
-      const todayResults = allResults.filter(result => {
-        const resultDate = new Date(result.completedAt).toISOString().split('T')[0];
-        return resultDate === today;
-      });
-      // 퀴즈 세션 개수가 아니라 총 문제 수를 계산
-      const totalQuestionsToday = todayResults.reduce((sum, result) => sum + result.totalQuestions, 0);
-      setTodayQuizCount(totalQuestionsToday);
-    } catch (error) {
-      console.error('Error loading data:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  // 화면이 포커스될 때마다 데이터 다시 로드
   useFocusEffect(
-    React.useCallback(() => {
-      if (user) {
-        loadData();
-      } else {
-        setStats(null);
-        setCategoryProgress([]);
-        setTodayQuizCount(0);
-      }
-    }, [user, loadData])
+    useCallback(() => {
+      storageService.getCategoryProgress().then(setCategoryProgress);
+    }, [])
   );
 
   const isCategoryUnlocked = useCallback(
@@ -96,7 +46,7 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
 
       // Check if required category is completed
       if (requirement.requiredCategory) {
-        const requiredProgress = categoryProgress.find(
+        const requiredProgress = categoryProgress?.find(
           (p) => p.category === requirement.requiredCategory
         );
 
@@ -117,7 +67,7 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
 
   const getCategoryProgressData = useCallback(
     (categoryId: QuizCategory) => {
-      return categoryProgress.find((p) => p.category === categoryId);
+      return categoryProgress?.find((p) => p.category === categoryId);
     },
     [categoryProgress]
   );
@@ -149,27 +99,12 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
         return;
       }
 
-      if (onCategorySelect) {
-        onCategorySelect(categoryId);
-      } else {
-        onStartQuiz();
-      }
+      onCategorySelect(categoryId);
     },
-    [isCategoryUnlocked, onCategorySelect, onStartQuiz]
+    [isCategoryUnlocked, onCategorySelect]
   );
 
-  const dailyGoal = useMemo(() => stats?.dailyGoal || 5, [stats?.dailyGoal]);
-
-  const todayProgress = useMemo(
-    () => Math.min((todayQuizCount / dailyGoal) * 100, 100),
-    [todayQuizCount, dailyGoal]
-  );
-
-  const currentStreak = useMemo(() => stats?.currentStreak || 0, [stats?.currentStreak]);
-
-  const totalScore = useMemo(() => stats?.totalCorrectAnswers || 0, [stats?.totalCorrectAnswers]);
-
-  if (isLoading) {
+  if (!categoryProgress) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background.ivory }]}>
         <LoadingIndicator />
@@ -186,98 +121,15 @@ export const ImprovedHomeScreen: React.FC<ImprovedHomeScreenProps> = ({
         bounces={true}
         alwaysBounceVertical={false}
       >
-        {/* Top Bar with Stats */}
-        <View style={styles.topBar}>
-          <View style={styles.topBarLeft}>
-            <View
-              style={[styles.statPill, { backgroundColor: colors.sage[100] }]}
-              accessibilityLabel={`総合スコア: ${totalScore}点`}
-              accessibilityRole="text"
-            >
-              <Text style={styles.statPillIcon}>⭐</Text>
-              <Text style={[styles.statPillText, { color: colors.sage[700] }]}>
-                {totalScore}
-              </Text>
-            </View>
-            <View
-              style={[styles.statPill, { backgroundColor: colors.coral[100] }]}
-              accessibilityLabel={`連続学習: ${currentStreak}日間`}
-              accessibilityRole="text"
-            >
-              <Text style={styles.statPillIcon}>🔥</Text>
-              <Text style={[styles.statPillText, { color: colors.coral[700] }]}>
-                {currentStreak}日
-              </Text>
-            </View>
-          </View>
-
-          <TouchableOpacity
-            onPress={onNavigateToSettings}
-            style={[styles.iconButton, { backgroundColor: colors.background.cream }]}
-            accessibilityLabel="設定"
-            accessibilityHint="設定画面を開きます"
-            accessibilityRole="button"
-          >
-            <Text style={styles.iconText}>⚙️</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Welcome Section with Profile */}
-        <TouchableOpacity
-          style={styles.header}
-          onPress={onNavigateToProfile}
-          activeOpacity={0.8}
-          accessibilityLabel={`プロフィール: ${userName}さん`}
-          accessibilityHint="プロフィール画面を開きます"
-          accessibilityRole="button"
-        >
-          <View style={[styles.avatar, { backgroundColor: colors.sage[100] }]}>
-            <Text style={styles.avatarText}>{user?.character || '👤'}</Text>
-          </View>
-          <View style={styles.headerText}>
-            <Text style={[styles.greeting, { color: colors.primary[600] }]}>
-              おはようございます
-            </Text>
-            <Text style={[styles.userName, { color: colors.primary[800] }]}>
-              {userName}さん
-            </Text>
-          </View>
+        <TouchableOpacity onPress={onBack} style={styles.back} accessibilityRole="button" accessibilityLabel="ホームに戻る">
+          <Icon name="back" color={colors.primary[700]} />
+          <Text style={[styles.backText, { color: colors.primary[700] }]}>ホーム</Text>
         </TouchableOpacity>
-
-        <HaruCard />
-
-        {/* Today's Progress Card */}
-        <Card style={styles.progressCard} variant="elevated">
-          <Text style={[styles.cardTitle, { color: colors.primary[800] }]}>
-            今日の学習進捗
-          </Text>
-          <ProgressBar progress={todayProgress} label="完了率" showPercentage={true} />
-
-          {currentStreak >= 3 && (
-            <View style={[styles.streakBanner, { backgroundColor: colors.sage[50] }]}>
-              <Text style={styles.streakIcon}>🔥</Text>
-              <Text style={[styles.streakText, { color: colors.sage[700] }]}>
-                {currentStreak}日連続で学習中！素晴らしい！
-              </Text>
-            </View>
-          )}
-        </Card>
-
-        {/* Main Action Button */}
-        <View style={styles.mainActionContainer}>
-          <Button
-            title="クイズを始める"
-            onPress={onStartQuiz}
-            size="lg"
-            variant="primary"
-            fullWidth
-          />
-        </View>
 
         {/* Learning Categories */}
         <View style={styles.categoriesSection}>
           <Text style={[styles.sectionTitle, { color: colors.primary[800] }]}>
-            K-POP学習カテゴリー
+            テーマからえらぶ
           </Text>
 
           <FlatList
@@ -401,97 +253,8 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING['3xl'],
     flexGrow: 1,
   },
-  topBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: SPACING.lg,
-  },
-  topBarLeft: {
-    flexDirection: 'row',
-    gap: SPACING.sm,
-  },
-  statPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    borderRadius: 9999,
-    gap: SPACING.xs,
-    ...SHADOWS.soft,
-  },
-  statPillIcon: {
-    fontSize: 16,
-  },
-  statPillText: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    fontWeight: '700',
-  },
-  iconButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...SHADOWS.soft,
-  },
-  iconText: {
-    fontSize: 20,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: SPACING.xl,
-    gap: SPACING.md,
-  },
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    fontSize: 30,
-  },
-  headerText: {
-    flex: 1,
-  },
-  greeting: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    marginBottom: 2,
-  },
-  userName: {
-    fontSize: TYPOGRAPHY.fontSize['2xl'],
-    fontWeight: '700',
-  },
-  progressCard: {
-    marginBottom: SPACING.lg,
-  },
-  cardTitle: {
-    fontSize: TYPOGRAPHY.fontSize.lg,
-    fontWeight: '600',
-    marginBottom: SPACING.md,
-  },
-  streakBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: SPACING.md,
-    padding: SPACING.sm,
-    borderRadius: BORDER_RADIUS.md,
-    gap: SPACING.sm,
-  },
-  streakIcon: {
-    fontSize: 20,
-  },
-  streakText: {
-    fontSize: TYPOGRAPHY.fontSize.sm,
-    fontWeight: '600',
-    flex: 1,
-  },
-  mainActionContainer: {
-    marginBottom: SPACING.xl,
-  },
+  back: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', minHeight: 44, paddingRight: SPACING.md },
+  backText: { fontSize: TYPOGRAPHY.fontSize.lg },
   categoriesSection: {
     marginBottom: SPACING.xl,
   },

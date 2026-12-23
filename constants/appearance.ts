@@ -5,15 +5,13 @@ import { LIGHT_COLORS } from './theme';
 
 export type IconColorId = 'coral' | 'mint' | 'lavender' | 'sky' | 'cream' | 'butter';
 export type AccentId = 'sage' | 'coral' | 'mint' | 'lavender' | 'sky' | 'butter';
-export type HomeHaruId = 'none' | 'greeting' | 'pencil';
 
 export interface Appearance {
   icon: IconColorId;
   accent: AccentId;
-  homeHaru: HomeHaruId;
 }
 
-export const DEFAULT_APPEARANCE: Appearance = { icon: 'coral', accent: 'coral', homeHaru: 'greeting' };
+export const DEFAULT_APPEARANCE: Appearance = { icon: 'coral', accent: 'coral' };
 
 /** コーラルは app.json の標準アイコン。ほかは expo-alternate-app-icons に登録した名前と対応する。 */
 export const ICON_OPTIONS: { id: IconColorId; label: string; image: ImageSourcePropType }[] = [
@@ -57,18 +55,8 @@ export const ACCENT_OPTIONS: { id: AccentId; label: string; scale: Scale; onAcce
   },
 ];
 
+/** ハルの絵の背景色。絵はこの色の上に乗せる。 */
 export const HARU_BACKGROUND = '#FDEFE4';
-
-export const HOME_HARU_OPTIONS: {
-  id: HomeHaruId;
-  label: string;
-  message?: string;
-  image?: ImageSourcePropType;
-}[] = [
-  { id: 'none', label: 'なし' },
-  { id: 'greeting', label: 'あいさつ', message: 'おかえり！', image: require('../assets/kisekae/haru-greeting.png') },
-  { id: 'pencil', label: '鉛筆', message: '今日も3分、\nいっしょに。', image: require('../assets/kisekae/haru-pencil.png') },
-];
 
 export const invertScale = (s: Scale): Scale =>
   scale(s[900], s[800], s[700], s[600], s[500], s[400], s[300], s[200], s[100], s[50]);
@@ -82,7 +70,6 @@ export const parseAppearance = (raw: string | null): Appearance => {
     return {
       icon: pick(ICON_OPTIONS, saved?.icon, DEFAULT_APPEARANCE.icon),
       accent: pick(ACCENT_OPTIONS, saved?.accent, DEFAULT_APPEARANCE.accent),
-      homeHaru: pick(HOME_HARU_OPTIONS, saved?.homeHaru, DEFAULT_APPEARANCE.homeHaru),
     };
   } catch {
     return DEFAULT_APPEARANCE;

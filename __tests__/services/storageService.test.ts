@@ -1,3 +1,4 @@
+import { localDate } from '../../utils/localDate';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { storageService } from '../../services/storageService';
 import { QuizResult, LearningStats } from '../../types';
@@ -103,7 +104,7 @@ describe('storageService', () => {
     it('should increment streak when studying on consecutive days', async () => {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
-      const yesterdayStr = yesterday.toISOString().split('T')[0];
+      const yesterdayStr = localDate(yesterday);
 
       const existingStats: LearningStats = {
         totalQuizzesTaken: 5,
@@ -156,7 +157,7 @@ describe('storageService', () => {
     });
 
     it('should maintain streak when studying on same day', async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDate();
 
       const existingStats: LearningStats = {
         totalQuizzesTaken: 2,
@@ -205,7 +206,7 @@ describe('storageService', () => {
     it('should reset streak to 1 when gap is 2+ days', async () => {
       const threeDaysAgo = new Date();
       threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
-      const threeDaysAgoStr = threeDaysAgo.toISOString().split('T')[0];
+      const threeDaysAgoStr = localDate(threeDaysAgo);
 
       const existingStats: LearningStats = {
         totalQuizzesTaken: 10,
@@ -254,7 +255,7 @@ describe('storageService', () => {
     it('should update longest streak when current exceeds it', async () => {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
-      const yesterdayStr = yesterday.toISOString().split('T')[0];
+      const yesterdayStr = localDate(yesterday);
 
       const existingStats: LearningStats = {
         totalQuizzesTaken: 15,

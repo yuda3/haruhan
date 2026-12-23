@@ -54,7 +54,7 @@ export const LIGHT_COLORS = {
   },
   // Backgrounds
   background: {
-    ivory: '#FAFAFA',
+    ivory: '#FFFAF4',
     cream: '#F8F6F4',
     warmWhite: '#FFF9F5',
   },

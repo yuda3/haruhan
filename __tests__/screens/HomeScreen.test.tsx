@@ -1,0 +1,82 @@
+import React from 'react';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AuthProvider } from '../../contexts/AuthContext';
+import { ThemeProvider } from '../../contexts/ThemeContext';
+import { HomeScreen } from '../../screens/HomeScreen';
+import { storageService } from '../../services/storageService';
+
+jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: (effect: () => void) => require('react').useEffect(effect, [effect]),
+}));
+jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
+
+const actions = {
+  onStartDaily: jest.fn(),
+  onOpenReview: jest.fn(),
+  onOpenThemes: jest.fn(),
+  onOpenProfile: jest.fn(),
+};
+const open = async () => {
+  const screen = render(<AuthProvider><ThemeProvider><HomeScreen {...actions} /></ThemeProvider></AuthProvider>);
+  await screen.findByText('田中さん、おかえり！');
+  return screen;
+};
+const stats = (lastStudyDate: string) => ['@learning_stats_u1', JSON.stringify({ currentStreak: 7, lastStudyDate })];
+
+describe('HomeScreen', () => {
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    jest.useFakeTimers({ now: new Date(2026, 0, 10, 23, 50) });
+    await AsyncStorage.clear();
+    await AsyncStorage.multiSet([
+      ['@current_user_id', 'u1'],
+      ['@user', JSON.stringify({ id: 'u1', name: '田中', character: '🐰', createdAt: '2026-01-01' })],
+    ]);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('はじめは1問目から始める', async () => {
+    const screen = await open();
+    expect(screen.getByText('あと3問でおしまい')).toBeTruthy();
+    fireEvent.press(screen.getByText('学習を始める'));
+    expect(actions.onStartDaily).toHaveBeenCalledWith('order');
+    expect(screen.getByText('まだありません')).toBeTruthy();
+  });
+
+  it('解いた問題に印をつけ、次の問題へ進む', async () => {
+    await storageService.completeDaily('order');
+    const screen = await open();
+    expect(within(screen.getByTestId('step-order')).getByText('できた！')).toBeTruthy();
+    fireEvent.press(within(screen.getByTestId('step-listening')).getByText('学習をつづける'));
+    expect(actions.onStartDaily).toHaveBeenCalledWith('listening');
+  });
+
+  it('3問終わればおしまい。0時を過ぎると新しい3問になる', async () => {
+    await storageService.completeDaily('order');
+    await storageService.completeDaily('listening');
+    await storageService.completeDaily('grammar');
+    const screen = await open();
+    expect(screen.getByText('今日もおつかれさま！')).toBeTruthy();
+    expect(screen.queryByText('学習をつづける')).toBeNull();
+    await act(async () => { await jest.advanceTimersByTimeAsync(11 * 60 * 1000); });
+    expect(screen.getByText('あと3問でおしまい')).toBeTruthy();
+  });
+
+  it('連続日数は昨日まで続いていれば出し、途切れたら出さない', async () => {
+    await AsyncStorage.multiSet([stats('2026-01-09') as [string, string]]);
+    const kept = await open();
+    expect(kept.getByText('7日連続')).toBeTruthy();
+    kept.unmount();
+    await AsyncStorage.multiSet([stats('2026-01-08') as [string, string]]);
+    expect((await open()).queryByText('7日連続')).toBeNull();
+  });
+
+  it('復習は同じ問題を重ねて数えない', async () => {
+    const result = { category: 'basic', incorrectAnswers: [1, 2] };
+    await AsyncStorage.setItem('@quiz_results_u1', JSON.stringify([result, { ...result, incorrectAnswers: [2, 3] }]));
+    const screen = await open();
+    fireEvent.press(screen.getByText('3問'));
+    expect(actions.onOpenReview).toHaveBeenCalled();
+  });
+});

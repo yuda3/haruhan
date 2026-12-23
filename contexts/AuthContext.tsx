@@ -9,6 +9,7 @@ interface AuthContextType {
   login: (name: string, character?: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUserLevel: (level: UserLevel) => Promise<void>;
+  updateCharacter: (character: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -77,8 +78,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const updateCharacter = async (character: string) => {
+    if (!user) return;
+    const updatedUser: User = { ...user, character };
+    await storageService.saveUser(updatedUser);
+    setUser(updatedUser);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout, updateUserLevel }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout, updateUserLevel, updateCharacter }}>
       {children}
     </AuthContext.Provider>
   );

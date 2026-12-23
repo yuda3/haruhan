@@ -1,0 +1,276 @@
+import React, { useCallback, useState } from 'react';
+import { AppState, Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { Avatar } from '../components/Avatar';
+import { Button } from '../components/Button';
+import { Icon } from '../components/Icon';
+import { LoadingIndicator } from '../components/LoadingIndicator';
+import { SpeechButton } from '../components/SpeechButton';
+import { HARU_BACKGROUND } from '../constants/appearance';
+import { DAILY_STEPS, DailyKind } from '../constants/daily';
+import { findHaru } from '../constants/haru';
+import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import { phraseOfTheDay } from '../data/dailyPhrases';
+import { storageService } from '../services/storageService';
+import { msUntilMidnight } from '../utils/localDate';
+
+const WALK = require('../assets/haru/walk.png');
+const JUMP = require('../assets/haru/jump.png');
+/** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
+const HARU_INK = '#493D38';
+
+interface HomeScreenProps {
+  onStartDaily: (kind: DailyKind) => void;
+  onOpenReview: () => void;
+  onOpenThemes: () => void;
+  onOpenProfile: () => void;
+}
+
+interface HomeData {
+  done: DailyKind[];
+  streak: number;
+  reviewCount: number;
+  phrase: ReturnType<typeof phraseOfTheDay>;
+}
+
+const loadHome = async (): Promise<HomeData> => {
+  const [done, stats, results] = await Promise.all([
+    storageService.getDailyDone(),
+    storageService.getLearningStats(),
+    storageService.getQuizResults(),
+  ]);
+  const toReview = new Set(results.flatMap((r) => r.incorrectAnswers.map((id) => `${r.category}:${id}`)));
+  return { done, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
+};
+
+export const HomeScreen: React.FC<HomeScreenProps> = ({ onStartDaily, onOpenReview, onOpenThemes, onOpenProfile }) => {
+  const { user } = useAuth();
+  const { colors, mode } = useTheme();
+  const [data, setData] = useState<HomeData | null>(null);
+
+  // 開いたとき・アプリに戻ったとき・日付が変わったときに読み直す
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      let midnight: ReturnType<typeof setTimeout>;
+      const refresh = async () => {
+        clearTimeout(midnight);
+        midnight = setTimeout(refresh, msUntilMidnight());
+        const next = await loadHome();
+        if (active) setData(next);
+      };
+      refresh();
+      const appState = AppState.addEventListener('change', (state) => {
+        if (state === 'active') refresh();
+      });
+      return () => {
+        active = false;
+        clearTimeout(midnight);
+        appState.remove();
+      };
+    }, [user?.id])
+  );
+
+  const safeArea = [styles.safeArea, { backgroundColor: colors.background.ivory }];
+  if (!data) {
+    return (
+      <SafeAreaView style={safeArea}>
+        <LoadingIndicator />
+      </SafeAreaView>
+    );
+  }
+
+  const { done, streak, reviewCount, phrase } = data;
+  const remaining = DAILY_STEPS.filter((s) => !done.includes(s.kind));
+  const current = remaining[0]?.kind;
+  const ink = { color: colors.primary[800] };
+  const sub = { color: colors.primary[600] };
+  const panel = {
+    backgroundColor: mode === 'dark' ? colors.background.cream : '#FFFFFF',
+    borderColor: colors.primary[100],
+  };
+  const haruPanel = { backgroundColor: HARU_BACKGROUND, borderColor: colors.sage[500] };
+
+  return (
+    <SafeAreaView style={safeArea}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.header}>
+          <TouchableOpacity
+            style={styles.profile}
+            onPress={onOpenProfile}
+            accessibilityRole="button"
+            accessibilityLabel={`プロフィール: ${user?.name}さん`}
+          >
+            <Avatar character={user?.character} size={48} />
+            <Text style={[styles.greeting, ink]} numberOfLines={2}>
+              {user?.name}さん、おかえり！
+            </Text>
+          </TouchableOpacity>
+          {streak > 0 && (
+            <View style={[styles.streak, { backgroundColor: colors.mint[100] }]}>
+              <Icon name="flame" size={20} color={colors.mint[800]} />
+              <Text style={[styles.streakText, { color: colors.mint[800] }]}>{streak}日連続</Text>
+            </View>
+          )}
+        </View>
+
+        <View style={styles.titleRow}>
+          <Text style={[styles.title, ink]} accessibilityRole="header">今日の3問</Text>
+          <Text style={[styles.titleNote, sub]}>
+            {remaining.length > 0 ? `あと${remaining.length}問でおしまい` : 'ぜんぶできた！'}
+          </Text>
+        </View>
+
+        {DAILY_STEPS.map((step, index) => {
+          const isDone = done.includes(step.kind);
+          const isCurrent = step.kind === current;
+          return (
+            <View
+              key={step.kind}
+              testID={`step-${step.kind}`}
+              style={[styles.card, isCurrent ? [styles.currentCard, haruPanel] : panel]}
+            >
+              <View style={styles.stepRow}>
+                <View
+                  style={[
+                    styles.number,
+                    {
+                      backgroundColor: isDone
+                        ? colors.mint[100]
+                        : isCurrent
+                          ? colors.sage[500]
+                          : colors.primary[100],
+                    },
+                  ]}
+                >
+                  {isDone ? (
+                    <Icon name="check" color={colors.mint[700]} strokeWidth={3} />
+                  ) : (
+                    <StepNumber value={index + 1} current={isCurrent} />
+                  )}
+                </View>
+                <View style={styles.flex}>
+                  <Text style={[styles.stepTitle, isCurrent ? styles.onHaru : ink]}>{step.title}</Text>
+                  <Text style={[styles.stepNote, isCurrent ? styles.onHaru : sub]}>{step.description}</Text>
+                </View>
+                {isDone && <Text style={[styles.doneText, { color: colors.mint[700] }]}>できた！</Text>}
+                {isCurrent && <Image source={findHaru(user?.character)?.image ?? WALK} style={styles.haru} />}
+              </View>
+              {isCurrent && (
+                <View style={styles.start}>
+                  <Button
+                    title={done.length > 0 ? '学習をつづける' : '学習を始める'}
+                    onPress={() => onStartDaily(step.kind)}
+                    fullWidth
+                  />
+                </View>
+              )}
+            </View>
+          );
+        })}
+
+        {remaining.length === 0 && (
+          <View style={[styles.card, styles.currentCard, haruPanel, styles.stepRow]}>
+            <Image source={JUMP} style={styles.haru} />
+            <View style={styles.flex}>
+              <Text style={[styles.stepTitle, styles.onHaru]}>今日もおつかれさま！</Text>
+              <Text style={[styles.stepNote, styles.onHaru]}>また明日、いっしょに。</Text>
+            </View>
+          </View>
+        )}
+
+        <View style={[styles.card, styles.phrase, panel]}>
+          <View style={styles.flex}>
+            <Text style={[styles.phraseLabel, sub]}>今日のひとこと</Text>
+            <Text style={[styles.phraseKo, ink]}>{phrase.ko}</Text>
+            <Text style={[styles.stepNote, sub]}>{phrase.ja}</Text>
+          </View>
+          <SpeechButton text={phrase.ko} size="lg" soft />
+        </View>
+
+        <View style={styles.tiles}>
+          <Tile
+            icon="book"
+            title="復習"
+            note={reviewCount > 0 ? `${reviewCount}問` : 'まだありません'}
+            background={colors.mint[100]}
+            color={colors.primary[800]}
+            onPress={onOpenReview}
+          />
+          <Tile
+            icon="mic"
+            title="テーマ"
+            note="K-POP・旅行"
+            background={mode === 'dark' ? '#43375A' : '#EBDDF7'}
+            color={colors.primary[800]}
+            onPress={onOpenThemes}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+const StepNumber: React.FC<{ value: number; current: boolean }> = ({ value, current }) => {
+  const { colors, onAccent } = useTheme();
+  return <Text style={[styles.numberText, { color: current ? onAccent : colors.primary[700] }]}>{value}</Text>;
+};
+
+interface TileProps {
+  icon: 'book' | 'mic';
+  title: string;
+  note: string;
+  background: string;
+  color: string;
+  onPress: () => void;
+}
+
+const Tile: React.FC<TileProps> = ({ icon, title, note, background, color, onPress }) => (
+  <TouchableOpacity
+    style={[styles.tile, { backgroundColor: background }]}
+    onPress={onPress}
+    accessibilityRole="button"
+    accessibilityLabel={`${title} ${note}`}
+  >
+    <Icon name={icon} color={color} />
+    <View style={styles.flex}>
+      <Text style={[styles.tileTitle, { color }]}>{title}</Text>
+      <Text style={[styles.tileNote, { color }]}>{note}</Text>
+    </View>
+    <Icon name="chevron" color={color} size={18} />
+  </TouchableOpacity>
+);
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1 },
+  flex: { flex: 1, minWidth: 0 },
+  content: { padding: 20, paddingBottom: SPACING.xl, gap: 14 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  profile: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  greeting: { flex: 1, fontSize: TYPOGRAPHY.fontSize.base, fontWeight: '700' },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 34, paddingLeft: 10, paddingRight: 14, borderRadius: 17 },
+  streakText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
+  titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
+  title: { fontSize: 26, fontWeight: '700' },
+  titleNote: { fontSize: TYPOGRAPHY.fontSize.base },
+  card: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1 },
+  currentCard: { padding: SPACING.md, borderWidth: 2 },
+  stepRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  number: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  numberText: { fontSize: TYPOGRAPHY.fontSize.lg, fontWeight: '700' },
+  stepTitle: { fontSize: TYPOGRAPHY.fontSize.lg, fontWeight: '700' },
+  stepNote: { fontSize: TYPOGRAPHY.fontSize.sm, marginTop: 2 },
+  onHaru: { color: HARU_INK },
+  doneText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
+  haru: { width: 88, height: 88, marginVertical: -SPACING.sm },
+  start: { marginTop: 14 },
+  phrase: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  phraseLabel: { fontSize: 13 },
+  phraseKo: { fontSize: TYPOGRAPHY.fontSize['2xl'], fontWeight: '700', marginTop: 2 },
+  tiles: { flexDirection: 'row', gap: 12 },
+  tile: { flex: 1, minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: BORDER_RADIUS['2xl'] },
+  tileTitle: { fontSize: TYPOGRAPHY.fontSize.base, fontWeight: '700' },
+  tileNote: { fontSize: 13, marginTop: 2 },
+});

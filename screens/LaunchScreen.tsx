@@ -115,7 +115,7 @@ export const LaunchScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <Animated.View style={[styles.haru, haruStyle]}>
           <Image
             testID="launch-haru"
-            source={require('../assets/launch/haru.png')}
+            source={require('../assets/haru/pencil.png')}
             style={styles.haruImage}
             fadeDuration={0}
             // 読み込めなくても先へ進む

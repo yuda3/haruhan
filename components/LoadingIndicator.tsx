@@ -82,7 +82,7 @@ const WalkLoading: React.FC = () => {
   return (
     <View testID="loading-walk" style={styles.card}>
       <Animated.View style={[styles.haru, haruStyle]}>
-        <Image source={require('../assets/loading/haru-walk.png')} style={styles.haruImage} />
+        <Image source={require('../assets/haru/walk.png')} style={styles.haruImage} />
       </Animated.View>
       <Animated.View style={[styles.letters, lettersStyle]}>
         <Image source={require('../assets/loading/ganada.png')} style={styles.lettersImage} />

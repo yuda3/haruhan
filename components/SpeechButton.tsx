@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, Text, ViewStyle, ActivityIndicator } from 'react-native';
 import * as Speech from 'expo-speech';
+import { Icon } from './Icon';
 import { useTheme } from '../contexts/ThemeContext';
 import { BORDER_RADIUS } from '../constants/theme';
 
@@ -10,6 +11,8 @@ interface SpeechButtonProps {
   size?: 'sm' | 'md' | 'lg';
   variant?: 'icon' | 'button';
   style?: ViewStyle;
+  /** 控えめな色にする（アイコンのみ）。 */
+  soft?: boolean;
 }
 
 export const SpeechButton: React.FC<SpeechButtonProps> = ({
@@ -18,6 +21,7 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
   size = 'md',
   variant = 'icon',
   style,
+  soft = false,
 }) => {
   const { colors, onAccent } = useTheme();
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -53,15 +57,18 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
   };
 
   if (variant === 'icon') {
+    const iconColor = soft ? colors.mint[800] : onAccent;
     return (
       <TouchableOpacity
         onPress={handleSpeak}
+        accessibilityRole="button"
+        accessibilityLabel="音声を聞く"
         style={[
           {
             width: sizeMap[size],
             height: sizeMap[size],
             borderRadius: 50,
-            backgroundColor: colors.sage[500],
+            backgroundColor: soft ? colors.mint[100] : colors.sage[500],
             alignItems: 'center',
             justifyContent: 'center',
           },
@@ -70,9 +77,9 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
         activeOpacity={0.7}
       >
         {isSpeaking ? (
-          <ActivityIndicator color={onAccent} size="small" />
+          <ActivityIndicator color={iconColor} size="small" />
         ) : (
-          <Text style={{ fontSize: iconSizeMap[size], color: onAccent }}>🔊</Text>
+          <Icon name="speaker" size={iconSizeMap[size]} color={iconColor} />
         )}
       </TouchableOpacity>
     );

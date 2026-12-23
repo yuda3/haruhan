@@ -188,7 +188,7 @@
 ## 카테고리 잠금 해제 시스템
 
 ### 위치
-- `screens/ImprovedHomeScreen.tsx` - `isCategoryUnlocked()`
+- `screens/ThemeScreen.tsx` - `isCategoryUnlocked()`
 - `data/categoryConfig.ts` - 카테고리 설정
 
 ### 잠금 해제 조건
@@ -301,5 +301,5 @@ Result 화면
 - `data/quizzes/index.ts`: 문제 가져오기 로직
 - `services/storageService.ts`: 데이터 저장 및 통계 관리
 - `screens/QuizScreen.tsx`: 퀴즈 진행 및 완료 처리
-- `screens/ImprovedHomeScreen.tsx`: 카테고리 잠금 해제 확인
+- `screens/ThemeScreen.tsx`: 카테고리 잠금 해제 확인
 

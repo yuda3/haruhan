@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Card } from '../components/Card';
+import { Avatar } from '../components/Avatar';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
@@ -240,8 +241,8 @@ export const ProfileScreen: React.FC = () => {
       >
         {/* Profile Header */}
         <View style={styles.header}>
-          <View style={[styles.avatar, { backgroundColor: colors.sage[100] }]}>
-            <Text style={styles.avatarText}>{user?.character || '👤'}</Text>
+          <View style={styles.avatar}>
+            <Avatar character={user?.character} size={100} />
           </View>
           <Text style={[styles.userName, { color: colors.primary[800] }]}>
             {user?.name || 'ユーザー'}
@@ -372,15 +373,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.xl,
   },
   avatar: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
     marginBottom: SPACING.md,
-  },
-  avatarText: {
-    fontSize: 50,
   },
   userName: {
     fontSize: TYPOGRAPHY.fontSize['2xl'],

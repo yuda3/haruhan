@@ -3,40 +3,26 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
+  Image,
   TextInput,
   StyleSheet,
   SafeAreaView,
   KeyboardAvoidingView,
   Platform,
-  TouchableOpacity,
   Alert,
   ScrollView,
 } from 'react-native';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
+import { HaruPicker } from '../components/HaruPicker';
+import { findHaru, HARU_POSES } from '../constants/haru';
 import { COLORS, TYPOGRAPHY, SPACING, SHADOWS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { validateName } from '../utils/nameValidation';
 
-const CHARACTERS = [
-  { emoji: '🐭', name: '쥐' },
-  { emoji: '🐮', name: '소' },
-  { emoji: '🐯', name: '호랑이' },
-  { emoji: '🐰', name: '토끼' },
-  { emoji: '🐲', name: '용' },
-  { emoji: '🐍', name: '뱀' },
-  { emoji: '🐴', name: '말' },
-  { emoji: '🐑', name: '양' },
-  { emoji: '🐵', name: '원숭이' },
-  { emoji: '🐔', name: '닭' },
-  { emoji: '🐶', name: '개' },
-  { emoji: '🐷', name: '돼지' },
-];
-
 export const LoginScreen: React.FC = () => {
   const [name, setName] = useState('');
-  const [selectedCharacter, setSelectedCharacter] = useState<string>(CHARACTERS[0].emoji);
+  const [selectedCharacter, setSelectedCharacter] = useState<string>(HARU_POSES[0].id);
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const { login } = useAuth();
@@ -87,18 +73,18 @@ export const LoginScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Header */}
-          <View style={styles.header}>
-            <Text style={[styles.appTitle, { color: colors.sage[600] }]}>{BRAND.name}</Text>
-            <Text style={styles.subtitle}>{BRAND.tagline}</Text>
+          <Image
+            source={require('../assets/launch/wordmark.png')}
+            style={styles.wordmark}
+            accessible
+            accessibilityLabel={BRAND.name}
+          />
+          <View style={styles.haruWindow}>
+            <Image source={(findHaru(selectedCharacter) ?? HARU_POSES[0]).image} style={styles.haru} />
           </View>
 
-          {/* Login Card */}
-          <Card style={styles.loginCard} variant="elevated">
-            <Text style={styles.welcomeText}>ようこそ</Text>
-            <Text style={styles.instructionText}>
-              名前を入力して学習を始めましょう
-            </Text>
+          <View style={styles.card}>
+            <Text style={styles.welcomeText} accessibilityRole="header">ようこそ！</Text>
 
             <View style={styles.inputContainer}>
               <Text style={styles.label}>お名前</Text>
@@ -121,60 +107,14 @@ export const LoginScreen: React.FC = () => {
               )}
             </View>
 
-            <View style={styles.characterContainer}>
-              <Text style={styles.label}>キャラクターを選ぶ</Text>
-              <View style={styles.characterGrid}>
-                {CHARACTERS.map((char) => (
-                  <TouchableOpacity
-                    key={char.emoji}
-                    style={[
-                      styles.characterButton,
-                      selectedCharacter === char.emoji && {
-                        borderColor: colors.sage[500],
-                        backgroundColor: colors.sage[50],
-                      },
-                    ]}
-                    onPress={() => setSelectedCharacter(char.emoji)}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={styles.characterEmoji}>{char.emoji}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-
-            <Button
-              title="始める"
-              onPress={handleLogin}
-              size="lg"
-              variant="primary"
-              fullWidth
-            />
-          </Card>
-
-          {/* Features */}
-          <View style={styles.featuresContainer}>
-            <FeatureItem icon="📚" text="豊富なカテゴリー" />
-            <FeatureItem icon="📊" text="学習履歴の記録" />
-            <FeatureItem icon="🌙" text="ダークモード対応" />
+            <Text style={styles.label}>いっしょに学ぶハルをえらぶ</Text>
+            <HaruPicker selected={selectedCharacter} onSelect={setSelectedCharacter} />
           </View>
+
+          <Button title="学習を始める" onPress={handleLogin} size="lg" fullWidth />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
-  );
-};
-
-interface FeatureItemProps {
-  icon: string;
-  text: string;
-}
-
-const FeatureItem: React.FC<FeatureItemProps> = ({ icon, text }) => {
-  return (
-    <View style={styles.featureItem}>
-      <Text style={styles.featureIcon}>{icon}</Text>
-      <Text style={styles.featureText}>{text}</Text>
-    </View>
   );
 };
 
@@ -194,33 +134,36 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING['3xl'],
     flexGrow: 1,
   },
-  header: {
+  wordmark: {
+    width: 190,
+    height: 34,
+    resizeMode: 'contain',
+    alignSelf: 'center',
+    marginBottom: SPACING.lg,
+  },
+  // カードの上からハルが顔を出す
+  haruWindow: {
+    height: 136,
     alignItems: 'center',
-    marginBottom: SPACING['2xl'],
+    overflow: 'hidden',
   },
-  appTitle: {
-    fontSize: TYPOGRAPHY.fontSize['4xl'],
-    fontWeight: '700',
-    marginBottom: SPACING.sm,
+  haru: {
+    width: 160,
+    height: 160,
   },
-  subtitle: {
-    fontSize: TYPOGRAPHY.fontSize.lg,
-    color: COLORS.primary[600],
-  },
-  loginCard: {
-    marginBottom: SPACING.xl,
+  card: {
+    padding: 20,
+    marginBottom: 18,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: COLORS.primary[100],
+    backgroundColor: '#FFFFFF',
   },
   welcomeText: {
     fontSize: TYPOGRAPHY.fontSize['2xl'],
     color: COLORS.primary[800],
     fontWeight: '700',
     marginBottom: SPACING.sm,
-    textAlign: 'center',
-  },
-  instructionText: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    color: COLORS.primary[600],
-    marginBottom: SPACING.xl,
     textAlign: 'center',
   },
   inputContainer: {
@@ -252,47 +195,5 @@ const styles = StyleSheet.create({
     color: COLORS.coral[600],
     marginTop: SPACING.xs,
     fontWeight: '500',
-  },
-  characterContainer: {
-    marginBottom: SPACING.lg,
-  },
-  characterGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-    marginTop: SPACING.sm,
-  },
-  characterButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: COLORS.background.ivory,
-    borderWidth: 2,
-    borderColor: COLORS.primary[200],
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  characterButtonSelected: {
-    borderWidth: 3,
-  },
-  characterEmoji: {
-    fontSize: 32,
-  },
-  featuresContainer: {
-    marginTop: SPACING.xl,
-  },
-  featureItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: SPACING.md,
-    paddingHorizontal: SPACING.md,
-  },
-  featureIcon: {
-    fontSize: 24,
-    marginRight: SPACING.md,
-  },
-  featureText: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    color: COLORS.primary[700],
   },
 });

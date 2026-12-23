@@ -4,6 +4,7 @@ import { expo } from '../../app.json';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { ACCENT_OPTIONS, DEFAULT_APPEARANCE, ICON_OPTIONS, parseAppearance } from '../../constants/appearance';
+import { AuthProvider } from '../../contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
 import { KisekaeScreen } from '../../screens/KisekaeScreen';
 
@@ -18,7 +19,8 @@ jest.mock('expo-alternate-app-icons', () => ({
 }));
 const icons = jest.requireMock('expo-alternate-app-icons');
 
-const open = () => render(<ThemeProvider><KisekaeScreen onBack={jest.fn()} /></ThemeProvider>);
+const open = () =>
+  render(<AuthProvider><ThemeProvider><KisekaeScreen onBack={jest.fn()} /></ThemeProvider></AuthProvider>);
 
 describe('KisekaeScreen', () => {
   beforeEach(() => AsyncStorage.clear());
@@ -26,17 +28,22 @@ describe('KisekaeScreen', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('色とハルを保存し、開き直しても残る', async () => {
+    // 以前のバージョンで動物の絵文字を選んだ人
+    await AsyncStorage.multiSet([
+      ['@current_user_id', 'u1'],
+      ['@user', JSON.stringify({ id: 'u1', name: '田中', character: '🐰', createdAt: '2026-01-01' })],
+    ]);
     const first = open();
     fireEvent.press(first.getByTestId('accent-lavender'));
-    fireEvent.press(first.getByTestId('haru-pencil'));
-    await waitFor(async () =>
-      expect(parseAppearance(await AsyncStorage.getItem('@appearance'))).toEqual({
-        icon: 'coral', accent: 'lavender', homeHaru: 'pencil',
-      })
-    );
+    await waitFor(async () => {
+      fireEvent.press(first.getByTestId('haru:pencil'));
+      expect(first.getByTestId('haru:pencil')).toBeChecked();
+    });
+    expect(parseAppearance(await AsyncStorage.getItem('@appearance'))).toEqual({ icon: 'coral', accent: 'lavender' });
     first.unmount();
     const second = open();
     await waitFor(() => expect(second.getByTestId('accent-lavender')).toBeChecked());
+    await waitFor(() => expect(second.getByTestId('haru:pencil')).toBeChecked());
   });
 
   it('本物のアプリアイコンを変え、標準色なら元に戻す', async () => {

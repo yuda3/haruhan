@@ -67,7 +67,7 @@
 | 작업 | 관련 파일 |
 |---|---|
 | 시작 연출 및 화면 전환 | [App.tsx](App.tsx) · [MainNavigator.tsx](navigation/MainNavigator.tsx) |
-| 홈과 오늘의 진도 | [ImprovedHomeScreen.tsx](screens/ImprovedHomeScreen.tsx) |
+| 홈과 오늘의 진도 | [HomeScreen.tsx](screens/HomeScreen.tsx) · 테마 목록 [ThemeScreen.tsx](screens/ThemeScreen.tsx) |
 | 출제와 카테고리 | [quizzes/index.ts](data/quizzes/index.ts) · [categoryConfig.ts](data/categoryConfig.ts) |
 | 퀴즈와 복습 | [QuizScreen.tsx](screens/QuizScreen.tsx) · [PracticeScreen.tsx](screens/PracticeScreen.tsx) |
 | 학습 기록과 데이터 이전 | [storageService.ts](services/storageService.ts) |

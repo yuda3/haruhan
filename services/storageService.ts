@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
+import { DailyKind } from '../constants/daily';
+import { daysBetween, localDate } from '../utils/localDate';
 
 const KEYS = {
   USER: '@user',
@@ -10,6 +12,7 @@ const KEYS = {
   THEME_MODE: '@theme_mode',
   APPEARANCE: '@appearance',
   LAUNCH_SEEN: '@launch_seen',
+  DAILY: (userId: string) => `@daily_${userId}`,
   CATEGORY_PROGRESS: (userId: string) => `@category_progress_${userId}`,
   BADGES: (userId: string) => `@badges_${userId}`,
 };
@@ -135,7 +138,10 @@ export const storageService = {
         return null;
       }
       const statsData = await AsyncStorage.getItem(KEYS.LEARNING_STATS(userId));
-      return statsData ? JSON.parse(statsData) : null;
+      if (!statsData) return null;
+      const stats: LearningStats = JSON.parse(statsData);
+      // 昨日も今日も学習していなければ、連続は途切れている
+      return daysBetween(stats.lastStudyDate, localDate()) > 1 ? { ...stats, currentStreak: 0 } : stats;
     } catch (error) {
       console.error('Error getting learning stats:', error);
       return null;
@@ -145,7 +151,7 @@ export const storageService = {
   async updateLearningStats(result: QuizResult): Promise<void> {
     try {
       const stats = await this.getLearningStats();
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDate();
 
       if (!stats) {
         // Create initial stats
@@ -170,24 +176,13 @@ export const storageService = {
       }
 
       // Update existing stats
-      // 날짜 문자열을 UTC 기준으로 비교하여 정확한 날짜 차이 계산
-      let daysDiff: number;
-      if (today === stats.lastStudyDate) {
-        // 같은 날
-        daysDiff = 0;
-      } else {
-        // UTC 기준으로 날짜 객체 생성
-        const lastDate = new Date(stats.lastStudyDate + 'T00:00:00.000Z');
-        const todayDate = new Date(today + 'T00:00:00.000Z');
-        daysDiff = Math.floor(
-          (todayDate.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24)
-        );
-      }
+      const daysDiff = daysBetween(stats.lastStudyDate, today);
 
       let newStreak = stats.currentStreak;
       if (daysDiff === 0) {
         // 같은 날에 여러 번 퀴즈를 풀 경우 streak 유지
-        newStreak = stats.currentStreak;
+        // (목표만 먼저 정한 날은 0에서 시작하므로 최소 1)
+        newStreak = Math.max(stats.currentStreak, 1);
       } else if (daysDiff === 1) {
         // 하루 연속 학습
         newStreak += 1;
@@ -259,6 +254,26 @@ export const storageService = {
 
   async getAppearance(): Promise<Appearance> {
     return parseAppearance(await AsyncStorage.getItem(KEYS.APPEARANCE));
+  },
+
+  // 今日の3問。日付が変わったら空に戻る
+  async getDailyDone(): Promise<DailyKind[]> {
+    try {
+      const userId = await this.getCurrentUserId();
+      const raw = userId && (await AsyncStorage.getItem(KEYS.DAILY(userId)));
+      const saved = raw ? JSON.parse(raw) : null;
+      return saved?.date === localDate() ? saved.done : [];
+    } catch (error) {
+      console.error('Error getting daily progress:', error);
+      return [];
+    }
+  },
+
+  async completeDaily(kind: DailyKind): Promise<void> {
+    const userId = await this.getCurrentUserId();
+    if (!userId) throw new Error('No current user ID found');
+    const done = [...new Set([...(await this.getDailyDone()), kind])];
+    await AsyncStorage.setItem(KEYS.DAILY(userId), JSON.stringify({ date: localDate(), done }));
   },
 
   // 起動アニメーション（最初の1回だけ見せる）
@@ -407,7 +422,7 @@ export const storageService = {
         await this.saveLearningStats(updatedStats);
       } else {
         // If no stats exist, create initial stats with the goal
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDate();
         const newStats: LearningStats = {
           totalQuizzesTaken: 0,
           totalCorrectAnswers: 0,

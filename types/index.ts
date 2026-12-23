@@ -6,7 +6,7 @@ export interface User {
   name: string;
   email?: string;
   level?: UserLevel;
-  character?: string; // 선택한 캐릭터 이모지
+  character?: string; // 고른 하루의 id(constants/haru.ts). 이전 버전에서는 동물 이모지
   createdAt: string;
 }
 

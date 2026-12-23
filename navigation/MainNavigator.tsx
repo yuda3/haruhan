@@ -1,8 +1,10 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Text, Platform } from 'react-native';
-import { ImprovedHomeScreen } from '../screens/ImprovedHomeScreen';
+import { Alert, Platform } from 'react-native';
+import { Icon } from '../components/Icon';
+import { HomeScreen } from '../screens/HomeScreen';
+import { ThemeScreen } from '../screens/ThemeScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -19,6 +21,7 @@ import { storageService } from '../services/storageService';
 // Define navigation param types
 type HomeStackParamList = {
   HomeMain: undefined;
+  Themes: undefined;
   QuizSetup: { category?: QuizCategory };
   Quiz: undefined;
   Result: undefined;
@@ -144,9 +147,19 @@ function HomeStack() {
     >
       <Stack.Screen name="HomeMain">
         {(props) => (
-          <ImprovedHomeScreen
-            {...props}
-            onStartQuiz={() => props.navigation.navigate('QuizSetup')}
+          <HomeScreen
+            // TODO: 3種類の問題ができたら、ここから始める（ロードマップ 出荷基準 4）
+            onStartDaily={() => Alert.alert('準備中', '「今日の3問」はもうすぐ始まります。')}
+            onOpenReview={() => props.navigation.getParent()?.navigate('PracticeTab')}
+            onOpenThemes={() => props.navigation.navigate('Themes')}
+            onOpenProfile={() => props.navigation.getParent()?.navigate('ProfileTab')}
+          />
+        )}
+      </Stack.Screen>
+      <Stack.Screen name="Themes">
+        {(props) => (
+          <ThemeScreen
+            onBack={() => props.navigation.goBack()}
             onCategorySelect={(category) => {
               handleCategorySelect(category);
               // 학습 레벨이 없으면 QuizSetup 화면으로 이동
@@ -177,19 +190,6 @@ function HomeStack() {
                 props.navigation.navigate('Quiz');
               }
             }}
-            onNavigateToProfile={() => {
-              const parent = props.navigation.getParent();
-              if (parent) {
-                parent.navigate('ProfileTab');
-              }
-            }}
-            onNavigateToSettings={() => {
-              const parent = props.navigation.getParent();
-              if (parent) {
-                parent.navigate('SettingsTab');
-              }
-            }}
-            userName={user?.name}
           />
         )}
       </Stack.Screen>
@@ -426,18 +426,6 @@ function SettingsStack() {
   );
 }
 
-// Tab Icon Component
-const TabIcon = ({ focused, icon }: { focused: boolean; icon: string }) => {
-  return <Text style={{ fontSize: focused ? 26 : 24 }}>{icon}</Text>;
-};
-
-// Profile Tab Icon Component with dynamic character
-const ProfileTabIcon = ({ focused }: { focused: boolean }) => {
-  const { user } = useAuth();
-  const character = user?.character || '👤';
-  return <Text style={{ fontSize: focused ? 26 : 24 }}>{character}</Text>;
-};
-
 // Main Tab Navigator
 export function MainNavigator() {
   const { colors } = useTheme();
@@ -448,7 +436,7 @@ export function MainNavigator() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colors.background.cream,
+          backgroundColor: colors.background.ivory,
           borderTopColor: colors.primary[200],
           borderTopWidth: 1,
           paddingBottom: Platform.OS === 'ios' ? 20 : 8,
@@ -456,7 +444,7 @@ export function MainNavigator() {
           height: Platform.OS === 'ios' ? 88 : 68,
         },
         tabBarActiveTintColor: colors.sage[600],
-        tabBarInactiveTintColor: colors.primary[400],
+        tabBarInactiveTintColor: colors.primary[600],
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '600',
@@ -468,7 +456,7 @@ export function MainNavigator() {
         component={HomeStack}
         options={{
           tabBarLabel: 'ホーム',
-          tabBarIcon: ({ focused }) => <TabIcon focused={focused} icon="🏠" />,
+          tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
         }}
       />
       <Tab.Screen
@@ -476,7 +464,7 @@ export function MainNavigator() {
         component={PracticeStack}
         options={{
           tabBarLabel: '練習',
-          tabBarIcon: ({ focused }) => <TabIcon focused={focused} icon="📝" />,
+          tabBarIcon: ({ color }) => <Icon name="pencil" color={color} />,
         }}
       />
       <Tab.Screen
@@ -484,7 +472,7 @@ export function MainNavigator() {
         component={ProfileStack}
         options={{
           tabBarLabel: 'プロフィール',
-          tabBarIcon: ({ focused }) => <ProfileTabIcon focused={focused} />,
+          tabBarIcon: ({ color }) => <Icon name="user" color={color} />,
         }}
       />
       <Tab.Screen
@@ -492,7 +480,7 @@ export function MainNavigator() {
         component={SettingsStack}
         options={{
           tabBarLabel: '設定',
-          tabBarIcon: ({ focused }) => <TabIcon focused={focused} icon="⚙️" />,
+          tabBarIcon: ({ color }) => <Icon name="settings" color={color} />,
         }}
       />
     </Tab.Navigator>

@@ -2,15 +2,26 @@ import React from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
-import { HaruCard } from '../components/HaruCard';
+import { HaruPicker } from '../components/HaruPicker';
 import { ProgressBar } from '../components/ProgressBar';
-import { ACCENT_OPTIONS, HOME_HARU_OPTIONS, ICON_OPTIONS, IconColorId } from '../constants/appearance';
+import { ACCENT_OPTIONS, ICON_OPTIONS, IconColorId } from '../constants/appearance';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
+import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 export const KisekaeScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const { colors, appearance, setAppearance } = useTheme();
+  const { user, updateCharacter } = useAuth();
   const insets = useSafeAreaInsets();
+
+  const changeCharacter = async (character: string) => {
+    try {
+      await updateCharacter(character);
+    } catch (error) {
+      console.error('Error changing character:', error);
+      Alert.alert('ハルを変更できませんでした', '時間をおいてもう一度お試しください。');
+    }
+  };
 
   const changeIcon = async (icon: IconColorId) => {
     try {
@@ -92,24 +103,8 @@ export const KisekaeScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <Button title="クイズを始める" onPress={() => {}} size="lg" fullWidth />
       </View>
 
-      {heading('ホームのハル', 'ホームでハルが迎えてくれます。')}
-      <View style={styles.grid}>
-        {HOME_HARU_OPTIONS.map((o) => (
-          <TouchableOpacity
-            key={o.id}
-            testID={`haru-${o.id}`}
-            style={optionStyle(o.id === appearance.homeHaru)}
-            onPress={() => setAppearance({ homeHaru: o.id })}
-            accessibilityRole="radio"
-            accessibilityLabel={`ホームのハル ${o.label}`}
-            accessibilityState={{ checked: o.id === appearance.homeHaru }}
-          >
-            {label(o.label)}
-          </TouchableOpacity>
-        ))}
-      </View>
-      <HaruCard />
-
+      {heading('いっしょに学ぶハル', 'ホームとプロフィールに出てきます。')}
+      <HaruPicker selected={user?.character} onSelect={changeCharacter} />
     </ScrollView>
   );
 };
