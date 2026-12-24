@@ -6,7 +6,7 @@ import { Companion } from '../components/Companion';
 import { Icon } from '../components/Icon';
 import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
 import { findHaru } from '../constants/haru';
-import { SPACING, TYPOGRAPHY } from '../constants/theme';
+import { SPACING } from '../constants/theme';
 import { UPCOMING } from '../constants/upcoming';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';

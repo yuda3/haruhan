@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgress, Badge } from '../types';
 import { Appearance, parseAppearance } from '../constants/appearance';
-import { DailyProgress, isDayDone } from '../constants/daily';
+import { DailyProgress } from '../constants/daily';
 import { questionById } from '../data/dailyQuestions';
 import { missedInResults, questionByKey } from '../data/quizzes';
 import { DailyReview, openReview } from '../utils/dailyReview';

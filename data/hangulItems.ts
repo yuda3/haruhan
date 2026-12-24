@@ -99,7 +99,7 @@ export const HANGUL_DAYS: HangulDay[] = [
     ],
     read: [
       { id: 'hr-07', ko: '하', ja: 'ハ', wrong: ['사', '바'] },
-      { id: 'hr-08', ko: '주', ja: '口を丸めたチュ', wrong: ['수', '후'], note: 'ㅈは、ㅅの上に線が付いた形です。' },
+      { id: 'hr-08', ko: '주', ja: '口を丸めたチュ', wrong: ['수', '구'], note: 'ㅈは、ㅅの上に線が付いた形です。' },
       { id: 'hr-09', ko: '버', ja: '口を開けたポ', wrong: ['보', '서'] },
     ],
     build: [

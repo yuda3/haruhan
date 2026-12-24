@@ -19,7 +19,7 @@ import { Companion } from '../components/Companion';
 import { Icon } from '../components/Icon';
 import { CourseId } from '../constants/daily';
 import { HARU_POSES } from '../constants/haru';
-import { COLORS, TYPOGRAPHY, SPACING, SHADOWS } from '../constants/theme';
+import { COLORS, TYPOGRAPHY, SPACING } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { validateName } from '../utils/nameValidation';

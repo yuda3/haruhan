@@ -29,7 +29,6 @@ export const VOICE_FILES: Record<string, number> = {
   "바": require('../assets/voice/v2f4621ed19.m4a'),
   "주": require('../assets/voice/v752244cf84.m4a'),
   "수": require('../assets/voice/vc04eb2ef10.m4a'),
-  "후": require('../assets/voice/vf0187d4e67.m4a'),
   "서": require('../assets/voice/v197015159e.m4a'),
   "보": require('../assets/voice/v0482cad287.m4a'),
   "버": require('../assets/voice/v0171b729c4.m4a'),

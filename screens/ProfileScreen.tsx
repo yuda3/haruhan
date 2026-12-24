@@ -14,11 +14,11 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Avatar } from '../components/Avatar';
 import { CharacterPicker } from '../components/CharacterPicker';
 import { LoadingIndicator } from '../components/LoadingIndicator';
-import { COLORS, TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
+import { TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
-import { LearningStats, Badge, UserLevel } from '../types';
+import { LearningStats, Badge } from '../types';
 
 const BADGE_DEFINITIONS: Badge[] = [
   {

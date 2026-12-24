@@ -4,7 +4,6 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
-  withTiming,
 } from 'react-native-reanimated';
 import { TYPOGRAPHY, BORDER_RADIUS, SPACING } from '../constants/theme';
 import { useTheme } from '../contexts/ThemeContext';
