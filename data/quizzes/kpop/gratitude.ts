@@ -8,7 +8,7 @@ export const kpopGratitudeQuestions: Question[] = [
     category: 'kpop_gratitude',
     difficulty: 'beginner',
     questionJa: '基本の感謝',
-    question: 'V LIVE放送中、ファンに軽く「ありがとう」と言う時の自然な表現は？',
+    question: 'ライブ配信中、ファンに軽く「ありがとう」と言う時の自然な表現は？',
     options: [
       '감사드립니다',              // (격식: 뉴스 앵커 느낌)
       '감사합니다',                // 정답 (가장 무난함)
@@ -17,7 +17,7 @@ export const kpopGratitudeQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「감사합니다」が最も標準的です。「감사드립니다」は少し堅く聞こえることがあります。',
-    detailedExplanation: 'V LIVEのような少しカジュアルな場では、あまり堅苦しくない「감사합니다」や「고마워요」がよく使われます。',
+    detailedExplanation: 'ライブ配信のような少しカジュアルな場では、あまり堅苦しくない「감사합니다」や「고마워요」がよく使われます。',
     context: 'V LIVE',
     usage: 'gratitude',
     frequency: 'extremely_high',

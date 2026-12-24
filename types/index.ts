@@ -109,23 +109,6 @@ export interface CategoryProgress {
   totalQuizzes: number;
 }
 
-export interface UnlockRequirement {
-  requiredCategory?: QuizCategory;
-  requiredLevel?: UserLevel;
-  minimumScore: number;
-  minimumQuizzes: number;
-}
-
-export interface CategoryConfig {
-  id: QuizCategory;
-  titleJa: string;
-  titleKo: string;
-  icon: string;
-  description: string;
-  difficulty: UserLevel;
-  unlockRequirement?: UnlockRequirement;
-}
-
 // Badges and achievements
 export interface Badge {
   id: string;

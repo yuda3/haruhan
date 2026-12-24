@@ -16,11 +16,21 @@ const PATHS = {
   check: 'M5 12.5l4.5 4.5L19 7',
   heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
   tv: 'M5 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM8 3l4 4 4-4',
+  bubble: 'M4 5h16v11H10l-5 4v-4H4z',
+  bag: 'M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0',
+  play: 'M4 5h16v13H4zM10 9l5 2.5-5 2.5zM9 21h6',
+  gift: 'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-5 0-5-4-3-4s3 4 3 4c0 0 1-4 3-4s2 4-3 4',
+  smile: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8 14c1 2 7 2 8 0M9 9.5v.5M15 9.5v.5',
+  mail: 'M3 6h18v13H3zM3 7l9 7 9-7',
+  lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+  shuffle: 'M4 7h3c5 0 5 10 10 10h3M4 17h3c5 0 5-10 10-10h3M17 4l3 3-3 3M17 14l3 3-3 3',
   flame: 'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1-3-.5-6 2-9.5z',
 };
 
+export type IconName = keyof typeof PATHS;
+
 interface IconProps {
-  name: keyof typeof PATHS;
+  name: IconName;
   color: string;
   size?: number;
   strokeWidth?: number;

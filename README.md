@@ -26,9 +26,9 @@ HARUHAN은 일본어 사용자를 위한 한국어 학습 앱입니다. 인사�
 | --- | --- |
 | 01–04 브랜드 | 이름과 아이콘 콘셉트를 선택했습니다. [로고와 하루 설정화](docs/brand/README.md) 1차 시안을 제작했습니다. 6색 앱 아이콘이 들어갔고 설정의 「きせかえ」에서 고릅니다(기본은 코랄). 스토어 배포 전에 고화질 원본으로 바꿔야 합니다. |
 | 05–08 시작과 홈 | 처음 실행할 때 하루가 ‘ㅎ’을 쓰는 연출을 보여 줍니다. 이름 입력에서 함께 공부할 친구(하루 또는 십이지 12종, 기본은 하루)를 고르고, 홈에서 「오늘의 문제」(듣기·문법 빈칸·문장 정렬, 3문제씩)를 풉니다. 하루 한 주제씩 28일분(252문제)이 이어지고, 모두 끝내면 지금까지의 문제를 섞어 냅니다. 레벨은 끝낸 날 수만큼 오르며, 쉬어도 내려가지 않고 이어집니다. 틀린 문제는 다음 날과 일주일 뒤에 다시 풀 수 있습니다(하루 최대 5문제). 그날 문제를 다 풀면 틀린 표현을 다시 들을 수 있는 결과 화면이 나오고, 홈에 업데이트 예고(「つぎのHARUHAN」)가 보입니다. 실기기 확인이 남았고, 첫 실행 안내 세 장을 계획하고 있습니다. |
-| 09–12 학습과 검증 | 「오늘의 문제」의 듣기·문법 빈칸·문장 정렬을 구현했고 실기기 확인이 남았습니다. 주제별 퀴즈의 문항별 복습 기록, 중복 ID 정비와 기존 기록 이전을 계획하고 있습니다. |
+| 09–12 학습과 검증 | 「오늘의 문제」의 듣기·문법 빈칸·문장 정렬을 구현했고 실기기 확인이 남았습니다. 「練習」 화면에 틀린 문제와 주제별 퀴즈를 모으고, 제한 시간과 자동 넘김을 없앴습니다. |
 
-단계별 완료 기준과 진행 체크리스트는 [로드맵](HARUHAN_ROADMAP.md)에서 관리합니다. 중복된 문항 ID 때문에 다른 주제의 문제가 복습에 섞일 수 있습니다. 기록 이전 방식을 검증하기 전에는 기존 ID를 일괄 변경하지 마세요.
+단계별 완료 기준과 진행 체크리스트는 [로드맵](HARUHAN_ROADMAP.md)에서 관리합니다. 문항 ID는 카테고리끼리 겹치므로 항상 `카테고리 + ID`로 구분합니다(`questionKey`). 저장된 기록이 가리키는 값이니 기존 ID는 바꾸지 마세요.
 
 ## 개발 환경
 
@@ -56,7 +56,7 @@ npm ci
 - **브랜드** · [app.json](app.json)의 표시 이름과 버전을 [공통 설정](constants/brand.ts)에서 읽습니다. 로그인과 로딩 화면은 같은 일본어 슬로건을 사용합니다.
 - **화면과 기록** · [화면 전환](navigation/MainNavigator.tsx), [저장 서비스](services/storageService.ts), [비즈니스 로직](BUSINESS_LOGIC.md)을 참고하세요.
 - **업데이트 예고** · 예고 항목은 [upcoming.ts](constants/upcoming.ts)에서 바꿉니다. 만들기로 정한 것만 넣고 날짜는 쓰지 않습니다.
-- **학습 콘텐츠** · [문항 목록](data/quizzes/index.ts)과 [카테고리 설정](data/categoryConfig.ts)을 함께 확인하세요. [퀴즈 품질 가이드](docs/QUIZ_IMPROVEMENT_GUIDE.md)에 따라 정답과 해설을 검토합니다.
+- **학습 콘텐츠** · [문항 목록](data/quizzes/index.ts)과 [테마 설정](data/themes.ts)을 함께 확인하세요. [퀴즈 품질 가이드](docs/QUIZ_IMPROVEMENT_GUIDE.md)에 따라 정답과 해설을 검토합니다.
 
 <details>
 <summary>컴포넌트와 Context 사용 예시</summary>
@@ -128,7 +128,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 ```typescript
 import { useAuth } from './contexts/AuthContext';
 
-const { user, login, logout, updateUserLevel } = useAuth();
+const { user, login, logout, updateCharacter } = useAuth();
 ```
 
 #### 테마 컨텍스트

@@ -2,7 +2,7 @@ import { Expression, Question } from '../types';
 
 const HANGUL = /[가-힣]/;
 const JAPANESE = /[ぁ-んァ-ヶ一-龠]/;
-const isKorean = (text: string) => HANGUL.test(text) && !JAPANESE.test(text);
+export const isKorean = (text: string) => HANGUL.test(text) && !JAPANESE.test(text);
 const isJapanese = (text: string) => JAPANESE.test(text) && !HANGUL.test(text);
 
 /** 「○○」は韓国語で？ */

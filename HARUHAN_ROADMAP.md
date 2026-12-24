@@ -48,15 +48,15 @@
 ## 9–12단계 · 학습과 출시 검증
 
 - [ ] **09. 퀴즈와 해설**  
-  「오늘의 문제」 3종(듣기, 문법 빈칸, 문장 정렬)을 구현했고 실기기 확인이 남았다(`screens/DailyQuizScreen.tsx`). 일상 회화 252문제를 하루 9문제씩 28일 동안 풀고, 모두 끝내면 섞어서 다시 낸다. 레벨은 실력이 아니라 끝낸 날 수로 오르며, 속도는 `constants/daily.ts`의 `LEVEL_PACE`에서 바꾼다. 틀린 문제는 다음 날과 일주일 뒤에 다시 내며(하루 최대 5문제), 규칙은 `utils/dailyReview.ts`의 `REVIEW_RULES`에서 바꾼다. 기존 주제별 퀴즈는 객관식 그대로다. 결과 화면에서는 두 퀴즈 모두 틀린 표현을 음성과 해설로 다시 볼 수 있다.  
-  **완료 기준** · 선택한 주제를 유지한다. 해당 수준의 문제가 없으면 가능한 수준을 안내한다. 제한 시간과 자동 이동을 끄면 사용자가 직접 넘길 때까지 해설을 읽고 음성을 재생할 수 있다.
+  「오늘의 문제」 3종(듣기, 문법 빈칸, 문장 정렬)을 구현했고 실기기 확인이 남았다(`screens/DailyQuizScreen.tsx`). 일상 회화 252문제를 하루 9문제씩 28일 동안 풀고, 모두 끝내면 섞어서 다시 낸다. 레벨은 실력이 아니라 끝낸 날 수로 오르며, 속도는 `constants/daily.ts`의 `LEVEL_PACE`에서 바꾼다. 틀린 문제는 다음 날과 일주일 뒤에 다시 내며(하루 최대 5문제), 규칙은 `utils/dailyReview.ts`의 `REVIEW_RULES`에서 바꾼다. 주제별 퀴즈는 객관식이며, 「오늘의 문제」와 같은 틀(`components/QuestionFrame.tsx`)을 쓴다. 제한 시간과 자동 이동은 없앴고, 수준 대신 문제 수만 고른다. 결과 화면에서는 두 퀴즈 모두 틀린 표현을 음성과 해설로 다시 볼 수 있다.  
+  **완료 기준** · 선택한 주제를 유지한다. 사용자가 직접 넘길 때까지 해설을 읽고 음성을 재생할 수 있다.
 
 - [ ] **10. 복습과 성장 기록**  
-  문항별로 미학습 → 학습 중 → 복습 필요 → 습득 완료 상태를 관리한다. 과거 풀이 기록과 현재 복습 목록을 분리한다.  
+  문항별로 미학습 → 학습 중 → 복습 필요 → 습득 완료 상태를 관리한다. 과거 풀이 기록과 현재 복습 목록을 분리했다(`storageService.getMissed`). 나머지 상태 관리는 아직 하지 않았다.  
   **완료 기준** · 같은 문제를 세 번 틀려도 복습 목록에는 한 번만 나온다. 복습 후 원래 점수는 유지되며 홈의 복습 수와 실제 문항 수가 일치한다.
 
 - [ ] **11. 콘텐츠와 기존 기록 정비**  
-  기존 검토에서 440문항 중 두 문항이 공유하는 ID가 61개 발견됐다. 예를 들어 쇼핑과 라이브 방송에 모두 300번이 있다. 구현 직전에 전수 검사를 다시 실행한다. V LIVE 표기는 「ライブ配信」으로 정리하고 일본어 해설과 한국어 높임말을 감수한다.  
+  기존 검토에서 440문항 중 두 문항이 공유하는 ID가 61개 발견됐다. 예를 들어 쇼핑과 라이브 방송에 모두 300번이 있다. 문항은 `카테고리 + ID`로 구분하고, 겹치지 않는지 테스트로 검사한다. 예전 버전은 여러 주제를 섞은 문제도 「기본」으로 저장했으므로, 「기본」 기록에서 ID가 겹치는 문항은 복습으로 옮기지 않고 원본 기록만 남긴다. V LIVE 표기는 「ライブ配信」으로 정리했다. 일본어 해설과 한국어 높임말을 감수한다.  
   **완료 기준** · 고유 ID와 기존 기록의 대응표를 만든다. 중복 ID, 정답 범위, 필수 해설 누락을 자동 검사한다. 과거 기록만으로 원문항을 특정할 수 없으면 원본을 보존하고 임의로 배정하지 않는다.
 
 - [ ] **12. 구현·테스트·출시 준비**  
@@ -68,8 +68,8 @@
 | 작업 | 관련 파일 |
 |---|---|
 | 시작 연출 및 화면 전환 | [App.tsx](App.tsx) · [MainNavigator.tsx](navigation/MainNavigator.tsx) |
-| 홈과 오늘의 진도 | [HomeScreen.tsx](screens/HomeScreen.tsx) · 테마 목록 [ThemeScreen.tsx](screens/ThemeScreen.tsx) |
+| 홈과 오늘의 진도 | [HomeScreen.tsx](screens/HomeScreen.tsx) |
 | 오늘의 문제 | [DailyQuizScreen.tsx](screens/DailyQuizScreen.tsx) · 문항 [dailyItems.ts](data/dailyItems.ts) |
-| 출제와 카테고리 | [quizzes/index.ts](data/quizzes/index.ts) · [categoryConfig.ts](data/categoryConfig.ts) |
+| 출제와 카테고리 | [quizzes/index.ts](data/quizzes/index.ts) · [themes.ts](data/themes.ts) |
 | 퀴즈와 복습 | [QuizScreen.tsx](screens/QuizScreen.tsx) · [PracticeScreen.tsx](screens/PracticeScreen.tsx) |
 | 학습 기록과 데이터 이전 | [storageService.ts](services/storageService.ts) |

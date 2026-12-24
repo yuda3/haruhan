@@ -9,7 +9,7 @@ import { LevelRow } from '../components/LevelBar';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
-import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
+import { HARU_BACKGROUND, HARU_INK, LAVENDER_PANEL } from '../constants/appearance';
 import { DAILY_STEPS, DailyKind, DailyProgress, levelOf, QUESTIONS_PER_STEP } from '../constants/daily';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { UPCOMING } from '../constants/upcoming';
@@ -23,14 +23,11 @@ import { msUntilMidnight } from '../utils/localDate';
 
 const HARU_SIZE = 88;
 
-/** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
-const HARU_INK = '#493D38';
-
 interface HomeScreenProps {
   onStartDaily: (kind: DailyKind) => void;
   onStartDailyReview: () => void;
-  onOpenReview: () => void;
-  onOpenThemes: () => void;
+  onStartReview: () => void;
+  onOpenPractice: () => void;
   onOpenProfile: () => void;
   onOpenUpcoming: () => void;
 }
@@ -44,21 +41,20 @@ interface HomeData {
 }
 
 const loadHome = async (level: number): Promise<HomeData> => {
-  const [daily, review, stats, results] = await Promise.all([
+  const [daily, review, stats, missed] = await Promise.all([
     storageService.getDaily(level),
     storageService.getDailyReview(),
     storageService.getLearningStats(),
-    storageService.getQuizResults(),
+    storageService.getMissed(),
   ]);
-  const toReview = new Set(results.flatMap((r) => r.incorrectAnswers.map((id) => `${r.category}:${id}`)));
-  return { daily, review, streak: stats?.currentStreak ?? 0, reviewCount: toReview.size, phrase: phraseOfTheDay() };
+  return { daily, review, streak: stats?.currentStreak ?? 0, reviewCount: missed.length, phrase: phraseOfTheDay() };
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartDaily,
   onStartDailyReview,
-  onOpenReview,
-  onOpenThemes,
+  onStartReview,
+  onOpenPractice,
   onOpenProfile,
   onOpenUpcoming,
 }) => {
@@ -259,7 +255,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             note={`${reviewCount}問`}
             background={colors.mint[100]}
             color={colors.primary[800]}
-            onPress={onOpenReview}
+            onPress={reviewCount > 0 ? onStartReview : onOpenPractice}
           />
           <Tile
             icon="mic"
@@ -267,7 +263,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             note="K-POP・旅行"
             background={LAVENDER_PANEL[mode]}
             color={colors.primary[800]}
-            onPress={onOpenThemes}
+            onPress={onOpenPractice}
           />
         </View>
       </ScrollView>

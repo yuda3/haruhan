@@ -1,6 +1,4 @@
-import { Question } from '../../types';
-
-// Import all category questions
+import { Question, QuizCategory, QuizResult } from '../../types';
 import { basicQuestions } from './basic';
 import { gratitudeQuestions } from './gratitude';
 import { dailyQuestions } from './daily';
@@ -9,8 +7,6 @@ import { travelQuestions } from './travel';
 import { shoppingQuestions } from './shopping';
 import { restaurantQuestions } from './restaurant';
 import { emergencyQuestions } from './emergency';
-
-// Import K-POP category questions
 import {
   vliveQuestions,
   kpopGratitudeQuestions,
@@ -19,35 +15,9 @@ import {
   snsQuestions,
   concertQuestions,
   slangQuestions,
-  kpopTermsQuestions
+  kpopTermsQuestions,
 } from './kpop';
 
-// Category default difficulty mapping
-const CATEGORY_DEFAULT_DIFFICULTY: Record<string, 'beginner' | 'intermediate' | 'advanced'> = {
-  basic: 'beginner',
-  gratitude: 'beginner',
-  daily: 'beginner',
-  numbers: 'beginner',
-  travel: 'intermediate',
-  shopping: 'intermediate',
-  restaurant: 'intermediate',
-  emergency: 'advanced',
-  // K-POP categories
-  vlive: 'beginner',
-  kpop_gratitude: 'beginner',
-  reactions: 'beginner',
-  fanLetter: 'intermediate',
-  sns: 'beginner',
-  concert: 'beginner',
-  slang: 'intermediate',
-  kpopTerms: 'intermediate',
-  // K-Drama categories
-  kdrama: 'intermediate',
-  // Integrated categories
-  travel_daily: 'intermediate',
-};
-
-// Combine all questions
 export const quizQuestions: Question[] = [
   ...basicQuestions,
   ...gratitudeQuestions,
@@ -57,7 +27,6 @@ export const quizQuestions: Question[] = [
   ...shoppingQuestions,
   ...restaurantQuestions,
   ...emergencyQuestions,
-  // K-POP questions
   ...vliveQuestions,
   ...kpopGratitudeQuestions,
   ...reactionsQuestions,
@@ -68,156 +37,48 @@ export const quizQuestions: Question[] = [
   ...kpopTermsQuestions,
 ];
 
-// Export individual category questions
-export {
-  basicQuestions,
-  gratitudeQuestions,
-  dailyQuestions,
-  numbersQuestions,
-  travelQuestions,
-  shoppingQuestions,
-  restaurantQuestions,
-  emergencyQuestions,
-  // K-POP categories
-  vliveQuestions,
-  kpopGratitudeQuestions,
-  reactionsQuestions,
-  fanLetterQuestions,
-  snsQuestions,
-  concertQuestions,
-  slangQuestions,
-  kpopTermsQuestions,
-};
+/** 「旅行・お店」にまとめているカテゴリ。 */
+const TRAVEL_DAILY: QuizCategory[] = ['gratitude', 'daily', 'numbers', 'travel', 'shopping', 'restaurant', 'emergency'];
 
-// Fisher-Yates shuffle algorithm for better randomization
-const shuffleArray = <T,>(array: T[]): T[] => {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
+export const questionsInTheme = (theme: QuizCategory): Question[] =>
+  quizQuestions.filter(({ category }) => (theme === 'travel_daily' ? TRAVEL_DAILY.includes(category) : category === theme));
+
+/** 問題を見分ける名前。id だけだと、ほかのカテゴリの問題と重なる。 */
+export const questionKey = ({ category, id }: Pick<Question, 'category' | 'id'>): string => `${category}:${id}`;
+
+const BY_KEY = new Map(quizQuestions.map((q) => [questionKey(q), q]));
+export const questionByKey = (key: string): Question | undefined => BY_KEY.get(key);
+
+const shuffle = <T,>(items: T[]): T[] => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [result[i], result[j]] = [result[j], result[i]];
   }
-  return shuffled;
+  return result;
 };
 
-// Shuffle question options and update correctAnswer index
-const shuffleQuestionOptions = (question: Question): Question => {
-  const { options, correctAnswer } = question;
-  const correctOption = options[correctAnswer];
-
-  // Create array of indices and shuffle them
-  const indices = shuffleArray(options.map((_, i) => i));
-
-  // Reorder options based on shuffled indices
-  const shuffledOptions = indices.map(i => options[i]);
-
-  // Find new index of correct answer
-  const newCorrectAnswer = shuffledOptions.indexOf(correctOption);
-
-  return {
-    ...question,
-    options: shuffledOptions,
-    correctAnswer: newCorrectAnswer,
-  };
-};
-
-// Category-specific question getters
-export const getQuizzesByCategory = (category: string, userLevel?: 'beginner' | 'intermediate' | 'advanced'): Question[] => {
-
-  // 통합 카테고리 처리: travel_daily는 기존 일반 카테고리들을 모두 포함
-  let filtered: Question[];
-  if (category === 'travel_daily') {
-    // 기존 일반 카테고리들의 퀴즈를 모두 합침
-    const travelDailyCategories = ['gratitude', 'daily', 'numbers', 'travel', 'shopping', 'restaurant', 'emergency'];
-    filtered = quizQuestions.filter((q) => travelDailyCategories.includes(q.category));
-  } else {
-    filtered = quizQuestions.filter((q) => q.category === category);
-  }
-
-  // ユーザーレベルが指定されている場合は、そのレベルに合った問題のみフィルター
-  if (userLevel) {
-    filtered = filtered.filter((q) => {
-      const questionDifficulty = q.difficulty || CATEGORY_DEFAULT_DIFFICULTY[q.category] || 'beginner';
-      return questionDifficulty === userLevel;
+/** count 問を選び、選択肢の順もまぜる。 */
+export const pickQuestions = (questions: Question[], count: number): Question[] =>
+  shuffle(questions)
+    .slice(0, count)
+    .map((q) => {
+      const options = shuffle(q.options);
+      return { ...q, options, correctAnswer: options.indexOf(q.options[q.correctAnswer]) };
     });
-  }
 
-  // Shuffle questions using Fisher-Yates algorithm
-  const shuffledQuestions = shuffleArray(filtered);
-
-  // Shuffle options for each question
-  return shuffledQuestions.map(shuffleQuestionOptions);
-};
-
-// Get random quizzes
-export const getRandomQuizzes = (count: number, userLevel?: 'beginner' | 'intermediate' | 'advanced'): Question[] => {
-  let questions = quizQuestions;
-
-  // ユーザーレベルが指定されている場合は、そのレベルに合った問題のみ取得
-  if (userLevel) {
-    questions = getQuizzesByDifficulty(userLevel);
-  }
-
-  // Shuffle questions using Fisher-Yates algorithm
-  const shuffled = shuffleArray(questions);
-  const selected = shuffled.slice(0, Math.min(count, shuffled.length));
-
-  // Shuffle options for each question
-  return selected.map(shuffleQuestionOptions);
-};
-
-// Category information
-export const categoryInfo = {
-  basic: { name: '基本フレーズ', icon: '✨', color: '#7DB49E' },
-  gratitude: { name: '感謝の表現', icon: '💝', color: '#F99B85' },
-  daily: { name: '日常会話', icon: '💬', color: '#85C9B7' },
-  numbers: { name: '数字', icon: '🔢', color: '#A8D9CC' },
-  travel: { name: '旅行会話', icon: '🗺️', color: '#9AC4B3' },
-  shopping: { name: 'ショッピング', icon: '🛍️', color: '#B8D4C8' },
-  restaurant: { name: 'レストラン', icon: '🍜', color: '#D4E4DD' },
-  emergency: { name: '緊急時', icon: '🚨', color: '#FBB8A8' },
-  // K-POP categories
-  vlive: { name: 'V LIVE', icon: '📱', color: '#E8B4F4' },
-  kpop_gratitude: { name: 'K-POP感謝', icon: '💜', color: '#F4B4E8' },
-  reactions: { name: 'リアクション', icon: '😲', color: '#B4E8F4' },
-  fanLetter: { name: 'ファンレター', icon: '💌', color: '#F4E8B4' },
-  sns: { name: 'SNS', icon: '📲', color: '#E8F4B4' },
-  concert: { name: 'コンサート', icon: '🎤', color: '#B4F4E8' },
-  slang: { name: 'スラング', icon: '💬', color: '#F4D4B4' },
-  kpopTerms: { name: 'K-POP用語', icon: '🎵', color: '#D4B4F4' },
-  // 통합 카테고리
-  travel_daily: { name: '旅行で使える日常会話', icon: '🗺️', color: '#9AC4B3' },
-};
-
-// Get questions by difficulty level (based on question's difficulty field or category default)
-export const getQuizzesByDifficulty = (difficulty: 'beginner' | 'intermediate' | 'advanced'): Question[] => {
-  return quizQuestions.filter((q) => {
-    // 問題に難易度が設定されている場合はそれを使用、なければカテゴリのデフォルトを使用
-    const questionDifficulty = q.difficulty || CATEGORY_DEFAULT_DIFFICULTY[q.category] || 'beginner';
-    return questionDifficulty === difficulty;
+/**
+ * 2.1.0までの結果から、まちがえたままの問題を取り出す。
+ * 当時は id だけを残し、全テーマから出した問題も「basic」に入れていた。
+ * そのため basic は、id がほかと重ならない問題だけを引き継ぐ（結果そのものは消さない）。
+ */
+export const missedInResults = (results: Pick<QuizResult, 'category' | 'incorrectAnswers'>[]): string[] => {
+  const keys = results.flatMap(({ category, incorrectAnswers }) => {
+    const pool = category === 'basic' ? quizQuestions : questionsInTheme(category);
+    return incorrectAnswers.flatMap((id) => {
+      const found = pool.filter((q) => q.id === id);
+      return found.length === 1 ? [questionKey(found[0])] : [];
+    });
   });
-};
-
-// Get specific questions by their IDs (for review mode)
-export const getQuizzesByIds = (questionIds: number[]): Question[] => {
-  const questions = quizQuestions.filter((q) => questionIds.includes(q.id));
-
-  // Shuffle questions using Fisher-Yates algorithm
-  const shuffled = shuffleArray(questions);
-
-  // Shuffle options for each question
-  return shuffled.map(shuffleQuestionOptions);
-};
-
-// Statistics
-export const getQuizStatistics = () => {
-  const stats: Record<string, number> = {};
-
-  quizQuestions.forEach((q) => {
-    stats[q.category] = (stats[q.category] || 0) + 1;
-  });
-
-  return {
-    total: quizQuestions.length,
-    byCategory: stats,
-  };
+  return [...new Set(keys)];
 };

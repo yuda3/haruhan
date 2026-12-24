@@ -58,8 +58,21 @@ export const ACCENT_OPTIONS: { id: AccentId; label: string; scale: Scale; onAcce
 /** ハルの絵の背景色。絵はこの色の上に乗せる。 */
 export const HARU_BACKGROUND = '#FDEFE4';
 
+/** ハルの絵を乗せるカードはダークモードでも明るいので、文字色も固定する。 */
+export const HARU_INK = '#493D38';
+
 /** アクセントカラーと別の色で目立たせたいときの、うすい紫。 */
 export const LAVENDER_PANEL = { light: '#EBDDF7', dark: '#43375A' };
+
+/** テーマごとのうすい色。どのアクセントカラーを選んでも変わらない。 */
+export const TINTS = {
+  mint: { light: '#E6F4F0', dark: '#265A4A' },
+  butter: { light: '#FFF4CF', dark: '#4F401C' },
+  sky: { light: '#E0F0FD', dark: '#1F4059' },
+  lavender: LAVENDER_PANEL,
+  coral: { light: '#FEEAE5', dark: '#5C352B' },
+};
+export type TintId = keyof typeof TINTS;
 
 export const invertScale = (s: Scale): Scale =>
   scale(s[900], s[800], s[700], s[600], s[500], s[400], s[300], s[200], s[100], s[50]);

@@ -1,20 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React, { useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { SPACING, TYPOGRAPHY } from '../constants/theme';
-import { useAuth } from '../contexts/AuthContext';
+import { TYPOGRAPHY } from '../constants/theme';
 import { useTheme } from '../contexts/ThemeContext';
 import { DailyQuestion } from '../data/dailyQuestions';
-import { speak, stopSpeaking } from '../services/voice';
-import { Button } from './Button';
-import { Companion } from './Companion';
+import { speak } from '../services/voice';
 import { Icon } from './Icon';
-import { SpeechButton } from './SpeechButton';
-import { StepBar } from './StepBar';
-
-const JUMP = require('../assets/haru/jump.png');
-const HEART = require('../assets/haru/heart.png');
+import { QuestionFrame } from './QuestionFrame';
 
 const instructionFor = (q: DailyQuestion): string => {
   if (q.kind === 'order') return '日本語に合うように、ならべよう';
@@ -48,19 +40,10 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
   onNext,
   onClose,
 }) => {
-  const { user } = useAuth();
   const { colors, mode, onAccent } = useTheme();
-  const insets = useSafeAreaInsets();
   /** 選んだ choices の番号。並べかえは選んだ順、ほかは1つだけ。 */
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null);
-
-  useEffect(
-    () => () => {
-      stopSpeaking();
-    },
-    []
-  );
 
   const response = picked.map((i) => question.choices[i]).join(' ');
   const needed = question.kind === 'order' ? question.accepted[0].split(' ').length : 1;
@@ -201,79 +184,32 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
   const others = question.kind === 'order' ? question.accepted.filter((a) => a !== answerKo) : [];
   const note = others.length > 0 ? `「${others.join('」「')}」の順でも正解です。` : question.note;
   const reply = question.kind === 'listening' && question.isReply ? question.answer : null;
-  const tone = correct ? colors.mint : colors.coral;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background.ivory }]}>
-      <View style={[styles.header, { paddingTop: insets.top + SPACING.sm }]}>
-        <TouchableOpacity style={styles.close} onPress={onClose} accessibilityRole="button" accessibilityLabel="やめる">
-          <Icon name="close" color={colors.primary[800]} />
-        </TouchableOpacity>
-        {/* 横並びに直接置くと、iPhone では画面の幅まで広がって右の数字を押し出す */}
-        <View style={styles.flex}>
-          <StepBar value={index + 1} total={total} track={colors.primary[100]} />
-        </View>
-        <Text style={[styles.count, ink]} accessibilityLabel={`${total}問中${index + 1}問目`}>
-          {index + 1}/{total}
-        </Text>
-      </View>
-
-      <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
-        <Text style={[styles.kind, { color: colors.coral[700] }]}>{title}</Text>
-        <Text style={[styles.instruction, ink]} accessibilityRole="header">{instructionFor(question)}</Text>
-        {body(question)}
-      </ScrollView>
-
-      {result ? (
-        <View
-          style={[styles.sheet, { backgroundColor: tone[100], paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}
-          accessibilityLiveRegion="polite"
-        >
-          {/* 絵のふちが透けるので、ダークモードでは明るい丸に乗せる */}
-          <View style={[styles.haru, mode === 'dark' && styles.haruDark]}>
-            <Companion character={user?.character} size={mode === 'dark' ? 74 : 92} pose={correct ? JUMP : HEART} />
-          </View>
-          <Text style={[styles.resultTitle, { color: tone[800] }]}>{correct ? 'せいかい！' : 'おしい！'}</Text>
-          <ScrollView style={styles.sheetScroll} contentContainerStyle={styles.sheetContent}>
-            <View style={[styles.answer, { backgroundColor: card.backgroundColor }]}>
-              <View style={styles.flex}>
-                <Text style={[styles.answerKo, ink]}>{answerKo}</Text>
-                <Text style={[styles.answerJa, sub]}>{question.ja}</Text>
-              </View>
-              <SpeechButton text={answerKo} size="lg" soft />
-            </View>
-            {reply && (
-              <View style={[styles.answer, { backgroundColor: card.backgroundColor }]}>
-                <View style={styles.flex}>
-                  <Text style={[styles.answerJa, sub]}>合う返事</Text>
-                  <Text style={[styles.answerKo, ink]}>{reply}</Text>
-                </View>
-                <SpeechButton text={reply} size="lg" soft />
-              </View>
-            )}
-            {note && <Text style={[styles.note, ink]}>{note}</Text>}
-            {followUp && <Text style={[styles.followUp, { color: tone[800] }]}>{followUp}</Text>}
-          </ScrollView>
-          <Button title={nextTitle} onPress={onNext} fullWidth />
-        </View>
-      ) : (
-        <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
-          <Button title="答え合わせ" onPress={check} disabled={!ready} fullWidth />
-        </View>
-      )}
-    </View>
+    <QuestionFrame
+      index={index}
+      total={total}
+      title={title}
+      heading={instructionFor(question)}
+      ready={ready}
+      result={result}
+      answers={[
+        { text: answerKo, meaning: question.ja, speech: answerKo },
+        ...(reply ? [{ text: reply, label: '合う返事', speech: reply }] : []),
+      ]}
+      note={note}
+      followUp={followUp}
+      nextTitle={nextTitle}
+      onCheck={check}
+      onNext={onNext}
+      onClose={onClose}
+    >
+      {body(question)}
+    </QuestionFrame>
   );
 };
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  flex: { flex: 1, minWidth: 0 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 10, paddingRight: 20 },
-  close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  count: { fontSize: TYPOGRAPHY.fontSize.base, fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 48 },
-  kind: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
-  instruction: { fontSize: TYPOGRAPHY.fontSize.xl, fontWeight: '700', marginTop: 2 },
   prompt: { fontSize: 22, lineHeight: 34, fontWeight: '700', textAlign: 'center', marginVertical: 20 },
   tray: { minHeight: 136, padding: 12, borderRadius: 22, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start', gap: 8 },
   trayHint: { width: '100%', textAlign: 'center', marginTop: 34, lineHeight: 24, fontSize: TYPOGRAPHY.fontSize.base },
@@ -297,16 +233,4 @@ const styles = StyleSheet.create({
   optionJa: { flexShrink: 1, fontSize: 17, lineHeight: 24, fontWeight: '700' },
   optionKo: { fontSize: 24, fontWeight: '700' },
   mark: { fontSize: 20, fontWeight: '700' },
-  footer: { paddingHorizontal: 20, paddingTop: 12 },
-  sheet: { maxHeight: '62%', paddingHorizontal: 20, paddingTop: 20, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
-  haru: { position: 'absolute', right: 18, top: -34, width: 92, height: 92 },
-  haruDark: { alignItems: 'center', justifyContent: 'center', borderRadius: 46, backgroundColor: HARU_BACKGROUND },
-  resultTitle: { fontSize: 22, fontWeight: '700' },
-  sheetScroll: { flexGrow: 0, flexShrink: 1, marginTop: 14, marginBottom: 16 },
-  sheetContent: { gap: 12 },
-  answer: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingLeft: 16, paddingRight: 12, borderRadius: 18 },
-  answerKo: { fontSize: TYPOGRAPHY.fontSize.xl, lineHeight: 30, fontWeight: '700' },
-  answerJa: { fontSize: TYPOGRAPHY.fontSize.sm, lineHeight: 20 },
-  note: { fontSize: 15, lineHeight: 24 },
-  followUp: { fontSize: TYPOGRAPHY.fontSize.sm, lineHeight: 20, fontWeight: '700' },
 });

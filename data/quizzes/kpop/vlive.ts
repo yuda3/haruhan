@@ -7,8 +7,8 @@ export const vliveQuestions: Question[] = [
     id: 300,
     category: 'vlive',
     difficulty: 'beginner',
-    questionJa: 'V LIVE開始の定番挨拶',
-    question: 'ほぼ全てのアイドルがV LIVE開始時に使う挨拶は？',
+    questionJa: 'ライブ配信開始の定番挨拶',
+    question: 'ほぼ全てのアイドルがライブ配信開始時に使う挨拶は？',
     options: [
       '안녕하십니까',              // 過度に丁寧・ニュースキャスター風
       '여러분 안녕하세요',         // ← 正解
@@ -30,7 +30,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '久しぶりの配信',
-    question: '2週間ぶりのV LIVEで最初に言う言葉は？',
+    question: '2週間ぶりのライブ配信で最初に言う言葉は？',
     options: [
       '안녕하세요',                // 普通の挨拶・期間に言及なし
       '오랜만이에요',              // ← 正解
@@ -39,7 +39,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「오랜만이에요」は「久しぶりです」の自然な表現です。',
-    detailedExplanation: '오랜만(久しぶり)。より親しい関係なら「오랜만이야」、丁寧なら「오랜만입니다」。V LIVEでは「오랜만이에요」が最も一般的。',
+    detailedExplanation: '오랜만(久しぶり)。より親しい関係なら「오랜만이야」、丁寧なら「오랜만입니다」。ライブ配信では「오랜만이에요」が最も一般的。',
     context: 'V LIVE',
     frequency: 'very_high',
     usage: 'greeting',
@@ -51,7 +51,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '会いたかった気持ち',
-    question: 'ツアーで1ヶ月会えなかった後、V LIVEで伝える言葉は？',
+    question: 'ツアーで1ヶ月会えなかった後、ライブ配信で伝える言葉は？',
     options: [
       '보고 싶었어요',             // ← 正解
       '만나고 싶었어요',           // やや堅い
@@ -73,7 +73,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: 'ファンの近況を聞く',
-    question: 'V LIVEでファンに「元気だった？」と聞く最も自然な表現は？',
+    question: 'ライブ配信でファンに「元気だった？」と聞く最も自然な表現は？',
     options: [
       '건강했어요?',               // 健康状態を聞いてる・病院風
       '어떻게 지냈어요?',          // 「どう過ごした？」やや堅い
@@ -82,7 +82,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 2,
     explanation: '「잘 지냈어요?」は「元気だった？」の最も自然な表現です。',
-    detailedExplanation: '잘 지내다(元気に過ごす)が最も一般的。건강하다は健康診断風、어떻게は少し距離感あり。V LIVEでは「잘 지냈어요?」が圧倒的。',
+    detailedExplanation: '잘 지내다(元気に過ごす)が最も一般的。건강하다は健康診断風、어떻게は少し距離感あり。ライブ配信では「잘 지냈어요?」が圧倒的。',
     context: 'V LIVE',
     usage: 'conversation',
     frequency: 'extremely_high',
@@ -94,7 +94,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '食べ放送の開始',
-    question: 'チキンを食べながらV LIVEを始める時の決まり文句は？',
+    question: 'チキンを食べながらライブ配信を始める時の決まり文句は？',
     options: [
       '식사 시작합니다',           // フォーマルすぎ・ビジネス風
       '먹방 시작!',                // ← 正解
@@ -103,7 +103,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「먹방 시작!」は食べ放送の定番開始フレーズです。',
-    detailedExplanation: '먹방(먹는 방송=食べる放送)は韓国YouTube/V LIVE文化の定番ジャンル。「먹방 시작!」はほぼ全アイドルが使う決まり文句。',
+    detailedExplanation: '먹방(먹는 방송=食べる放送)は韓国YouTubeやライブ配信の定番ジャンル。「먹방 시작!」はほぼ全アイドルが使う決まり文句。',
     context: 'V LIVE',
     usage: 'mukbang',
     frequency: 'very_high',
@@ -115,7 +115,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '最近の出来事を聞く',
-    question: 'V LIVEでファンに「最近何してた？」と気軽に聞く表現は？',
+    question: 'ライブ配信でファンに「最近何してた？」と気軽に聞く表現は？',
     options: [
       '최근에 무엇을 하셨습니까?',  // 過度に丁寧・面接官風
       '요즘 뭐 했어요?',            // ← 正解
@@ -136,7 +136,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '深夜配信で眠い時',
-    question: '午前2時のV LIVEで眠そうにしながら言う言葉は？',
+    question: '午前2時のライブ配信で眠そうにしながら言う言葉は？',
     options: [
       '피곤합니다',                 // 「疲れてます」フォーマル
       '자고 싶어요',                // 「寝たい」直接的すぎ
@@ -157,7 +157,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: 'お腹が空いた',
-    question: '夕食前のV LIVEで「お腹空いた」と言う最も自然な表現は？',
+    question: '夕食前のライブ配信で「お腹空いた」と言う最も自然な表現は？',
     options: [
       '공복입니다',                 // 「空腹です」医学用語
       '배고파요',                   // ← 正解
@@ -166,7 +166,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「배고파요」が「お腹空いた」の基本表現です。',
-    detailedExplanation: '배(お腹)、고프다(空く)。もっとカジュアルなら「배고파」、丁寧なら「배고픕니다」。V LIVEでは「배고파요」が最も一般的。',
+    detailedExplanation: '배(お腹)、고프다(空く)。もっとカジュアルなら「배고파」、丁寧なら「배고픕니다」。ライブ配信では「배고파요」が最も一般的。',
     context: 'V LIVE',
     frequency: 'very_high',
     usage: 'conversation',
@@ -178,7 +178,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '配信終了の感謝',
-    question: 'V LIVE終了時、視聴者に言う最も一般的な言葉は？',
+    question: 'ライブ配信終了時、視聴者に言う最も一般的な言葉は？',
     options: [
       '시청 감사드립니다',         // フォーマルすぎ・ニュース風
       '봐주셔서 감사합니다',       // ← 正解
@@ -200,7 +200,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'beginner',
     questionJa: '次回の配信予告',
-    question: 'V LIVE終了時に「また配信するね」と言う表現は？',
+    question: 'ライブ配信終了時に「また配信するね」と言う表現は？',
     options: [
       '다시 방송하겠습니다',       // フォーマルすぎ
       '또 올게요',                 // ← 正解
@@ -223,7 +223,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: 'コメントを読む意思表示',
-    question: 'V LIVEでコメント欄を見ながら「コメントたくさん読むね」と言う時は？',
+    question: 'ライブ配信でコメント欄を見ながら「コメントたくさん読むね」と言う時は？',
     options: [
       '댓글 전부 읽겠습니다',      // 「全部読みます」無理な約束
       '댓글 많이 읽을게요',        // ← 正解
@@ -244,7 +244,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: 'Q&Aコーナー開始',
-    question: 'V LIVEでQ&Aを始める時、ファンに言う言葉は？',
+    question: 'ライブ配信でQ&Aを始める時、ファンに言う言葉は？',
     options: [
       '질문을 접수하겠습니다',     // 「受付します」事務的
       '질문에 답할게요',           // ← 正解  
@@ -253,7 +253,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「질문에 답할게요」が最も自然です。',
-    detailedExplanation: '질문(質問)、답하다(答える)、ㄹ게요(〜するね)。접수は「受付」で事務的、질의응답は会議。V LIVEは親しみが大切。',
+    detailedExplanation: '질문(質問)、답하다(答える)、ㄹ게요(〜するね)。접수は「受付」で事務的、질의응답は会議。ライブ配信は親しみが大切。',
     context: 'V LIVE',
     usage: 'QA',
     frequency: 'high',
@@ -265,7 +265,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '視聴者のリクエストを聞く',
-    question: 'V LIVEで「何が見たい？」とカジュアルに聞く表現は？',
+    question: 'ライブ配信で「何が見たい？」とカジュアルに聞く表現は？',
     options: [
       '무엇을 보고 싶으십니까?',   // 過度に丁寧・アンケート風
       '뭐 보고 싶어요?',           // ← 正解
@@ -286,7 +286,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '配信内容の予告',
-    question: 'V LIVE開始時に「今日はダンス練習を見せます」と言う時は？',
+    question: 'ライブ配信開始時に「今日はダンス練習を見せます」と言う時は？',
     options: [
       '오늘은 댄스 연습을 보여드리겠습니다', // やや堅い
       '오늘 안무 연습 보여줄게요',  // ← 正解
@@ -295,7 +295,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「오늘 안무 연습 보여줄게요」が最も自然です。',
-    detailedExplanation: 'V LIVEでは簡潔でカジュアルな表現が好まれる。금일(今日)は新聞、무용(舞踊)は古典的。「보여줄게요」が最頻出。',
+    detailedExplanation: 'ライブ配信では簡潔でカジュアルな表現が好まれる。금일(今日)は新聞、무용(舞踊)は古典的。「보여줄게요」が最頻出。',
     context: 'V LIVE',
     usage: 'announcement',
     frequency: 'high',
@@ -316,7 +316,7 @@ export const vliveQuestions: Question[] = [
     ],
     correctAnswer: 1,
     explanation: '「요즘 바빴어요」が最も自然な表現です。',
-    detailedExplanation: '요즘(最近)、바쁘다(忙しい)。업무が 과중は会社の報告書、다망は古語。V LIVEでは「바빴어요」で十分。',
+    detailedExplanation: '요즘(最近)、바쁘다(忙しい)。업무が 과중は会社の報告書、다망は古語。ライブ配信では「바빴어요」で十分。',
     context: 'V LIVE',
     usage: 'update',
     frequency: 'very_high',
@@ -328,7 +328,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: 'カムバック準備中',
-    question: 'V LIVEで「新曲準備してます」と伝える時、ファンが最も喜ぶ言い方は？',
+    question: 'ライブ配信で「新曲準備してます」と伝える時、ファンが最も喜ぶ言い方は？',
     options: [
       '신곡 작업 중입니다',        // 業務報告風
       '새 노래 준비하고 있어요',   // 普通
@@ -350,7 +350,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: 'カムバック直前の告知',
-    question: 'カムバック1週間前のV LIVEで発表する時の表現は？',
+    question: 'カムバック1週間前のライブ配信で発表する時の表現は？',
     options: [
       '다음 주에 활동 시작합니다',  // 「活動開始」事務的
       '곧 돌아와요',                // ← 正解
@@ -392,7 +392,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '応援への感謝',
-    question: 'V LIVE中、コメント欄の応援に対して言う言葉は？',
+    question: 'ライブ配信中、コメント欄の応援に対して言う言葉は？',
     options: [
       '응원에 감사드립니다',       // やや堅い
       '항상 응원해 줘서 고마워요',  // ← 正解
@@ -435,7 +435,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '配信終了の予告',
-    question: 'V LIVEを終える5分前に言う言葉は？',
+    question: 'ライブ配信を終える5分前に言う言葉は？',
     options: [
       '종료 시간이 다가옵니다',    // 「終了時間が迫る」アナウンス風
       '이제 가볼게요',             // ← 正解
@@ -456,7 +456,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '別れの挨拶',
-    question: 'V LIVE終了時、最後に言う言葉として最も一般的なのは？',
+    question: 'ライブ配信終了時、最後に言う言葉として最も一般的なのは？',
     options: [
       '안녕히 계세요',             // 「さようなら」フォーマル
       '바이바이',                  // ← 正解
@@ -478,7 +478,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '健康を願う言葉',
-    question: 'V LIVE終了時、ファンの健康を気遣う言葉は？',
+    question: 'ライブ配信終了時、ファンの健康を気遣う言葉は？',
     options: [
       '건강 관리에 유의하시기 바랍니다', // 「健康管理に留意を」公文書風
       '건강 챙기세요',             // ← 正解
@@ -522,7 +522,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'intermediate',
     questionJa: '次回の約束',
-    question: 'V LIVE終了時に「また会おうね」と言う最も温かい表現は？',
+    question: 'ライブ配信終了時に「また会おうね」と言う最も温かい表現は？',
     options: [
       '다음 방송에서 뵙겠습니다',   // 「次回放送で」ビジネス風
       '또 만나요',                  // ← 正解
@@ -545,7 +545,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'advanced',
     questionJa: '愛の告白（配信終了）',
-    question: 'V LIVE終了時、最も感情がこもった「愛してる」の表現は？',
+    question: 'ライブ配信終了時、最も感情がこもった「愛してる」の表現は？',
     options: [
       '사랑합니다',                 // 丁寧だが距離感あり
       '사랑해요',                   // 標準的
@@ -634,7 +634,7 @@ export const vliveQuestions: Question[] = [
     category: 'vlive',
     difficulty: 'advanced',
     questionJa: '長期応援への感謝',
-    question: 'デビュー5周年V LIVEで、長年のファンに伝える最も感動的な言葉は？',
+    question: 'デビュー5周年ライブ配信で、長年のファンに伝える最も感動的な言葉は？',
     options: [
       '장기간 응원해 주셔서 감사합니다',  // 「長期間」事務的
       '앞으로도 잘 부탁해요',    // ← 正解

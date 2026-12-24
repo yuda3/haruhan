@@ -1,201 +1,112 @@
 import React from 'react';
-import { render, fireEvent, act } from '@testing-library/react-native';
-import { QuizScreen } from '../../screens/QuizScreen';
-import { Question } from '../../types';
+import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AuthProvider } from '../../contexts/AuthContext';
+import { ThemeProvider } from '../../contexts/ThemeContext';
+import { questionKey, questionsInTheme, quizQuestions } from '../../data/quizzes';
+import { QuizScreen, QuizSource } from '../../screens/QuizScreen';
 import { storageService } from '../../services/storageService';
 
-// Mock dependencies
-jest.mock('../../services/storageService');
-jest.mock('expo-speech', () => ({
-  speak: jest.fn(),
-  stop: jest.fn(),
-  isSpeakingAsync: jest.fn(() => Promise.resolve(false)),
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock('../../contexts/AuthContext', () => ({
-  useAuth: () => ({
-    user: {
-      id: 'user_123',
-      name: 'テストユーザー',
-      character: '🐶',
-      createdAt: '2025-11-25T00:00:00.000Z',
-    },
-  }),
-}));
-jest.mock('../../contexts/ThemeContext', () => ({
-  useTheme: () => ({
-    colors: {
-      background: { ivory: '#FDFBF7', cream: '#F5F1EB' },
-      primary: {
-        100: '#E8E5DE',
-        200: '#D1CCC1',
-        400: '#A39E94',
-        500: '#8C8779',
-        600: '#6B6760',
-        700: '#4A4844',
-        800: '#2A2926',
-      },
-      sage: {
-        100: '#E8F2ED',
-        500: '#7DB49E',
-        600: '#6BA08B',
-      },
-      coral: {
-        100: '#FDEEE8',
-        500: '#F99B85',
-        600: '#E88A74',
-      },
-    },
-  }),
-}));
+jest.mock('../../services/voice', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
 
-const mockQuestions: Question[] = [
-  {
-    id: 1,
-    category: 'basic',
-    questionJa: 'こんにちは',
-    question: '안녕하세요',
-    options: ['こんにちは', 'おはよう', 'こんばんは', 'さようなら'],
-    correctAnswer: 0,
-    explanation: '基本的な挨拶です',
-    detailedExplanation: 'これは最も一般的な韓国語の挨拶表現です。',
-  },
-  {
-    id: 2,
-    category: 'basic',
-    questionJa: 'ありがとうございます',
-    question: '감사합니다',
-    options: ['감사합니다', '미안합니다', '괜찮습니다', '안녕히 가세요'],
-    correctAnswer: 0,
-    explanation: '感謝の表現です',
-    detailedExplanation: '丁寧な感謝の表現として使われます。',
-  },
-];
+const onClose = jest.fn();
+const open = async (source: QuizSource) => {
+  const screen = render(<AuthProvider><ThemeProvider><QuizScreen source={source} onClose={onClose} /></ThemeProvider></AuthProvider>);
+  await screen.findByText('答え合わせ');
+  return screen;
+};
+type Screen = Awaited<ReturnType<typeof open>>;
+
+/** いま出ている問題を、問題文と選択肢から探す。 */
+const current = (screen: Screen) => {
+  const options = screen.getAllByRole('radio').map((o) => o.props.accessibilityLabel).sort();
+  return quizQuestions.find(
+    (q) => screen.queryByText(q.question) && JSON.stringify([...q.options].sort()) === JSON.stringify(options)
+  )!;
+};
+const solve = async (screen: Screen, correct: boolean) => {
+  const q = current(screen);
+  const answer = q.options[q.correctAnswer];
+  fireEvent.press(screen.getByLabelText(correct ? answer : q.options.find((o) => o !== answer)!));
+  fireEvent.press(screen.getByText('答え合わせ'));
+  expect(await screen.findByText(correct ? 'せいかい！' : 'おしい！')).toBeTruthy();
+  return questionKey(q);
+};
 
 describe('QuizScreen', () => {
-  const mockOnComplete = jest.fn();
-  const mockOnExit = jest.fn();
-
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks();
-    // Don't set fake timers by default - let each test decide
-    jest.useRealTimers();
+    await AsyncStorage.clear();
+    await AsyncStorage.multiSet([
+      ['@current_user_id', 'u1'],
+      ['@user', JSON.stringify({ id: 'u1', name: '田中', createdAt: '2026-01-01' })],
+    ]);
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('選ぶまで答え合わせはできず、答えたあとは変えられない', async () => {
+    const screen = await open({ kind: 'theme', theme: 'basic', count: 5 });
+    fireEvent.press(screen.getByText('答え合わせ'));
+    expect(screen.queryByText(/せいかい！|おしい！/)).toBeNull();
+    await solve(screen, true);
+    screen.getAllByRole('radio').forEach((o) => expect(o.props.accessibilityState.disabled).toBe(true));
   });
 
-  it('should render quiz screen with first question', () => {
-    const { getAllByText, getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-        userName="テストユーザー"
-      />
-    );
-
-    // 'こんにちは' appears twice: as question and as option
-    const elements = getAllByText('こんにちは');
-    expect(elements.length).toBeGreaterThan(0);
-    expect(getByText('안녕하세요')).toBeTruthy();
-    expect(getByText('1 / 2')).toBeTruthy();
+  it('まちがえた問題は、途中でやめても復習に入る', async () => {
+    const screen = await open({ kind: 'theme', theme: 'travel_daily', count: 5 });
+    const key = await solve(screen, false);
+    expect(screen.getByText('「練習」の復習に入れました。')).toBeTruthy();
+    await waitFor(async () => expect(await storageService.getMissed()).toEqual([key]));
+    fireEvent.press(screen.getByLabelText('やめる'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(await storageService.getCategoryProgress()).toEqual([]);
   });
 
-  it('should show error message when no questions provided', () => {
-    const { getByText } = render(
-      <QuizScreen
-        questions={[]}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
+  it('テーマを最後まで解くと、結果を見せて記録する', async () => {
+    const screen = await open({ kind: 'theme', theme: 'fanLetter', count: 5 });
+    for (let i = 0; i < 5; i++) {
+      await solve(screen, i !== 0);
+      fireEvent.press(screen.getByText(i === 4 ? '結果を見る' : 'つぎへ'));
+    }
+    expect(await screen.findByText('5問中4問せいかい')).toBeTruthy();
+    expect(screen.getAllByTestId('missed')).toHaveLength(1);
+    await waitFor(async () => expect(await storageService.getQuizResults()).toHaveLength(1));
+    expect(await storageService.getCategoryProgress()).toMatchObject([{ category: 'fanLetter', completedQuizzes: 1, bestScore: 80 }]);
+    expect(await storageService.getLearningStats()).toMatchObject({ totalQuestions: 5, totalCorrectAnswers: 4, currentStreak: 1 });
 
-    expect(getByText('問題が見つかりませんでした')).toBeTruthy();
+    fireEvent.press(screen.getByText('もう一度'));
+    expect(await screen.findByText('1/5')).toBeTruthy();
   });
 
-  it('should call onExit when exit button is pressed', () => {
-    const { getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    const exitButton = getByText('×');
-    fireEvent.press(exitButton);
-
-    expect(mockOnExit).toHaveBeenCalled();
+  it('復習で正解した問題だけが、復習から外れる', async () => {
+    // 番号が重なっている2問。片方を解いても、もう片方は残る
+    const a = questionsInTheme('travel_daily').find((q) => q.category === 'travel' && quizQuestions.some((b) => b.category === 'basic' && b.id === q.id))!;
+    const keys = [`basic:${a.id}`, questionKey(a)];
+    await AsyncStorage.setItem('@missed_u1', JSON.stringify(keys));
+    const screen = await open({ kind: 'review' });
+    expect(screen.getByText('1/2')).toBeTruthy();
+    const solved = await solve(screen, true);
+    expect(screen.getByText('もうばっちり！復習から外しました。')).toBeTruthy();
+    fireEvent.press(screen.getByText('つぎへ'));
+    const left = await solve(screen, false);
+    expect([solved, left].sort()).toEqual([...keys].sort());
+    fireEvent.press(screen.getByText('結果を見る'));
+    await waitFor(async () => expect(await storageService.getMissed()).toEqual([left]));
+    expect(await storageService.getLearningStats()).toBeNull();
+    fireEvent.press(await screen.findByText('練習にもどる'));
+    expect(onClose).toHaveBeenCalled();
   });
 
-  describe('回答から結果の保存まで', () => {
-    const open = (isReviewMode = false) =>
-      render(
-        <QuizScreen
-          questions={mockQuestions}
-          category="basic"
-          onComplete={mockOnComplete}
-          onExit={mockOnExit}
-          isReviewMode={isReviewMode}
-        />
-      );
-    const wait = (ms: number) => act(async () => jest.advanceTimersByTime(ms));
-
-    beforeEach(() => {
-      jest.useFakeTimers();
-      jest.mocked(storageService.saveQuizResult).mockResolvedValue(undefined);
-      jest.mocked(storageService.updateLearningStats).mockResolvedValue(undefined);
-      jest.mocked(storageService.updateCategoryProgress).mockResolvedValue(undefined);
-      jest.mocked(storageService.removeIncorrectAnswersFromResults).mockResolvedValue(undefined);
-    });
-
-    it('正解すると解説を見せ、5秒後に次の問題へ進む', async () => {
-      const screen = open();
-      fireEvent.press(screen.getByLabelText(/^選択肢: こんにちは/));
-      expect(screen.getByText('正解です！')).toBeTruthy();
-      expect(screen.getByText('基本的な挨拶です')).toBeTruthy();
-      await wait(4900);
-      expect(screen.getByText('1 / 2')).toBeTruthy();
-      await wait(200);
-      expect(screen.getByText('2 / 2')).toBeTruthy();
-    });
-
-    it('30秒たつと時間切れになる', async () => {
-      const screen = open();
-      for (let i = 0; i < 31; i++) await wait(1000);
-      expect(screen.getByText('時間切れ')).toBeTruthy();
-    });
-
-    it('最後まで解くと、正解とまちがいを分けて保存する', async () => {
-      const screen = open();
-      fireEvent.press(screen.getByLabelText(/^選択肢: おはよう/));
-      expect(screen.getByText('不正解')).toBeTruthy();
-      await wait(5100);
-      fireEvent.press(screen.getByLabelText(/^選択肢: 감사합니다/));
-      await wait(5100);
-      await wait(1); // 保存は、画面の更新が終わってから始まる
-      expect(mockOnComplete).toHaveBeenCalledTimes(1);
-      expect(mockOnComplete).toHaveBeenCalledWith(1, [2], [1]);
-      const result = expect.objectContaining({ score: 50, correctAnswers: [2], incorrectAnswers: [1] });
-      expect(storageService.saveQuizResult).toHaveBeenCalledWith(result);
-      expect(storageService.updateLearningStats).toHaveBeenCalledWith(result);
-      expect(storageService.updateCategoryProgress).toHaveBeenCalledWith(result);
-    });
-
-    it('復習では結果を保存せず、正解した問題をまちがいの記録から外す', async () => {
-      const screen = open(true);
-      fireEvent.press(screen.getByLabelText(/^選択肢: こんにちは/));
-      await wait(5100);
-      fireEvent.press(screen.getByLabelText(/^選択肢: 감사합니다/));
-      await wait(5100);
-      await wait(1); // 保存は、画面の更新が終わってから始まる
-      expect(mockOnComplete).toHaveBeenCalledWith(2, [1, 2], []);
-      expect(storageService.removeIncorrectAnswersFromResults).toHaveBeenCalledWith('basic', [1, 2]);
-      expect(storageService.saveQuizResult).not.toHaveBeenCalled();
-    });
+  it('おまかせは10問出し、どのテーマの回数にも数えない', async () => {
+    const screen = await open({ kind: 'random' });
+    for (let i = 0; i < 10; i++) {
+      await solve(screen, true);
+      fireEvent.press(screen.getByText(i === 9 ? '結果を見る' : 'つぎへ'));
+    }
+    expect(within(screen.root).getByText('ぜんぶせいかい！')).toBeTruthy();
+    await waitFor(async () => expect(await storageService.getLearningStats()).toMatchObject({ totalQuestions: 10 }));
+    expect(await storageService.getCategoryProgress()).toEqual([]);
   });
 });

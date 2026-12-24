@@ -16,8 +16,8 @@ jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 const actions = {
   onStartDaily: jest.fn(),
   onStartDailyReview: jest.fn(),
-  onOpenReview: jest.fn(),
-  onOpenThemes: jest.fn(),
+  onStartReview: jest.fn(),
+  onOpenPractice: jest.fn(),
   onOpenProfile: jest.fn(),
   onOpenUpcoming: jest.fn(),
 };
@@ -117,12 +117,20 @@ describe('HomeScreen', () => {
     expect((await open()).queryByText('7日連続')).toBeNull();
   });
 
-  it('復習は同じ問題を重ねて数えない', async () => {
+  it('復習は、問題があればすぐ始め、なければ「練習」を開く', async () => {
+    const none = await open();
+    fireEvent.press(none.getByLabelText('復習 0問'));
+    fireEvent.press(none.getByLabelText(/^テーマ/));
+    expect(actions.onOpenPractice).toHaveBeenCalledTimes(2);
+    expect(actions.onStartReview).not.toHaveBeenCalled();
+    none.unmount();
+
+    // 2.1.0までの結果。同じ問題は重ねて数えない
     const result = { category: 'basic', incorrectAnswers: [1, 2] };
     await AsyncStorage.setItem('@quiz_results_u1', JSON.stringify([result, { ...result, incorrectAnswers: [2, 3] }]));
     const screen = await open();
-    fireEvent.press(screen.getByText('3問'));
-    expect(actions.onOpenReview).toHaveBeenCalled();
+    fireEvent.press(screen.getByLabelText('復習 3問'));
+    expect(actions.onStartReview).toHaveBeenCalledTimes(1);
   });
 
   it('前にまちがえた問題があるときだけカードを出し、終わったら押せない', async () => {

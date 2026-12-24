@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import * as Crypto from 'expo-crypto';
-import { User, UserLevel } from '../types';
+import { User } from '../types';
 import { storageService } from '../services/storageService';
 
 interface AuthContextType {
@@ -8,7 +8,6 @@ interface AuthContextType {
   isLoading: boolean;
   login: (name: string, character?: string) => Promise<void>;
   logout: () => Promise<void>;
-  updateUserLevel: (level: UserLevel) => Promise<void>;
   updateCharacter: (character: string) => Promise<void>;
 }
 
@@ -62,22 +61,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  const updateUserLevel = async (level: UserLevel) => {
-    try {
-      if (user) {
-        const updatedUser: User = {
-          ...user,
-          level,
-        };
-        await storageService.saveUser(updatedUser);
-        setUser(updatedUser);
-      }
-    } catch (error) {
-      console.error('Error updating user level:', error);
-      throw error;
-    }
-  };
-
   const updateCharacter = async (character: string) => {
     if (!user || user.character === character) return;
     const updatedUser: User = { ...user, character };
@@ -86,7 +69,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout, updateUserLevel, updateCharacter }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout, updateCharacter }}>
       {children}
     </AuthContext.Provider>
   );

@@ -6,57 +6,29 @@
 이 폴더에는 카테고리별로 분할된 퀴즈 데이터가 포함되어 있습니다.
 
 ## 폴더 구조
-```
-data/quizzes/
-├── index.ts           # 메인 진입점 (모든 퀴즈 통합)
-├── basic.ts           # 기본 표현 (beginner)
-├── gratitude.ts       # 감사 표현 (beginner)
-├── daily.ts           # 일상 회화 (beginner)
-├── numbers.ts         # 숫자 (beginner)
-├── travel.ts          # 여행 회화 (intermediate)
-├── shopping.ts        # 쇼핑 (intermediate)
-├── restaurant.ts      # 레스토랑 (intermediate)
-└── emergency.ts       # 긴급 상황 (advanced)
-```
 
-## 카테고리별 문제 수
-- **basic**: 11 문제 (beginner)
-- **gratitude**: 9 문제 (beginner)
-- **daily**: 11 문제 (beginner)
-- **numbers**: 12 문제 (beginner)
-- **travel**: 124 문제 (intermediate)
-- **shopping**: 9 문제 (intermediate)
-- **restaurant**: 11 문제 (intermediate)
-- **emergency**: 10 문제 (advanced)
-
-**총 문제 수**: 197개
+파일 하나가 카테고리 하나입니다. K-POP 관련 8개는 `kpop/` 안에 있고, `index.ts`가 모두 합칩니다. 화면에 보이는 테마 이름·아이콘·색은 [`data/themes.ts`](../themes.ts)에서 정합니다.
 
 ## 사용 방법
 
 ### 기본 사용
 ```typescript
-import { quizQuestions, getQuizzesByCategory } from '../data/quizzes';
+import { pickQuestions, questionsInTheme, quizQuestions } from '../data/quizzes';
 
-// 모든 퀴즈 가져오기
-const allQuizzes = quizQuestions;
+// 「旅行・お店」 테마에서 5문제를 골라 선택지까지 섞기
+const travel = pickQuestions(questionsInTheme('travel_daily'), 5);
 
-// 특정 카테고리 퀴즈 가져오기
-const travelQuizzes = getQuizzesByCategory('travel');
+// 모든 테마에서 10문제
+const any = pickQuestions(quizQuestions, 10);
 ```
+
+### 문항 구분
+ID는 다른 카테고리와 겹칠 수 있습니다. 문항을 기억하거나 찾을 때는 `questionKey(question)`(`카테고리:ID`)과 `questionByKey(key)`를 쓰세요.
 
 ### 카테고리별 개별 import
 ```typescript
 import { travelQuestions } from '../data/quizzes/travel';
 import { basicQuestions } from '../data/quizzes/basic';
-```
-
-### 난이도별 퀴즈 가져오기
-```typescript
-import { getQuizzesByDifficulty } from '../data/quizzes';
-
-const beginnerQuizzes = getQuizzesByDifficulty('beginner');
-const intermediateQuizzes = getQuizzesByDifficulty('intermediate');
-const advancedQuizzes = getQuizzesByDifficulty('advanced');
 ```
 
 ## 변경 이력
@@ -92,7 +64,7 @@ const advancedQuizzes = getQuizzesByDifficulty('advanced');
 2. 배열에 새 문제를 추가합니다:
 ```typescript
 {
-  id: 200, // 고유 ID
+  id: 200, // 같은 카테고리 안에서 겹치지 않는 번호
   category: 'travel',
   questionJa: '日本語の説明',
   question: '韓国語の質問',

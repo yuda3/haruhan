@@ -3,6 +3,7 @@ import { User, QuizCategory, QuizResult, LearningStats, ThemeMode, CategoryProgr
 import { Appearance, parseAppearance } from '../constants/appearance';
 import { DailyProgress, isDayDone } from '../constants/daily';
 import { nextPosition, questionById } from '../data/dailyQuestions';
+import { missedInResults, questionByKey } from '../data/quizzes';
 import { DailyReview, openReview } from '../utils/dailyReview';
 import { fromVersion200 } from '../utils/migrateDaily';
 import { daysBetween, localDate } from '../utils/localDate';
@@ -17,6 +18,7 @@ const KEYS = {
   LAUNCH_SEEN: '@launch_seen',
   DAILY: (userId: string) => `@daily_${userId}`,
   DAILY_REVIEW: (userId: string) => `@daily_review_${userId}`,
+  MISSED: (userId: string) => `@missed_${userId}`,
   CATEGORY_PROGRESS: (userId: string) => `@category_progress_${userId}`,
   BADGES: (userId: string) => `@badges_${userId}`,
 };
@@ -442,36 +444,30 @@ export const storageService = {
     }
   },
 
-  // Remove incorrect answers from quiz results when answered correctly in review mode
-  async removeIncorrectAnswersFromResults(
-    category: string,
-    questionIds: number[]
-  ): Promise<void> {
+  // テーマや「おまかせ」でまちがえた問題（questionKey の一覧、古い順）
+  async readMissed(userId: string): Promise<string[]> {
+    const raw = await AsyncStorage.getItem(KEYS.MISSED(userId));
+    if (raw) return JSON.parse(raw).filter((key: string) => questionByKey(key));
+    // まだ一覧がなければ、2.1.0までの結果から引き継ぐ
+    const results = await AsyncStorage.getItem(KEYS.QUIZ_RESULTS(userId));
+    return results ? missedInResults(JSON.parse(results)) : [];
+  },
+
+  async getMissed(): Promise<string[]> {
     try {
       const userId = await this.getCurrentUserId();
-      if (!userId) {
-        throw new Error('No current user ID found');
-      }
-      const results = await this.getQuizResults();
-      
-      // Update results to remove the question IDs from incorrectAnswers
-      const updatedResults = results.map((result) => {
-        if (result.category === category) {
-          const updatedIncorrectAnswers = result.incorrectAnswers.filter(
-            (id) => !questionIds.includes(id)
-          );
-          return {
-            ...result,
-            incorrectAnswers: updatedIncorrectAnswers,
-          };
-        }
-        return result;
-      });
-
-      await AsyncStorage.setItem(KEYS.QUIZ_RESULTS(userId), JSON.stringify(updatedResults));
+      return userId ? await this.readMissed(userId) : [];
     } catch (error) {
-      console.error('Error removing incorrect answers from results:', error);
-      throw error;
+      console.error('Error getting missed questions:', error);
+      return [];
     }
+  },
+
+  /** まちがえたら加え、復習で正解したら外す。読めなかったときは、一覧を消さないよう保存しない。 */
+  async setMissed(key: string, missed: boolean): Promise<void> {
+    const userId = await this.getCurrentUserId();
+    if (!userId) throw new Error('No current user ID found');
+    const others = (await this.readMissed(userId)).filter((k) => k !== key);
+    await AsyncStorage.setItem(KEYS.MISSED(userId), JSON.stringify(missed ? [...others, key] : others));
   },
 };
