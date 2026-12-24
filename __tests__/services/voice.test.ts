@@ -24,10 +24,10 @@ describe('voice', () => {
     expect(Speech.speak).not.toHaveBeenCalled();
   });
 
-  it('음성 파일이 없는 문장', () => {
-    speak('추천 메뉴가 뭐예요?', { slow: true });
+  it('音声ファイルのない文は、端末の音声で読む', () => {
+    speak('음성 파일이 없는 문장', { slow: true });
     expect(createAudioPlayer).not.toHaveBeenCalled();
-    expect(Speech.speak).toHaveBeenCalledWith('추천 메뉴가 뭐예요?', expect.objectContaining({ language: 'ko-KR', rate: 0.5 }));
+    expect(Speech.speak).toHaveBeenCalledWith('음성 파일이 없는 문장', expect.objectContaining({ language: 'ko-KR', rate: 0.5 }));
   });
 
   it('読み終えたら1回だけ知らせて、片づける', () => {
