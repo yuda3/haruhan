@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = ["mlx-audio==0.6.13", "numpy"]
 # ///
-"""「今日の問題」の音声ファイルを作り、聞いて確かめるページを開く。Apple シリコンの Mac で動かす。
+"""アプリが読み上げる韓国語の音声ファイルを作り、聞いて確かめるページを開く。Apple シリコンの Mac で動かす。
 
     uv run scripts/voice/make.py                  まだない音声だけを作る（途中でやめても続きから）
     uv run scripts/voice/make.py --redo ID ID …   気になった音声だけを作り直す
@@ -184,6 +184,8 @@ def main() -> None:
     todo = redo or [k for k in texts if k not in takes or not (VOICE / f"{k}.m4a").exists()]
     if todo:
         generate(todo, texts, takes)
+    # できた音声をアプリの対応表に入れる
+    subprocess.run(["node", str(HERE / "list.js")], check=True)
     make_page(texts, takes)
     size = sum(f.stat().st_size for f in VOICE.glob("*.m4a")) / 1e6
     print(f"음성 {len(list(VOICE.glob('*.m4a')))}/{len(texts)}개, {size:.1f}MB")

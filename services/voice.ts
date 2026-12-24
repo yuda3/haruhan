@@ -16,7 +16,7 @@ let audioModeReady = false;
 
 export const stopSpeaking = (): void => stopCurrent?.();
 
-/** 端末の音声で読む。音声ファイルのない文（テーマ別クイズなど）に使う。 */
+/** 端末の音声で読む。音声ファイルがまだない文や、再生できなかったときに使う。 */
 const speakWithDevice = (text: string, slow: boolean, finish: () => void): (() => void) => {
   Speech.speak(text, {
     language: 'ko-KR',

@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../contexts/ThemeContext';
 import { Question } from '../types';
-import { isKorean, quizExpression } from '../utils/quizExpression';
+import { quizExpression } from '../utils/quizExpression';
 import { AnswerResult, QuestionFrame } from './QuestionFrame';
-import { SpeechButton } from './SpeechButton';
 
 interface ChoiceViewProps {
   question: Question;
@@ -57,20 +56,18 @@ export const ChoiceView: React.FC<ChoiceViewProps> = ({ question, onAnswer, ...f
                       borderColor: colors.primary[200],
                     };
           return (
-            <View key={i} style={[styles.option, tone]}>
-              <TouchableOpacity
-                style={styles.choose}
-                onPress={() => setPicked(i)}
-                disabled={!!result}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: selected, disabled: !!result }}
-                accessibilityLabel={mark ? `${option} ${mark === '○' ? '正解' : '不正解'}` : option}
-              >
-                <Text style={[styles.text, { color: colors.primary[800] }]}>{option}</Text>
-                {mark && <Text style={[styles.mark, { color: colors.primary[800] }]}>{mark}</Text>}
-              </TouchableOpacity>
-              {isKorean(option) && <SpeechButton text={option} soft />}
-            </View>
+            <TouchableOpacity
+              key={i}
+              style={[styles.option, tone]}
+              onPress={() => setPicked(i)}
+              disabled={!!result}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected, disabled: !!result }}
+              accessibilityLabel={mark ? `${option} ${mark === '○' ? '正解' : '不正解'}` : option}
+            >
+              <Text style={[styles.text, { color: colors.primary[800] }]}>{option}</Text>
+              {mark && <Text style={[styles.mark, { color: colors.primary[800] }]}>{mark}</Text>}
+            </TouchableOpacity>
           );
         })}
       </View>
@@ -80,8 +77,7 @@ export const ChoiceView: React.FC<ChoiceViewProps> = ({ question, onAnswer, ...f
 
 const styles = StyleSheet.create({
   options: { gap: 10, marginTop: 20 },
-  option: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 12, borderRadius: 18, borderWidth: 2 },
-  choose: { flex: 1, minHeight: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 10, paddingLeft: 18 },
+  option: { minHeight: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 18, borderWidth: 2 },
   text: { flexShrink: 1, fontSize: 18, lineHeight: 26, fontWeight: '700' },
   mark: { fontSize: 20, fontWeight: '700' },
 });

@@ -11,6 +11,7 @@ require.extensions['.ts'] = (module, file) =>
     }).outputText,
     file
   );
+const VOICE = path.join(__dirname, '../../assets/voice');
 const { voiceTexts } = require('../../data/voiceTexts.ts');
 
 // 名前を文から決めるので、文を直すとその文だけ作り直しになる。数字だけの名前は並び順が変わるため v をつける
@@ -23,6 +24,8 @@ fs.writeFileSync(
   `/** scripts/voice/list.js が作る。手で直さない。 */
 export const VOICE_FILES: Record<string, number> = {
 ${Object.entries(list)
+  // まだない音声を require するとビルドできない
+  .filter(([id]) => fs.existsSync(path.join(VOICE, `${id}.m4a`)))
   .map(([id, text]) => `  ${JSON.stringify(text)}: require('../assets/voice/${id}.m4a'),`)
   .join('\n')}
 };
