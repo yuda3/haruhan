@@ -43,3 +43,4 @@ APP_EVALUATION.md
 
 # 音声の聞き比べ用サンプル
 /scripts/voice-samples/out/
+__pycache__/
