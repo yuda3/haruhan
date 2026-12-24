@@ -26,7 +26,7 @@ const open = async (kind: DailyKind) => {
   if (start) fireEvent.press(start);
   return screen;
 };
-const questions = (kind: DailyKind) => getDailyQuestions(kind, 0, 0);
+const questions = (kind: DailyKind) => getDailyQuestions(kind, 'talk1', 0);
 
 describe('DailyQuizScreen', () => {
   beforeEach(async () => {
@@ -47,7 +47,7 @@ describe('DailyQuizScreen', () => {
     expect(first.getByText('答え合わせ')).toBeTruthy();
     first.unmount();
 
-    const daily = await storageService.getDaily(0);
+    const daily = await storageService.getDaily();
     await storageService.saveDaily({ ...daily, answers: { ...daily.answers, listening: [true] } });
     const second = show('listening');
     expect(await second.findByText('答え合わせ')).toBeTruthy();
@@ -71,9 +71,8 @@ describe('DailyQuizScreen', () => {
   });
 
   it('並べかえ: 使わない言葉があることを伝え、入れたら不正解にする', async () => {
-    await AsyncStorage.setItem('@user', JSON.stringify({ id: 'u1', name: '田中', createdAt: '2026-01-01' }));
-    await storageService.saveDaily({ ...(await storageService.getDaily(2)) });
-    const [q] = getDailyQuestions('order', 2, 0);
+    await storageService.saveDaily({ ...(await storageService.getDaily()), course: 'talk3' });
+    const [q] = getDailyQuestions('order', 'talk3', 0);
     const screen = await open('order');
     expect(await screen.findByText(/使わない言葉が1つあります/)).toBeTruthy();
     q.choices.forEach((_, i) => fireEvent.press(screen.getByTestId(`block-${i}`)));
@@ -100,7 +99,7 @@ describe('DailyQuizScreen', () => {
   it('聞きとり: 返事を選ぶ問題は、答えたあとに質問の意味も見せる', async () => {
     const q = questions('listening')[2];
     if (q.kind !== 'listening') throw new Error();
-    const daily = await storageService.getDaily(0);
+    const daily = await storageService.getDaily();
     await storageService.saveDaily({ ...daily, answers: { ...daily.answers, listening: [true, true] } });
     const screen = await open('listening');
     expect(await screen.findByText('聞こえた言葉に合う返事は？')).toBeTruthy();
@@ -121,7 +120,7 @@ describe('DailyQuizScreen', () => {
       fireEvent.press(await screen.findByLabelText(q.answer));
       fireEvent.press(screen.getByText('答え合わせ'));
       expect(await screen.findByText(q.note!)).toBeTruthy();
-      await waitFor(async () => expect((await storageService.getDaily(0)).answers.grammar).toHaveLength(i + 1));
+      await waitFor(async () => expect((await storageService.getDaily()).answers.grammar).toHaveLength(i + 1));
     };
     const first = await open('grammar');
     await solve(first, 0);
@@ -144,7 +143,7 @@ describe('DailyQuizScreen', () => {
   });
 
   it('9問すべて終えると、まちがえた表現とできた表現を分けて見せる', async () => {
-    const daily = await storageService.getDaily(0);
+    const daily = await storageService.getDaily();
     await storageService.saveDaily({
       ...daily,
       answers: { listening: [true, false, false], grammar: [false, true, true], order: [true, true] },
@@ -177,13 +176,19 @@ describe('DailyQuizScreen', () => {
     expect(within(missed[1]).getByText(`合う返事は「${reply.answer}」`)).toBeTruthy();
     fireEvent.press(within(missed[1]).getByLabelText('音声を聞く'));
     await waitFor(() => expect(speak).toHaveBeenLastCalledWith(reply.ko, expect.anything()));
+    // 道を1つ進んでから、ホームへ戻る
+    fireEvent.press(screen.getByText('学習の道へ'));
+    expect(screen.getByText('これまでに1日ぶん。続きは明日')).toBeTruthy();
+    expect(screen.getByLabelText('1日目 はじめまして 終わり')).toBeTruthy();
+    expect(screen.getByLabelText('2日目 これは何？ いまここ')).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
     fireEvent.press(screen.getByText('ホームへ'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('レベルが上がらない日は、お祝いを出さずに結果を見せる', async () => {
     await storageService.saveDaily({
-      ...(await storageService.getDaily(0)),
+      ...(await storageService.getDaily()),
       finishedDays: 9,
       answers: { listening: [true, true, true], grammar: [true, true, true], order: [true, true] },
     });
@@ -194,5 +199,51 @@ describe('DailyQuizScreen', () => {
     expect(screen.getByTestId('daily-spin')).toBeTruthy();
     expect(screen.queryByText('レベルアップ！')).toBeNull();
     expect(screen.getByLabelText('レベル10、あと1日でLv.11')).toBeTruthy();
+  });
+
+  describe('ハングルを読むコース', () => {
+    beforeEach(async () => {
+      await storageService.saveDaily({ ...(await storageService.getDaily()), course: 'hangul' });
+    });
+    const check = (screen: ReturnType<typeof show>) => fireEvent.press(screen.getByText('答え合わせ'));
+
+    it('はじめに今日の文字を見せ、タップで音を聞ける。聞こえた文字を選ぶ', async () => {
+      const screen = show('listening');
+      fireEvent.press(await screen.findByLabelText('ㅏ ア'));
+      expect(speak).toHaveBeenCalledWith('아');
+      fireEvent.press(screen.getByText('はじめる'));
+      expect(screen.getByText('聞こえた文字は？')).toBeTruthy();
+      fireEvent.press(screen.getByLabelText('아'));
+      check(screen);
+      expect(await screen.findByText('せいかい！')).toBeTruthy();
+    });
+
+    it('文字に合う音: 押すと聞こえ、答えるまで文字は見えない', async () => {
+      const [q] = getDailyQuestions('grammar', 'hangul', 0);
+      const wrong = q.choices.findIndex((c) => c !== q.choices[q.choices.indexOf('이')]);
+      const screen = await open('grammar');
+      fireEvent.press(await screen.findByTestId(`sound-${wrong}`));
+      expect(speak).toHaveBeenLastCalledWith(q.choices[wrong]);
+      expect(screen.queryByText(q.choices[wrong])).toBeNull();
+      check(screen);
+      expect(await screen.findByText('おしい！')).toBeTruthy();
+      expect(screen.getByText(q.choices[wrong])).toBeTruthy();
+    });
+
+    it('文字を作る: 選んだ順に組み立ち、もう一度押すと戻る', async () => {
+      const [q] = getDailyQuestions('order', 'hangul', 0);
+      const screen = await open('order');
+      const tap = (part: string) => fireEvent.press(screen.getByTestId(`part-${q.choices.indexOf(part)}`));
+      await screen.findByText('聞こえた文字を作ろう');
+      tap('ㅇ');
+      expect(screen.getByLabelText('答え合わせ')).toBeDisabled();
+      tap('ㅜ');
+      expect(within(screen.getByTestId('board')).getByText('우')).toBeTruthy();
+      tap('ㅜ');
+      tap('ㅗ');
+      expect(within(screen.getByTestId('board')).getByText('오')).toBeTruthy();
+      check(screen);
+      expect(await screen.findByText('せいかい！')).toBeTruthy();
+    });
   });
 });

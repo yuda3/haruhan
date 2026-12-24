@@ -1,9 +1,9 @@
 /** 「つぎのHARUHAN」で予告する内容。近い順に並べる。作ると決めたものだけを載せ、時期は書かない。 */
 export const UPCOMING = [
   {
-    icon: 'heart',
-    title: '推し活の韓国語',
-    description: 'ファンレターやライブで\n使う言葉を「今日の問題」に。',
+    icon: 'bubble',
+    title: '会話の続き',
+    description: '「会話をひろげる」と\n「自然に話す」を、もっと長く。',
     status: 'つぎの予定',
   },
   {

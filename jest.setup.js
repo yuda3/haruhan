@@ -5,7 +5,8 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
   default: { View: require('react-native').View, createAnimatedComponent: (component) => component },
-  Easing: { linear: (t) => t },
+  Easing: { linear: (t) => t, quad: (t) => t * t, inOut: (easing) => easing },
+  withDelay: (_ms, value) => value,
   interpolate: (_value, _input, output) => output[output.length - 1],
   useAnimatedProps: (props) => props(),
   useReducedMotion: jest.fn(() => false),

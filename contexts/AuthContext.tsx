@@ -1,12 +1,15 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import * as Crypto from 'expo-crypto';
+import { CourseId } from '../constants/daily';
 import { User } from '../types';
+import { startDaily } from '../utils/dailyCourse';
+import { localDate } from '../utils/localDate';
 import { storageService } from '../services/storageService';
 
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
-  login: (name: string, character?: string) => Promise<void>;
+  login: (name: string, character: string, course: CourseId) => Promise<void>;
   logout: () => Promise<void>;
   updateCharacter: (character: string) => Promise<void>;
 }
@@ -32,7 +35,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  const login = async (name: string, character?: string) => {
+  const login = async (name: string, character: string, course: CourseId) => {
     try {
       // UUID를 사용하여 고유한 사용자 ID 생성
       const userId = Crypto.randomUUID();
@@ -40,10 +43,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const newUser: User = {
         id: userId,
         name,
-        character: character || '👤',
+        character,
         createdAt: new Date().toISOString(),
       };
       await storageService.saveUser(newUser);
+      await storageService.saveDaily(startDaily(course, localDate()));
       setUser(newUser);
     } catch (error) {
       console.error('Error logging in:', error);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HARU_BACKGROUND } from '../constants/appearance';
@@ -6,7 +6,10 @@ import { DailyProgress, levelOf } from '../constants/daily';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { findCourse } from '../data/courses';
 import { unitFor } from '../data/dailyQuestions';
+import { speak, stopSpeaking } from '../services/voice';
+import { positionBefore } from '../utils/dailyCourse';
 import { Button } from './Button';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
@@ -23,7 +26,10 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
   const { user } = useAuth();
   const { colors, mode } = useTheme();
   const insets = useSafeAreaInsets();
+  useEffect(() => () => stopSpeaking(), []);
   const unit = unitFor(progress);
+  const { course, day } = positionBefore(progress);
+  const label = course === 'mixed' ? '今日のテーマ' : `${findCourse(course)!.title}　${day + 1}日目`;
   const ink = { color: colors.primary[800] };
   const accent = { color: colors.coral[700] };
   const card = {
@@ -44,13 +50,33 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
       <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
         {/* ハルの絵のふちが透けるので、ダークモードでは明るい丸に乗せる */}
         <View style={mode === 'dark' && styles.companionDark}>
-          <Companion character={user?.character} size={mode === 'dark' ? 128 : 160} />
+          <Companion character={user?.character} size={(mode === 'dark' ? 128 : 160) * (unit.letters ? 0.6 : 1)} />
         </View>
-        <Text style={[styles.label, styles.day, accent]}>今日のテーマ</Text>
+        <Text style={[styles.label, styles.day, accent]}>{label}</Text>
         <Text style={[styles.title, ink]} accessibilityRole="header">{unit.title}</Text>
         <View style={styles.level}>
           <LevelRow status={levelOf(progress)} />
         </View>
+        {unit.letters && (
+          <>
+            <Text style={[styles.tapHint, { color: colors.primary[600] }]}>タップすると、音が聞けます</Text>
+            <View style={styles.letters}>
+              {unit.letters.map(({ letter, sound, ja }) => (
+                <TouchableOpacity
+                  key={letter}
+                  style={[styles.letter, card]}
+                  onPress={() => speak(sound)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${letter} ${ja}`}
+                  accessibilityHint="音声を聞く"
+                >
+                  <Text maxFontSizeMultiplier={1.3} style={[styles.letterText, ink]}>{letter}</Text>
+                  <Text maxFontSizeMultiplier={1.3} style={[styles.letterJa, { color: colors.primary[600] }]}>{ja}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
         <View style={[styles.card, card]}>
           <View>
             <Text style={[styles.label, accent]}>今日できるようになること</Text>
@@ -79,6 +105,11 @@ const styles = StyleSheet.create({
   day: { marginTop: 12 },
   title: { fontSize: 28, lineHeight: 40, fontWeight: '700', textAlign: 'center' },
   level: { width: 280, marginTop: 8 },
+  tapHint: { fontSize: TYPOGRAPHY.fontSize.sm, marginTop: 12 },
+  letters: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 8 },
+  letter: { width: '31%', minHeight: 92, alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 18, borderWidth: 1.5 },
+  letterText: { fontSize: 34, lineHeight: 46, fontWeight: '700' },
+  letterJa: { fontSize: 12, lineHeight: 17, textAlign: 'center' },
   card: { width: '100%', marginTop: 20, padding: 18, gap: 14, borderRadius: 22, borderWidth: 1 },
   canDo: { fontSize: 17, lineHeight: 26, fontWeight: '700' },
   point: { fontSize: 15, lineHeight: 25 },

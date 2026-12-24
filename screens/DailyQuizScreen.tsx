@@ -4,10 +4,9 @@ import { DailyIntro } from '../components/DailyIntro';
 import { DailyResult } from '../components/DailyResult';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { QuestionView } from '../components/QuestionView';
-import { DAILY_STEPS, DailyKind, DailyProgress, isDayDone, QUESTIONS_PER_STEP } from '../constants/daily';
-import { useAuth } from '../contexts/AuthContext';
+import { DailyKind, DailyProgress, isDayDone, QUESTIONS_PER_STEP, stepLabel } from '../constants/daily';
 import { useTheme } from '../contexts/ThemeContext';
-import { dailyLevel, questionsFor } from '../data/dailyQuestions';
+import { questionsFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
 import { addMissed } from '../utils/dailyReview';
 import { localDate } from '../utils/localDate';
@@ -19,7 +18,6 @@ interface DailyQuizScreenProps {
 
 /** 「今日の問題」の1種類分（3問）。 */
 export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose }) => {
-  const { user } = useAuth();
   const { colors } = useTheme();
   const [progress, setProgress] = useState<DailyProgress | null>(null);
   const [showIntro, setShowIntro] = useState(false);
@@ -27,15 +25,13 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    storageService.getDaily(dailyLevel(user?.level)).then((saved) => {
+    storageService.getDaily().then((saved) => {
       setProgress(saved);
       setIndex(saved.answers[kind].length);
       // その日のテーマは、まだ1問も答えていないときだけ見せる
       setShowIntro(Object.values(saved.answers).every((answers) => answers.length === 0));
     });
-    // 途中でユーザー情報が変わっても、解いている問題は入れ替えない
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [kind]);
 
   if (progress && showResult) return <DailyResult progress={progress} onClose={onClose} />;
 
@@ -84,7 +80,7 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
     <QuestionView
       key={question.id}
       question={question}
-      title={DAILY_STEPS.find((s) => s.kind === kind)!.title}
+      title={stepLabel(kind, progress.course).title}
       index={index}
       total={QUESTIONS_PER_STEP}
       followUp={progress.answers[kind][index] === false ? '明日、もう一度出します。' : undefined}

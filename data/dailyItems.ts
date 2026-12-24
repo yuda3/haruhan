@@ -1,5 +1,5 @@
 /**
- * 「今日の問題」。どの配列も [問題群][問題] で、1〜3は日常会話（後ろほど複雑）、4は推し活。
+ * 「今日の問題」。どの配列も [問題群][問題] で、1〜3は日常会話（後ろほど複雑）、4は推し活。コースとの対応は courses.ts。
  * 1日1テーマ。3問ずつが1日分で、同じ日の3種類は同じテーマになる。
  * 問題群ごとに日数が違う。日数は DAILY_UNITS[問題群].length を使う。
  * 問題群は難しさの区分で、ユーザーのレベル（続けた分だけ上がる）とは別のもの。
@@ -9,6 +9,15 @@ export interface DailyUnit {
   title: string;
   canDo: string;
   point: string;
+  /** その日に習う文字。ハングルを読むコースだけ。 */
+  letters?: HangulLetter[];
+}
+
+export interface HangulLetter {
+  letter: string;
+  /** タップしたときに読む言葉。 */
+  sound: string;
+  ja: string;
 }
 
 export interface OrderItem {

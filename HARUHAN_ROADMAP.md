@@ -5,7 +5,7 @@
 > 毎日ちょっと、韓国語。  
 > 매일 조금씩, 한국어.
 
-일본어를 쓰는 학습자가 한국어를 체계적으로, 재미있게 배우도록 돕는다. 일상 회화를 먼저 다루고, 팬레터와 콘서트 같은 팬 활동 표현은 나중에 더한다. 하루 3분 동안 한 주제를 듣고, 빈칸을 채우고, 문장으로 만들어 보는 경험을 목표로 한다.
+일본어를 쓰는 학습자가 한국어를 체계적으로, 재미있게 배우도록 돕는다. 혼자 시작한 초급자가 한글 읽기부터 일상 회화까지 끝까지 마치는 것을 중심에 두고, 팬레터와 콘서트 같은 팬 활동 표현은 따로 고르는 코스로 둔다. 하루 3분 동안 한 주제를 듣고, 빈칸을 채우고, 문장으로 만들어 보는 경험을 목표로 한다.
 
 **현재 단계** · 저장소와 npm 패키지 이름은 `haruhan`, 앱 표시 이름은 **HARUHAN**으로 정했다. 로그인과 앱 정보에 새 이름을 반영했다. 6색 아이콘을 앱에 넣었고 설정의 「きせかえ」에서 고를 수 있다. 스토어 배포용 고화질 원본은 아직 필요하다. [로고와 캐릭터 설정화](docs/brand/README.md) 1차 시안을 제작했다. 로고 원본 분리와 최소 크기 검증, 상표 확인이 남았다. 아래 체크는 해당 단계의 완료 기준을 충족했을 때 갱신한다.
 
@@ -37,7 +37,7 @@
   **완료 기준** · 어느 장에서든 건너뛸 수 있고, 완료하거나 건너뛴 사용자는 다시 실행해도 안내를 반복해서 보지 않는다.
 
 - [ ] **07. 로그인과 사용자 설정**  
-  기존 사용자 정보를 불러오고 신규 사용자는 수준과 관심 주제를 선택한다. 이후 설정에서 수준, 글자 크기, 제한 시간, 자동 이동을 변경할 수 있게 한다.  
+  기존 사용자 정보를 불러오고 신규 사용자는 한글을 읽는 정도에 맞춰 시작할 코스를 고른다. 이후 설정에서 수준, 글자 크기, 제한 시간, 자동 이동을 변경할 수 있게 한다.  
   **완료 기준** · 신규 설치와 기존 앱 업데이트를 각각 시험한다. 앱을 다시 열어도 개인 설정과 기존 진도가 유지된다.
 
 - [ ] **08. 홈 화면**  
@@ -48,7 +48,7 @@
 ## 9–12단계 · 학습과 출시 검증
 
 - [ ] **09. 퀴즈와 해설**  
-  「오늘의 문제」 3종(듣기, 문법 빈칸, 문장 정렬)을 구현했고 실기기 확인이 남았다(`screens/DailyQuizScreen.tsx`). 일상 회화 252문제와 推し活 63문제(2.2.0에서 추가)를 하루 9문제씩 28일 동안 풀고, 모두 끝내면 섞어서 다시 낸다. 레벨은 실력이 아니라 끝낸 날 수로 오르며, 속도는 `constants/daily.ts`의 `LEVEL_PACE`에서 바꾼다. 틀린 문제는 다음 날과 일주일 뒤에 다시 내며(하루 최대 5문제), 규칙은 `utils/dailyReview.ts`의 `REVIEW_RULES`에서 바꾼다. 주제별 퀴즈는 객관식이며, 「오늘의 문제」와 같은 틀(`components/QuestionFrame.tsx`)을 쓴다. 제한 시간과 자동 이동은 없앴고, 수준 대신 문제 수만 고른다. 결과 화면에서는 두 퀴즈 모두 틀린 표현을 음성과 해설로 다시 볼 수 있다.  
+  「오늘의 문제」 3종(듣기, 문법 빈칸, 문장 정렬)을 구현했고 실기기 확인이 남았다(`screens/DailyQuizScreen.tsx`). 일상 회화 252문제와 推し活 63문제(2.2.0에서 추가)를 하루 9문제씩 푼다. 2.2.0부터는 「학습의 길」(`components/LearningPath.tsx`)을 따라 한글 읽기 7일(`data/hangulItems.ts`) → 회화 28일로 나아가고, 推し活 7일은 따로 고르는 코스다. 코스는 `data/courses.ts`, 진도 규칙은 `utils/dailyCourse.ts`에 있다. 회화를 모두 끝내면 섞어서 다시 낸다. 레벨은 실력이 아니라 끝낸 날 수로 오르며, 속도는 `constants/daily.ts`의 `LEVEL_PACE`에서 바꾼다. 틀린 문제는 다음 날과 일주일 뒤에 다시 내며(하루 최대 5문제), 규칙은 `utils/dailyReview.ts`의 `REVIEW_RULES`에서 바꾼다. 주제별 퀴즈는 객관식이며, 「오늘의 문제」와 같은 틀(`components/QuestionFrame.tsx`)을 쓴다. 제한 시간과 자동 이동은 없앴고, 수준 대신 문제 수만 고른다. 결과 화면에서는 두 퀴즈 모두 틀린 표현을 음성과 해설로 다시 볼 수 있다.  
   **완료 기준** · 선택한 주제를 유지한다. 사용자가 직접 넘길 때까지 해설을 읽고 음성을 재생할 수 있다.
 
 - [ ] **10. 복습과 성장 기록**  
@@ -69,7 +69,7 @@
 |---|---|
 | 시작 연출 및 화면 전환 | [App.tsx](App.tsx) · [MainNavigator.tsx](navigation/MainNavigator.tsx) |
 | 홈과 오늘의 진도 | [HomeScreen.tsx](screens/HomeScreen.tsx) |
-| 오늘의 문제 | [DailyQuizScreen.tsx](screens/DailyQuizScreen.tsx) · 문항 [dailyItems.ts](data/dailyItems.ts) |
+| 오늘의 문제 | [DailyQuizScreen.tsx](screens/DailyQuizScreen.tsx) · 문항 [dailyItems.ts](data/dailyItems.ts) · [hangulItems.ts](data/hangulItems.ts) · 코스 [courses.ts](data/courses.ts) |
 | 출제와 카테고리 | [quizzes/index.ts](data/quizzes/index.ts) · [themes.ts](data/themes.ts) |
 | 퀴즈와 복습 | [QuizScreen.tsx](screens/QuizScreen.tsx) · [PracticeScreen.tsx](screens/PracticeScreen.tsx) |
 | 학습 기록과 데이터 이전 | [storageService.ts](services/storageService.ts) |

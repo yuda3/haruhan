@@ -20,9 +20,10 @@ const actions = {
   onOpenPractice: jest.fn(),
   onOpenProfile: jest.fn(),
   onOpenUpcoming: jest.fn(),
+  onOpenPath: jest.fn(),
 };
 const solve = async (kind: DailyKind, count = 3) => {
-  const daily = await storageService.getDaily(0);
+  const daily = await storageService.getDaily();
   await storageService.saveDaily({ ...daily, answers: { ...daily.answers, [kind]: Array(count).fill(true) } });
 };
 const open = async () => {
@@ -70,6 +71,8 @@ describe('HomeScreen', () => {
     expect(screen.getByText('あと9問でおしまい')).toBeTruthy();
     expect(screen.getByText('はじめまして')).toBeTruthy();
     expect(screen.getByLabelText('レベル1、あと1日でLv.2')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('学習の道 はじめの会話　1日目 はじめまして'));
+    expect(actions.onOpenPath).toHaveBeenCalled();
     expect(screen.queryByText('つぎのHARUHAN')).toBeNull();
     fireEvent.press(screen.getByText('学習を始める'));
     expect(actions.onStartDaily).toHaveBeenCalledWith('listening');

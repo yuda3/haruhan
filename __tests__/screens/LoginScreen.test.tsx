@@ -63,7 +63,7 @@ describe('LoginScreen', () => {
     expect(getByLabelText('HARUHAN')).toBeTruthy();
     expect(getByText('ようこそ！')).toBeTruthy();
     expect(getByPlaceholderText('田中太郎')).toBeTruthy();
-    expect(getByText('学習を始める')).toBeTruthy();
+    expect(getByText('つぎへ')).toBeTruthy();
   });
 
   describe('이름 검증', () => {
@@ -71,7 +71,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.press(button);
       
@@ -87,7 +87,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '   ');
       fireEvent.press(button);
@@ -103,7 +103,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       const longName = 'A'.repeat(31);
       fireEvent.changeText(input, longName);
@@ -121,7 +121,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '田中   太郎');
       fireEvent.press(button);
@@ -138,7 +138,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '田中@太郎');
       fireEvent.press(button);
@@ -155,13 +155,14 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '田中太郎');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('田中太郎', expect.any(String));
+        expect(mockLogin).toHaveBeenCalledWith('田中太郎', expect.any(String), 'hangul');
       });
       
       expect(Alert.alert).not.toHaveBeenCalled();
@@ -171,13 +172,14 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '김철수');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('김철수', expect.any(String));
+        expect(mockLogin).toHaveBeenCalledWith('김철수', expect.any(String), 'hangul');
       });
     });
 
@@ -185,13 +187,14 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, 'John Smith');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('John Smith', expect.any(String));
+        expect(mockLogin).toHaveBeenCalledWith('John Smith', expect.any(String), 'hangul');
       });
     });
 
@@ -199,13 +202,14 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '  田中太郎  ');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('田中太郎', expect.any(String));
+        expect(mockLogin).toHaveBeenCalledWith('田中太郎', expect.any(String), 'hangul');
       });
     });
   });
@@ -215,7 +219,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText, queryByText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       // First, trigger error
       fireEvent.press(button);
@@ -236,7 +240,7 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       // Trigger error with empty name
       fireEvent.press(button);
@@ -265,8 +269,9 @@ describe('LoginScreen', () => {
       expect(getByTestId('haru:greeting')).not.toBeChecked();
 
       fireEvent.changeText(getByPlaceholderText('田中太郎'), '田中');
+      fireEvent.press(getByText('つぎへ'));
       fireEvent.press(getByText('学習を始める'));
-      await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中', 'haru:book'));
+      await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中', 'haru:book', 'hangul'));
     });
   });
 
@@ -278,8 +283,22 @@ describe('LoginScreen', () => {
     expect(getByLabelText('りゅう')).toBeChecked();
     expect(getByTestId('haru:greeting')).not.toBeChecked();
     fireEvent.changeText(getByPlaceholderText('田中太郎'), '田中太郎');
+    fireEvent.press(getByText('つぎへ'));
     fireEvent.press(getByText('学習を始める'));
-    await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中太郎', '🐲'));
+    await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中太郎', '🐲', 'hangul'));
+  });
+
+  it('한글을 읽는 정도에 맞춰 시작할 코스를 고르고, 이름으로 돌아갈 수도 있다', async () => {
+    const { getByLabelText, getByPlaceholderText, getByText } = render(<LoginScreen />);
+    fireEvent.changeText(getByPlaceholderText('田中太郎'), '田中');
+    fireEvent.press(getByText('つぎへ'));
+    expect(getByText('ハングルは読めますか？')).toBeTruthy();
+    fireEvent.press(getByLabelText('名前の入力に戻る'));
+    expect(getByPlaceholderText('田中太郎').props.value).toBe('田中');
+    fireEvent.press(getByText('つぎへ'));
+    fireEvent.press(getByText('かんたんな文なら話せる'));
+    fireEvent.press(getByText('学習を始める'));
+    await waitFor(() => expect(mockLogin).toHaveBeenCalledWith('田中', 'haru:greeting', 'talk2'));
   });
 
   describe('로그인 성공', () => {
@@ -289,13 +308,14 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '  田中太郎  ');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('田中太郎', 'haru:greeting');
+        expect(mockLogin).toHaveBeenCalledWith('田中太郎', 'haru:greeting', 'hangul');
       });
     });
 
@@ -305,10 +325,11 @@ describe('LoginScreen', () => {
       const { getByText, getByPlaceholderText } = render(<LoginScreen />);
       
       const input = getByPlaceholderText('田中太郎');
-      const button = getByText('学習を始める');
+      const button = getByText('つぎへ');
       
       fireEvent.changeText(input, '田中太郎');
       fireEvent.press(button);
+      fireEvent.press(getByText('学習を始める'));
       
       await waitFor(() => {
         expect(Alert.alert).toHaveBeenCalledWith('エラー', 'ログインに失敗しました');

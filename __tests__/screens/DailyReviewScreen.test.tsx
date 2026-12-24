@@ -15,7 +15,7 @@ jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 
 const onClose = jest.fn();
 const wrap = (screen: React.ReactElement) => render(<AuthProvider><ThemeProvider>{screen}</ThemeProvider></AuthProvider>);
-const [first, second] = getDailyQuestions('grammar', 0, 0);
+const [first, second] = getDailyQuestions('grammar', 'talk1', 0);
 type Screen = ReturnType<typeof wrap>;
 const solve = async (screen: Screen, q: typeof first, correct: boolean) => {
   if (q.kind !== 'grammar') throw new Error();
@@ -40,7 +40,7 @@ describe('DailyReviewScreen', () => {
     fireEvent.press(quiz.getByText('つぎへ'));
     await solve(quiz, second, true);
     expect(quiz.queryByText('明日、もう一度出します。')).toBeNull();
-    await waitFor(async () => expect((await storageService.getDaily(0)).answers.grammar).toEqual([false, true]));
+    await waitFor(async () => expect((await storageService.getDaily()).answers.grammar).toEqual([false, true]));
     expect((await storageService.getDailyReview()).queue).toEqual([]);
     jest.setSystemTime(new Date(2026, 11, 25, 0));
     expect((await storageService.getDailyReview()).queue).toEqual([first.id]);
@@ -61,7 +61,7 @@ describe('DailyReviewScreen', () => {
     fireEvent.press(after.getByText('おわる'));
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(await storageService.getLearningStats()).toBeNull();
-    expect((await storageService.getDaily(0)).finishedDays).toBe(0);
+    expect((await storageService.getDaily()).finishedDays).toBe(0);
   });
 
   it('2回目も正解なら、終わりだと伝える', async () => {

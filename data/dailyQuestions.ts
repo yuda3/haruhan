@@ -1,7 +1,8 @@
-import { DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
-import { Expression, UserLevel } from '../types';
+import { CourseId, DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
+import { Expression } from '../types';
+import { mixable } from '../utils/dailyCourse';
+import { COURSES, findCourse } from './courses';
 import {
-  DAILY_UNITS,
   DailyUnit,
   GRAMMAR_ITEMS,
   GrammarItem,
@@ -10,6 +11,7 @@ import {
   ORDER_ITEMS,
   OrderItem,
 } from './dailyItems';
+import { HANGUL_DAYS, HangulItem } from './hangulItems';
 
 interface Base {
   id: string;
@@ -23,11 +25,13 @@ export type DailyQuestion =
   | (Base & { kind: 'order'; accepted: string[] })
   /** isReply なら、意味ではなく合う返事（韓国語）を選ぶ。 */
   | (Base & { kind: 'listening'; ko: string; answer: string; isReply: boolean })
-  | (Base & { kind: 'grammar'; ko: string; answer: string; before: string; after: string; hint?: string });
-
-const LEVELS: UserLevel[] = ['beginner', 'intermediate', 'advanced'];
-/** プロフィールの学習レベル（初級・中級・上級）に合わせた、はじめの問題群。 */
-export const dailyLevel = (level?: UserLevel): number => Math.max(LEVELS.indexOf(level ?? 'beginner'), 0);
+  | (Base & { kind: 'grammar'; ko: string; answer: string; before: string; after: string; hint?: string })
+  /** 聞こえた文字を選ぶ。 */
+  | (Base & { kind: 'letter'; ko: string; answer: string })
+  /** 文字に合う音を選ぶ。choices は読み上げる言葉。 */
+  | (Base & { kind: 'sound'; ko: string; answer: string })
+  /** 部品を順に選んで文字を作る。 */
+  | (Base & { kind: 'build'; ko: string; parts: string[] });
 
 /** 同じ seed なら同じ順。アプリを開き直しても選択肢が動かないようにする。 */
 const shuffle = <T>(items: T[], seed: string): T[] => {
@@ -63,58 +67,57 @@ const grammarQuestion = ({ id, sentence, hint, answer, wrong, ja, note }: Gramma
   return { kind: 'grammar', id, ja, note, hint, answer, before, after, ko: before + answer + after, choices };
 };
 
-/** 種類に合う問題群から pick で選び、問題の形にする。 */
-const build = (kind: DailyKind, pick: <T extends { id: string }>(groups: T[][]) => T[]): DailyQuestion[] => {
-  if (kind === 'order') return pick(ORDER_ITEMS).map(orderQuestion);
-  if (kind === 'listening') return pick(LISTENING_ITEMS).map(listeningQuestion);
-  return pick(GRAMMAR_ITEMS).map(grammarQuestion);
+const hangulQuestion = (kind: DailyKind, { id, ko, ja, note, wrong = [], parts = [], decoys = [] }: HangulItem): DailyQuestion => {
+  if (kind === 'order') return { kind: 'build', id, ko, ja, note, parts, choices: shuffle([...parts, ...decoys], id) };
+  return { kind: kind === 'listening' ? 'letter' : 'sound', id, ko, ja, note, answer: ko, choices: shuffle([ko, ...wrong], id) };
+};
+
+const HANGUL_KEY = { listening: 'listen', grammar: 'read', order: 'build' } as const;
+/** 会話のコースが使う問題群。 */
+const GROUP: Record<Exclude<CourseId, 'hangul'>, number> = { talk1: 0, talk2: 1, talk3: 2, oshi: 3 };
+
+/** コースの全問題。3問ずつが1日分。 */
+const allOf = (kind: DailyKind, course: CourseId): DailyQuestion[] => {
+  if (course === 'hangul') return HANGUL_DAYS.flatMap((day) => day[HANGUL_KEY[kind]].map((item) => hangulQuestion(kind, item)));
+  const group = GROUP[course];
+  if (kind === 'order') return ORDER_ITEMS[group].map(orderQuestion);
+  if (kind === 'listening') return LISTENING_ITEMS[group].map(listeningQuestion);
+  return GRAMMAR_ITEMS[group].map(grammarQuestion);
 };
 
 const threeOf = <T>(items: T[], day: number): T[] =>
   items.slice(day * QUESTIONS_PER_STEP, (day + 1) * QUESTIONS_PER_STEP);
 
-/** 問題群の day（0から）日目の3問。 */
-export const getDailyQuestions = (kind: DailyKind, group: number, day: number): DailyQuestion[] =>
-  build(kind, (groups) => threeOf(groups[group], day));
+/** コースの day（0から）日目の3問。 */
+export const getDailyQuestions = (kind: DailyKind, course: CourseId, day: number): DailyQuestion[] =>
+  threeOf(allOf(kind, course), day);
 
-/** これまでの問題をまぜた3問。全部出し終えるまで同じ問題は出ず、一回りするごとに順番を変える。 */
-export const getMixedQuestions = (kind: DailyKind, startGroup: number, turn: number): DailyQuestion[] =>
-  build(kind, (groups) => {
-    const pool = groups.slice(startGroup).flat();
-    const days = Math.floor(pool.length / QUESTIONS_PER_STEP);
-    return threeOf(shuffle(pool, `${kind}-${Math.floor(turn / days)}`), turn % days);
-  });
+/** 終えたコースの問題をまぜた3問。全部出し終えるまで同じ問題は出ず、一回りするごとに順番を変える。 */
+export const getMixedQuestions = (kind: DailyKind, courses: CourseId[], turn: number): DailyQuestion[] => {
+  const pool = courses.flatMap((course) => allOf(kind, course));
+  const days = Math.floor(pool.length / QUESTIONS_PER_STEP);
+  return threeOf(shuffle(pool, `${kind}-${Math.floor(turn / days)}`), turn % days);
+};
 
 /** 復習で出し直すとき、番号から問題を探す。 */
 export const questionById = (id: string): DailyQuestion | undefined =>
-  DAILY_STEPS.flatMap(({ kind }) => build(kind, (groups) => groups.flat().filter((item) => item.id === id)))[0];
-
-type Position = Pick<DailyProgress, 'group' | 'day' | 'startGroup' | 'finishedDays'>;
-
-const isMixed = ({ group }: Position): boolean => group >= DAILY_UNITS.length;
+  DAILY_STEPS.flatMap(({ kind }) => COURSES.flatMap((course) => allOf(kind, course.id))).find((q) => q.id === id);
 
 /** 今日出す3問。 */
-export const questionsFor = (progress: Position, kind: DailyKind): DailyQuestion[] =>
-  isMixed(progress)
-    ? getMixedQuestions(kind, progress.startGroup, progress.finishedDays)
-    : getDailyQuestions(kind, progress.group, progress.day);
+export const questionsFor = (progress: DailyProgress, kind: DailyKind): DailyQuestion[] =>
+  progress.course === 'mixed'
+    ? getMixedQuestions(kind, mixable(progress), progress.finishedDays)
+    : getDailyQuestions(kind, progress.course, progress.days[progress.course] ?? 0);
 
-const MIXED_UNIT: DailyUnit = {
+export const MIXED_UNIT: DailyUnit = {
   title: 'おさらい',
   canDo: 'これまでの表現を思い出して使える',
   point: 'これまでに出た問題を、まぜて出します。忘れていても、だいじょうぶ。答えを見て思い出しましょう。',
 };
 
 /** 今日のテーマ。 */
-export const unitFor = (progress: Position): DailyUnit =>
-  isMixed(progress) ? MIXED_UNIT : DAILY_UNITS[progress.group][progress.day];
-
-/** 今日の分を終えたあとの、次の位置。まぜて出す間は動かさず、問題群が増えたらその先頭から始まる。 */
-export const nextPosition = (progress: Position): Pick<DailyProgress, 'group' | 'day'> => {
-  const { group, day } = progress;
-  if (isMixed(progress)) return { group, day };
-  return day + 1 < DAILY_UNITS[group].length ? { group, day: day + 1 } : { group: group + 1, day: 0 };
-};
+export const unitFor = ({ course, days }: DailyProgress): DailyUnit =>
+  course === 'mixed' ? MIXED_UNIT : findCourse(course)!.units[days[course] ?? 0];
 
 /** 結果画面で読み返すための形にする。 */
 export const toExpression = (q: DailyQuestion): Expression => {

@@ -1,5 +1,6 @@
 /** scripts/voice/list.js が作る。手で直さない。 */
 export const VOICE_FILES: Record<string, number> = {
+  "안녕하세요": require('../assets/voice/ve9a95de0ad.m4a'),
   "안녕하세요? 저는 유나예요": require('../assets/voice/v31a71b36f3.m4a'),
   "저는 회사원이에요": require('../assets/voice/v3d33f9f531.m4a'),
   "이름이 뭐예요?": require('../assets/voice/v3cab15cd8a.m4a'),
@@ -395,7 +396,6 @@ export const VOICE_FILES: Record<string, number> = {
   "초대해 주셔서 감사합니다": require('../assets/voice/v8d44629077.m4a'),
   "멋진 선물 고마워": require('../assets/voice/v9cc09883a6.m4a'),
   "항상 감사합니다": require('../assets/voice/v09e42c8f51.m4a'),
-  "안녕하세요": require('../assets/voice/ve9a95de0ad.m4a'),
   "안녕히 가세요": require('../assets/voice/vc47dadc5d8.m4a'),
   "저는 다나카예요": require('../assets/voice/v4ca6255aeb.m4a'),
   "오늘 날씨가 좋네요": require('../assets/voice/v80a755d121.m4a'),

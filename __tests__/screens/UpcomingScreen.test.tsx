@@ -18,7 +18,7 @@ it('いまの場所から近い順に予告を並べ、選んだキャラクタ�
   const onBack = jest.fn();
   const screen = render(<AuthProvider><ThemeProvider><UpcomingScreen onBack={onBack} /></ThemeProvider></AuthProvider>);
   await screen.findByText('いまここ');
-  const titles = screen.getAllByText(/^(今日の問題|推し活の韓国語|K-ドラマの韓国語)$/).map((t) => t.props.children);
+  const titles = screen.getAllByText(/^(今日の問題|会話の続き|K-ドラマの韓国語)$/).map((t) => t.props.children);
   expect(titles).toEqual(['今日の問題', ...UPCOMING.map((u) => u.title)]);
   fireEvent.press(screen.getByLabelText('ホームに戻る'));
   expect(onBack).toHaveBeenCalled();

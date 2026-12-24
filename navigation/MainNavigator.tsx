@@ -8,6 +8,7 @@ import { Icon } from '../components/Icon';
 import { HomeScreen } from '../screens/HomeScreen';
 import { DailyQuizScreen } from '../screens/DailyQuizScreen';
 import { DailyReviewScreen } from '../screens/DailyReviewScreen';
+import { PathScreen } from '../screens/PathScreen';
 import { UpcomingScreen } from '../screens/UpcomingScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
@@ -22,6 +23,7 @@ import { useTheme } from '../contexts/ThemeContext';
 type HomeStackParamList = {
   HomeMain: undefined;
   Upcoming: undefined;
+  Path: undefined;
   DailyQuiz: { kind: DailyKind };
   DailyReview: undefined;
   ProfileMain: undefined;
@@ -62,8 +64,17 @@ function HomeStack() {
               })
             }
             onOpenPractice={() => props.navigation.getParent()?.navigate('PracticeTab')}
+            onOpenPath={() => props.navigation.navigate('Path')}
             onOpenUpcoming={() => props.navigation.navigate('Upcoming')}
             onOpenProfile={() => props.navigation.getParent()?.navigate('ProfileTab')}
+          />
+        )}
+      </Stack.Screen>
+      <Stack.Screen name="Path">
+        {(props: NativeStackScreenProps<HomeStackParamList, 'Path'>) => (
+          <PathScreen
+            onStart={(kind) => props.navigation.replace('DailyQuiz', { kind })}
+            onBack={() => props.navigation.goBack()}
           />
         )}
       </Stack.Screen>
@@ -181,8 +192,8 @@ export function MainNavigator() {
         options={({ route }) => ({
           tabBarLabel: 'ホーム',
           tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
-          // 問題を解いている間と、予告を見ている間はタブを隠す
-          tabBarStyle: ['DailyQuiz', 'DailyReview', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
+          // 問題を解いている間と、道や予告を見ている間はタブを隠す
+          tabBarStyle: ['DailyQuiz', 'DailyReview', 'Path', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
             ? { display: 'none' }
             : tabBarStyle,
         })}

@@ -7,6 +7,20 @@ export const DAILY_STEPS = [
 
 export type DailyKind = (typeof DAILY_STEPS)[number]['kind'];
 
+/** ハングルを読むコースでの、3種類の見せ方。 */
+const HANGUL_STEPS: Record<DailyKind, { title: string; description: string }> = {
+  listening: { title: '聞きとり', description: '聞いてえらぶ' },
+  grammar: { title: '文字を読む', description: '合う音をえらぶ' },
+  order: { title: '文字を作る', description: '部品を組み立てる' },
+};
+
+export const stepLabel = (kind: DailyKind, course: CourseKey): { title: string; description: string } =>
+  course === 'hangul' ? HANGUL_STEPS[kind] : DAILY_STEPS.find((s) => s.kind === kind)!;
+
+export type CourseId = 'hangul' | 'talk1' | 'talk2' | 'talk3' | 'oshi';
+/** mixed は、終えたコースの問題をまぜて出す「おさらい」。 */
+export type CourseKey = CourseId | 'mixed';
+
 /** 1種類あたりの問題数。 */
 export const QUESTIONS_PER_STEP = 3;
 
@@ -16,12 +30,16 @@ export interface DailyProgress {
   date: string;
   /** 今日より前に終えた日数。レベルはここから計算する。減ることはない。 */
   finishedDays: number;
-  /** 次に解く問題群。DAILY_UNITS の長さ以上なら全部終えていて、これまでの問題をまぜて出す。 */
-  group: number;
-  /** 問題群の中の何日目か。0から。 */
-  day: number;
-  /** はじめた問題群。まぜて出すときは、ここから後ろを使う。 */
-  startGroup: number;
+  /** 今日のコース。 */
+  course: CourseKey;
+  /** コースごとの、今日より前に終えた日数。コースの日数と同じなら、そのコースは終わり。 */
+  days: Partial<Record<CourseId, number>>;
+  /** 寄り道コースを終えたら戻るコース。 */
+  back?: CourseKey;
+  /** 今日の分を終えたあとに選んだ、明日からのコース。 */
+  next?: CourseKey;
+  /** 途中でほかのコースに変えたときの、それまでの答え。 */
+  kept?: Partial<Record<CourseId, DailyProgress['answers']>>;
   /** 種類ごとの、答えた順の正誤。 */
   answers: Record<DailyKind, boolean[]>;
 }

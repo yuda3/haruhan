@@ -10,14 +10,16 @@ import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StepBar } from '../components/StepBar';
 import { SpeechButton } from '../components/SpeechButton';
 import { HARU_BACKGROUND, HARU_INK, LAVENDER_PANEL } from '../constants/appearance';
-import { DAILY_STEPS, DailyKind, DailyProgress, levelOf, QUESTIONS_PER_STEP } from '../constants/daily';
+import { DAILY_STEPS, DailyKind, DailyProgress, levelOf, QUESTIONS_PER_STEP, stepLabel } from '../constants/daily';
 import { BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../constants/theme';
 import { UPCOMING } from '../constants/upcoming';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { phraseOfTheDay } from '../data/dailyPhrases';
-import { dailyLevel, unitFor } from '../data/dailyQuestions';
+import { findCourse } from '../data/courses';
+import { unitFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
+import { positionBefore } from '../utils/dailyCourse';
 import { countTomorrow, DailyReview } from '../utils/dailyReview';
 import { msUntilMidnight } from '../utils/localDate';
 
@@ -30,6 +32,7 @@ interface HomeScreenProps {
   onOpenPractice: () => void;
   onOpenProfile: () => void;
   onOpenUpcoming: () => void;
+  onOpenPath: () => void;
 }
 
 interface HomeData {
@@ -40,9 +43,9 @@ interface HomeData {
   phrase: ReturnType<typeof phraseOfTheDay>;
 }
 
-const loadHome = async (level: number): Promise<HomeData> => {
+const loadHome = async (): Promise<HomeData> => {
   const [daily, review, stats, missed] = await Promise.all([
-    storageService.getDaily(level),
+    storageService.getDaily(),
     storageService.getDailyReview(),
     storageService.getLearningStats(),
     storageService.getMissed(),
@@ -57,6 +60,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenPractice,
   onOpenProfile,
   onOpenUpcoming,
+  onOpenPath,
 }) => {
   const { user } = useAuth();
   const { colors, mode } = useTheme();
@@ -70,7 +74,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       const refresh = async () => {
         clearTimeout(midnight);
         midnight = setTimeout(refresh, msUntilMidnight());
-        const next = await loadHome(dailyLevel(user?.level));
+        const next = await loadHome();
         if (active) setData(next);
       };
       refresh();
@@ -82,7 +86,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         clearTimeout(midnight);
         appState.remove();
       };
-    }, [user?.id, user?.level])
+    }, [user?.id])
   );
 
   const safeArea = [styles.safeArea, { backgroundColor: colors.background.ivory }];
@@ -95,6 +99,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }
 
   const { daily, review, streak, reviewCount, phrase } = data;
+  const { course, day } = positionBefore(daily);
+  const place = course === 'mixed' ? 'おさらい' : `${findCourse(course)!.title}　${day + 1}日目`;
   const solved = (kind: DailyKind) => daily.answers[kind].length;
   const current = DAILY_STEPS.find((s) => solved(s.kind) < QUESTIONS_PER_STEP)?.kind;
   const total = DAILY_STEPS.length * QUESTIONS_PER_STEP;
@@ -135,19 +141,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Text style={[styles.titleNote, sub]}>
             {remaining > 0 ? `あと${remaining}問でおしまい` : 'ぜんぶできた！'}
           </Text>
-          <Text style={[styles.theme, sub]}>
-            テーマ　<Text style={[styles.themeTitle, ink]}>{unitFor(daily).title}</Text>
-          </Text>
           <View style={styles.level}>
             <LevelRow status={levelOf(daily)} />
           </View>
         </View>
+
+        <TouchableOpacity
+          style={[styles.path, { backgroundColor: colors.mint[100] }]}
+          onPress={onOpenPath}
+          accessibilityRole="button"
+          accessibilityLabel={`学習の道 ${place} ${unitFor(daily).title}`}
+        >
+          <View style={styles.flex}>
+            <Text style={[styles.pathPlace, { color: colors.mint[800] }]}>{place}</Text>
+            <Text style={[styles.pathTheme, ink]}>{course === 'mixed' ? 'これまでの問題をまぜて' : unitFor(daily).title}</Text>
+          </View>
+          <Text style={[styles.doneText, { color: colors.mint[800] }]}>学習の道</Text>
+          <Icon name="chevron" color={colors.mint[800]} size={18} />
+        </TouchableOpacity>
 
         {(review.queue.length > 0 || countTomorrow(review) > 0) && <ReviewCard review={review} onPress={onStartDailyReview} />}
 
         {DAILY_STEPS.map((step, index) => {
           const isDone = solved(step.kind) >= QUESTIONS_PER_STEP;
           const isCurrent = step.kind === current;
+          const { title, description } = stepLabel(step.kind, course);
           return (
             <View
               key={step.kind}
@@ -174,11 +192,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   )}
                 </View>
                 <View style={styles.flex}>
-                  <Text style={[styles.stepTitle, isCurrent ? styles.onHaru : ink]}>{step.title}</Text>
+                  <Text style={[styles.stepTitle, isCurrent ? styles.onHaru : ink]}>{title}</Text>
                   <Text style={[styles.stepNote, isCurrent ? styles.onHaru : sub]}>
                     {isCurrent && solved(step.kind) > 0
                       ? `${solved(step.kind)} / ${QUESTIONS_PER_STEP}問`
-                      : `${QUESTIONS_PER_STEP}問・${step.description}`}
+                      : `${QUESTIONS_PER_STEP}問・${description}`}
                   </Text>
                   {isCurrent && solved(step.kind) > 0 && (
                     <View style={styles.stepBar}>
@@ -359,8 +377,9 @@ const styles = StyleSheet.create({
   streakText: { fontSize: TYPOGRAPHY.fontSize.sm, fontWeight: '700' },
   titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
   title: { fontSize: 26, fontWeight: '700' },
-  theme: { width: '100%', fontSize: 15, lineHeight: 22 },
-  themeTitle: { fontWeight: '700' },
+  path: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 18, borderRadius: 22 },
+  pathPlace: { fontSize: 13, lineHeight: 19 },
+  pathTheme: { fontSize: TYPOGRAPHY.fontSize.base, lineHeight: 24, fontWeight: '700' },
   level: { width: '100%', marginTop: 6 },
   titleNote: { fontSize: TYPOGRAPHY.fontSize.base },
   card: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1 },
