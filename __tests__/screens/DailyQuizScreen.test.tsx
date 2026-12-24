@@ -1,10 +1,10 @@
 import React from 'react';
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Speech from 'expo-speech';
 import { DailyKind } from '../../constants/daily';
 import { AuthProvider } from '../../contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
+import { speak } from '../../services/voice';
 import { DAILY_UNITS } from '../../data/dailyItems';
 import { getDailyQuestions } from '../../data/dailyQuestions';
 import { DailyQuizScreen } from '../../screens/DailyQuizScreen';
@@ -13,7 +13,7 @@ import { storageService } from '../../services/storageService';
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
+jest.mock('../../services/voice', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
 
 const onClose = jest.fn();
 const show = (kind: DailyKind) =>
@@ -87,7 +87,7 @@ describe('DailyQuizScreen', () => {
     const screen = await open('listening');
     fireEvent.press(await screen.findByLabelText('音声を聞く'));
     fireEvent.press(screen.getByLabelText('ゆっくり聞く'));
-    expect((Speech.speak as jest.Mock).mock.calls.map(([t, o]) => [t, o.rate])).toEqual([[q.ko, 0.85], [q.ko, 0.5]]);
+    expect(jest.mocked(speak).mock.calls).toEqual([[q.ko], [q.ko, { slow: true }]]);
     expect(screen.queryByText(q.ko)).toBeNull();
 
     fireEvent.press(screen.getByLabelText(q.choices.find((c) => c !== q.answer)!));
@@ -176,7 +176,7 @@ describe('DailyQuizScreen', () => {
     expect(within(missed[0]).getByText(second.ja)).toBeTruthy();
     expect(within(missed[1]).getByText(`合う返事は「${reply.answer}」`)).toBeTruthy();
     fireEvent.press(within(missed[1]).getByLabelText('音声を聞く'));
-    await waitFor(() => expect(Speech.speak).toHaveBeenLastCalledWith(reply.ko, expect.anything()));
+    await waitFor(() => expect(speak).toHaveBeenLastCalledWith(reply.ko, expect.anything()));
     fireEvent.press(screen.getByText('ホームへ'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });

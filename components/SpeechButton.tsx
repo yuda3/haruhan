@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, Text, ViewStyle, ActivityIndicator } from 'react-native';
-import * as Speech from 'expo-speech';
 import { Icon } from './Icon';
 import { useTheme } from '../contexts/ThemeContext';
 import { BORDER_RADIUS } from '../constants/theme';
+import { speak, stopSpeaking } from '../services/voice';
 
 interface SpeechButtonProps {
   text: string;
-  language?: string;
   size?: 'sm' | 'md' | 'lg';
   variant?: 'icon' | 'button';
   style?: ViewStyle;
@@ -17,7 +16,6 @@ interface SpeechButtonProps {
 
 export const SpeechButton: React.FC<SpeechButtonProps> = ({
   text,
-  language = 'ko-KR',
   size = 'md',
   variant = 'icon',
   style,
@@ -26,24 +24,13 @@ export const SpeechButton: React.FC<SpeechButtonProps> = ({
   const { colors, onAccent } = useTheme();
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const handleSpeak = async () => {
+  const handleSpeak = () => {
     if (isSpeaking) {
-      await Speech.stop();
-      setIsSpeaking(false);
+      stopSpeaking();
       return;
     }
-
-    // ほかの表現を読み上げていたら、止めてから読む
-    await Speech.stop();
+    speak(text, { onEnd: () => setIsSpeaking(false) });
     setIsSpeaking(true);
-    Speech.speak(text, {
-      language,
-      pitch: 1.0,
-      rate: 0.85,
-      onDone: () => setIsSpeaking(false),
-      onStopped: () => setIsSpeaking(false),
-      onError: () => setIsSpeaking(false),
-    });
   };
 
   const sizeMap = {

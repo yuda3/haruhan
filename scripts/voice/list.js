@@ -1,4 +1,4 @@
-/** 音声にする文の一覧（texts.json）を作り直す。問題を足したり直したりしたら実行する。 */
+/** 音声にする文の一覧（texts.json）と、アプリが使う対応表（data/voiceFiles.ts）を作り直す。問題を足したり直したりしたら実行する。 */
 const { createHash } = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -18,4 +18,14 @@ const list = Object.fromEntries(
   voiceTexts().map((text) => [`v${createHash('sha1').update(text).digest('hex').slice(0, 10)}`, text])
 );
 fs.writeFileSync(path.join(__dirname, 'texts.json'), `${JSON.stringify(list, null, 2)}\n`);
+fs.writeFileSync(
+  path.join(__dirname, '../../data/voiceFiles.ts'),
+  `/** scripts/voice/list.js が作る。手で直さない。 */
+export const VOICE_FILES: Record<string, number> = {
+${Object.entries(list)
+  .map(([id, text]) => `  ${JSON.stringify(text)}: require('../assets/voice/${id}.m4a'),`)
+  .join('\n')}
+};
+`
+);
 console.log(`${Object.keys(list).length}개 문장`);

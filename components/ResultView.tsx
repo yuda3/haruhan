@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import * as Speech from 'expo-speech';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HARU_BACKGROUND } from '../constants/appearance';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { stopSpeaking } from '../services/voice';
 import { Expression } from '../types';
 import { Button } from './Button';
 import { Companion } from './Companion';
@@ -60,7 +60,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
 
   useEffect(
     () => () => {
-      Speech.stop();
+      stopSpeaking();
     },
     []
   );

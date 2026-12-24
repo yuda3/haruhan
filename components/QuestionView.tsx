@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import * as Speech from 'expo-speech';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HARU_BACKGROUND } from '../constants/appearance';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { DailyQuestion } from '../data/dailyQuestions';
+import { speak, stopSpeaking } from '../services/voice';
 import { Button } from './Button';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
@@ -20,11 +20,6 @@ const instructionFor = (q: DailyQuestion): string => {
   if (q.kind === 'order') return '日本語に合うように、ならべよう';
   if (q.kind === 'grammar') return '空いているところに入る言葉は？';
   return q.isReply ? '聞こえた言葉に合う返事は？' : '聞こえた言葉の意味は？';
-};
-
-const say = (text: string, rate: number) => {
-  Speech.stop();
-  Speech.speak(text, { language: 'ko-KR', rate });
 };
 
 interface QuestionViewProps {
@@ -62,7 +57,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
 
   useEffect(
     () => () => {
-      Speech.stop();
+      stopSpeaking();
     },
     []
   );
@@ -165,7 +160,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
           <View style={styles.audio}>
             <TouchableOpacity
               style={[styles.play, { backgroundColor: colors.sage[500] }]}
-              onPress={() => say(q.ko, 0.85)}
+              onPress={() => speak(q.ko)}
               accessibilityRole="button"
               accessibilityLabel="音声を聞く"
             >
@@ -173,7 +168,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.slow, { backgroundColor: colors.mint[100] }]}
-              onPress={() => say(q.ko, 0.5)}
+              onPress={() => speak(q.ko, { slow: true })}
               accessibilityRole="button"
               accessibilityLabel="ゆっくり聞く"
             >

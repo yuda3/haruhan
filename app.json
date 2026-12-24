@@ -89,6 +89,14 @@
           "image": "./assets/launch/native.png",
           "imageWidth": 132
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
       ]
     ]
   }
