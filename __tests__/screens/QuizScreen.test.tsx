@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
+import { render, fireEvent, act } from '@testing-library/react-native';
 import { QuizScreen } from '../../screens/QuizScreen';
 import { Question } from '../../types';
 import { storageService } from '../../services/storageService';
@@ -116,179 +116,6 @@ describe('QuizScreen', () => {
     expect(getByText('問題が見つかりませんでした')).toBeTruthy();
   });
 
-  // Skip: Fails due to AggregateError from complex timer interactions
-  // TODO: Re-enable after timer logic refactoring with useReducer
-  it.skip('should handle answer selection correctly', async () => {
-    const { getByText, getAllByRole, getAllByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    // Get all buttons with role
-    const buttons = getAllByRole('button');
-
-    // Find correct answer button by checking accessibility label
-    const correctButton = buttons.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: こんにちは')
-    );
-
-    expect(correctButton).toBeDefined();
-
-    // Click correct answer
-    fireEvent.press(correctButton!);
-
-    // Wait for feedback to show
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-      expect(getByText('基本的な挨拶です')).toBeTruthy();
-    }, { timeout: 3000 });
-  });
-
-  // Skip: Fails due to AggregateError from complex timer interactions
-  it.skip('should show incorrect feedback for wrong answer', async () => {
-    const { getByText, getAllByRole } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    const buttons = getAllByRole('button');
-
-    // Find the wrong answer button by accessibility label
-    const wrongButton = buttons.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: おはよう')
-    );
-
-    expect(wrongButton).toBeDefined();
-
-    // Click wrong answer
-    fireEvent.press(wrongButton!);
-
-    // Wait for feedback to show
-    await waitFor(() => {
-      expect(getByText('不正解')).toBeTruthy();
-    }, { timeout: 3000 });
-  });
-
-  // Skip: Fails due to AggregateError from complex timer interactions
-  it.skip('should auto-advance to next question after 3 seconds', async () => {
-    const { getByText, getAllByRole } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    const buttons = getAllByRole('button');
-    const correctButton = buttons.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: こんにちは')
-    );
-
-    expect(correctButton).toBeDefined();
-
-    // Answer first question
-    fireEvent.press(correctButton!);
-
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for auto-advance (3 seconds)
-    await waitFor(() => {
-      expect(getByText('ありがとうございます')).toBeTruthy();
-      expect(getByText('감사합니다')).toBeTruthy();
-    }, { timeout: 4000 });
-  });
-
-  // Skip: Fails due to AggregateError from fake timer interactions
-  it.skip('should handle time expiration correctly', async () => {
-    // This test needs fake timers to fast-forward time
-    jest.useFakeTimers();
-
-    const { getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    // Fast-forward 30 seconds (timer expiration)
-    await act(async () => {
-      jest.advanceTimersByTime(30000);
-    });
-
-    // Should show time expired message
-    await waitFor(() => {
-      expect(getByText('時間切れ')).toBeTruthy();
-    });
-
-    jest.useRealTimers();
-  });
-
-  // Skip: Fails due to AggregateError from complex timer interactions
-  it.skip('should complete quiz and call onComplete after last question', async () => {
-    const { getAllByRole, getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-      />
-    );
-
-    // Answer first question correctly
-    const buttons1 = getAllByRole('button');
-    const correctButton1 = buttons1.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: こんにちは')
-    );
-    expect(correctButton1).toBeDefined();
-    fireEvent.press(correctButton1!);
-
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for auto-advance to next question (3 seconds)
-    await waitFor(() => {
-      expect(getByText('ありがとうございます')).toBeTruthy();
-    }, { timeout: 4000 });
-
-    // Answer second question correctly
-    const buttons2 = getAllByRole('button');
-    const correctButton2 = buttons2.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: 감사합니다')
-    );
-    expect(correctButton2).toBeDefined();
-    fireEvent.press(correctButton2!);
-
-    // Wait for feedback on second question
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for auto-advance and onComplete call (3 seconds)
-    await waitFor(() => {
-      expect(mockOnComplete).toHaveBeenCalledWith(
-        2, // score (2 correct)
-        [1, 2], // correct answer IDs
-        [] // incorrect answer IDs
-      );
-    }, { timeout: 4000 });
-  });
-
   it('should call onExit when exit button is pressed', () => {
     const { getByText } = render(
       <QuizScreen
@@ -305,118 +132,70 @@ describe('QuizScreen', () => {
     expect(mockOnExit).toHaveBeenCalled();
   });
 
-  // Skip: Fails due to AggregateError from complex timer interactions
-  it.skip('should save quiz result in non-review mode', async () => {
-    const mockSaveQuizResult = jest.fn().mockResolvedValue(undefined);
-    const mockUpdateLearningStats = jest.fn().mockResolvedValue(undefined);
-    const mockUpdateCategoryProgress = jest.fn().mockResolvedValue(undefined);
+  describe('回答から結果の保存まで', () => {
+    const open = (isReviewMode = false) =>
+      render(
+        <QuizScreen
+          questions={mockQuestions}
+          category="basic"
+          onComplete={mockOnComplete}
+          onExit={mockOnExit}
+          isReviewMode={isReviewMode}
+        />
+      );
+    const wait = (ms: number) => act(async () => jest.advanceTimersByTime(ms));
 
-    (storageService.saveQuizResult as jest.Mock) = mockSaveQuizResult;
-    (storageService.updateLearningStats as jest.Mock) = mockUpdateLearningStats;
-    (storageService.updateCategoryProgress as jest.Mock) = mockUpdateCategoryProgress;
+    beforeEach(() => {
+      jest.useFakeTimers();
+      jest.mocked(storageService.saveQuizResult).mockResolvedValue(undefined);
+      jest.mocked(storageService.updateLearningStats).mockResolvedValue(undefined);
+      jest.mocked(storageService.updateCategoryProgress).mockResolvedValue(undefined);
+      jest.mocked(storageService.removeIncorrectAnswersFromResults).mockResolvedValue(undefined);
+    });
 
-    const { getAllByRole, getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-        isReviewMode={false}
-      />
-    );
+    it('正解すると解説を見せ、5秒後に次の問題へ進む', async () => {
+      const screen = open();
+      fireEvent.press(screen.getByLabelText(/^選択肢: こんにちは/));
+      expect(screen.getByText('正解です！')).toBeTruthy();
+      expect(screen.getByText('基本的な挨拶です')).toBeTruthy();
+      await wait(4900);
+      expect(screen.getByText('1 / 2')).toBeTruthy();
+      await wait(200);
+      expect(screen.getByText('2 / 2')).toBeTruthy();
+    });
 
-    // Answer first question
-    const buttons1 = getAllByRole('button');
-    const correctButton1 = buttons1.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: こんにちは')
-    );
-    expect(correctButton1).toBeDefined();
-    fireEvent.press(correctButton1!);
+    it('30秒たつと時間切れになる', async () => {
+      const screen = open();
+      for (let i = 0; i < 31; i++) await wait(1000);
+      expect(screen.getByText('時間切れ')).toBeTruthy();
+    });
 
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
+    it('最後まで解くと、正解とまちがいを分けて保存する', async () => {
+      const screen = open();
+      fireEvent.press(screen.getByLabelText(/^選択肢: おはよう/));
+      expect(screen.getByText('不正解')).toBeTruthy();
+      await wait(5100);
+      fireEvent.press(screen.getByLabelText(/^選択肢: 감사합니다/));
+      await wait(5100);
+      await wait(1); // 保存は、画面の更新が終わってから始まる
+      expect(mockOnComplete).toHaveBeenCalledTimes(1);
+      expect(mockOnComplete).toHaveBeenCalledWith(1, [2], [1]);
+      const result = expect.objectContaining({ score: 50, correctAnswers: [2], incorrectAnswers: [1] });
+      expect(storageService.saveQuizResult).toHaveBeenCalledWith(result);
+      expect(storageService.updateLearningStats).toHaveBeenCalledWith(result);
+      expect(storageService.updateCategoryProgress).toHaveBeenCalledWith(result);
+    });
 
-    // Wait for auto-advance to next question
-    await waitFor(() => {
-      expect(getByText('ありがとうございます')).toBeTruthy();
-    }, { timeout: 4000 });
-
-    // Answer second question
-    const buttons2 = getAllByRole('button');
-    const correctButton2 = buttons2.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: 감사합니다')
-    );
-    expect(correctButton2).toBeDefined();
-    fireEvent.press(correctButton2!);
-
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for quiz completion and storage calls
-    await waitFor(() => {
-      expect(mockSaveQuizResult).toHaveBeenCalled();
-      expect(mockUpdateLearningStats).toHaveBeenCalled();
-      expect(mockUpdateCategoryProgress).toHaveBeenCalled();
-    }, { timeout: 4000 });
-  });
-
-  // Skip: Fails due to AggregateError from complex timer interactions
-  it.skip('should NOT save quiz result in review mode', async () => {
-    const mockSaveQuizResult = jest.fn().mockResolvedValue(undefined);
-    const mockRemoveIncorrectAnswers = jest.fn().mockResolvedValue(undefined);
-
-    (storageService.saveQuizResult as jest.Mock) = mockSaveQuizResult;
-    (storageService.removeIncorrectAnswersFromResults as jest.Mock) = mockRemoveIncorrectAnswers;
-
-    const { getAllByRole, getByText } = render(
-      <QuizScreen
-        questions={mockQuestions}
-        category="basic"
-        onComplete={mockOnComplete}
-        onExit={mockOnExit}
-        isReviewMode={true}
-      />
-    );
-
-    // Answer first question correctly
-    const buttons1 = getAllByRole('button');
-    const correctButton1 = buttons1.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: こんにちは')
-    );
-    expect(correctButton1).toBeDefined();
-    fireEvent.press(correctButton1!);
-
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for auto-advance to next question
-    await waitFor(() => {
-      expect(getByText('ありがとうございます')).toBeTruthy();
-    }, { timeout: 4000 });
-
-    // Answer second question correctly
-    const buttons2 = getAllByRole('button');
-    const correctButton2 = buttons2.find(button =>
-      button.props.accessibilityLabel?.includes('選択肢: 감사합니다')
-    );
-    expect(correctButton2).toBeDefined();
-    fireEvent.press(correctButton2!);
-
-    // Wait for feedback
-    await waitFor(() => {
-      expect(getByText('正解です！')).toBeTruthy();
-    }, { timeout: 3000 });
-
-    // Wait for quiz completion
-    await waitFor(() => {
-      expect(mockSaveQuizResult).not.toHaveBeenCalled();
-      expect(mockRemoveIncorrectAnswers).toHaveBeenCalled();
-    }, { timeout: 4000 });
+    it('復習では結果を保存せず、正解した問題をまちがいの記録から外す', async () => {
+      const screen = open(true);
+      fireEvent.press(screen.getByLabelText(/^選択肢: こんにちは/));
+      await wait(5100);
+      fireEvent.press(screen.getByLabelText(/^選択肢: 감사합니다/));
+      await wait(5100);
+      await wait(1); // 保存は、画面の更新が終わってから始まる
+      expect(mockOnComplete).toHaveBeenCalledWith(2, [1, 2], []);
+      expect(storageService.removeIncorrectAnswersFromResults).toHaveBeenCalledWith('basic', [1, 2]);
+      expect(storageService.saveQuizResult).not.toHaveBeenCalled();
+    });
   });
 });
