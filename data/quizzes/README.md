@@ -79,4 +79,4 @@ import { basicQuestions } from '../data/quizzes/basic';
 - [ ] 한국어를 모르면 맞힐 수 없는가? (물음표나 길이로 답이 드러나지 않음)
 - [ ] 오답도 실제로 쓰는 한국어인가?
 - [ ] 질문과 해설이 일본어인가?
-- [ ] 문장을 바꿨다면 `node scripts/voice/list.js`를 실행하고 음성을 새로 만들었는가?
+- [ ] 문장을 바꿨다면 `node scripts/voice/list.js`를 실행하고 음성을 새로 만들었는가? (한글 코스의 소리는 `uv run scripts/voice/record.py`로 직접 녹음)

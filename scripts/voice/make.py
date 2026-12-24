@@ -7,7 +7,7 @@
     uv run scripts/voice/make.py                  まだない音声だけを作る（途中でやめても続きから）
     uv run scripts/voice/make.py --redo ID ID …   気になった音声だけを作り直す
 
-文の一覧は texts.json（node scripts/voice/list.js で作る）。音声は assets/voice/ に入る。
+ハングルの1文字の音は、人の声で録音する（record.py）。文の一覧は texts.json（node scripts/voice/list.js で作る）。音声は assets/voice/ に入る。
 """
 import argparse
 import html
@@ -46,9 +46,8 @@ def tidy(samples: np.ndarray) -> np.ndarray:
     return x / max(1.0, np.abs(x).max() / 0.95)
 
 
-def save(target: Path, samples: np.ndarray) -> float:
+def save(target: Path, x: np.ndarray) -> float:
     """m4a にして保存し、長さ（秒）を返す。書きかけのファイルが残らないよう、最後に置きかえる。"""
-    x = tidy(samples)
     with tempfile.TemporaryDirectory() as tmp:
         wav, m4a = Path(tmp) / "a.wav", target.with_suffix(".tmp")
         with wave.open(str(wav), "wb") as f:
@@ -76,14 +75,15 @@ def generate(todo: list[str], texts: dict[str, str], takes: dict[str, dict]) -> 
             speaker=SPEAKER, language="Korean", instruct=STYLE, max_tokens=250))
         if any(p.sample_rate != RATE for p in parts):
             raise ValueError("サンプリング周波数が想定と違います")
-        seconds = save(VOICE / f"{key}.m4a", np.concatenate([np.array(p.audio) for p in parts]))
+        seconds = save(VOICE / f"{key}.m4a", tidy(np.concatenate([np.array(p.audio) for p in parts])))
         takes[key] = {"take": take, "seconds": seconds}
         TAKES.write_text(json.dumps(takes, indent=2) + "\n")
 
 
 def odd_lengths(texts: dict[str, str], takes: dict[str, dict]) -> set[str]:
     """文の長さのわりに短すぎる・長すぎる音声。読み飛ばしや余計な声が入ったおそれがある。"""
-    pace = {k: takes[k]["seconds"] / (len(re.findall(r"[가-힣]", t)) + 2) for k, t in texts.items() if k in takes}
+    pace = {k: takes[k]["seconds"] / (len(re.findall(r"[가-힣]", t)) + 2) for k, t in texts.items()
+            if k in takes and not takes[k].get("recorded")}
     middle = float(np.median(list(pace.values()))) if pace else 0
     return {k for k, p in pace.items() if not 0.65 * middle < p < 1.55 * middle}
 
@@ -180,6 +180,8 @@ def main() -> None:
     takes = json.loads(TAKES.read_text()) if TAKES.exists() else {}
     if unknown := [k for k in redo if k not in texts]:
         sys.exit(f"없는 번호입니다: {' '.join(unknown)}")
+    if recorded := [texts[k] for k in redo if takes.get(k, {}).get("recorded")]:
+        sys.exit(f"직접 녹음한 소리입니다. record.py에서 다시 녹음하세요: {' '.join(recorded)}")
     VOICE.mkdir(parents=True, exist_ok=True)
     todo = redo or [k for k in texts if k not in takes or not (VOICE / f"{k}.m4a").exists()]
     if todo:

@@ -15,12 +15,23 @@ const spoken = (q: DailyQuestion): string[] => {
   return q.kind === 'listening' && q.isReply ? [q.ko, q.answer] : [q.ko];
 };
 
-/** 「今日の問題」「今日のひとこと」と、テーマの問題の答えで読み上げる韓国語。音声ファイルはこの一覧から作る。 */
-export const voiceTexts = (): string[] => {
-  const daily = COURSES.flatMap(({ id, units }) =>
+const spokenIn = (courses: typeof COURSES): string[] =>
+  courses.flatMap(({ id, units }) =>
     units.flatMap((_, day) => DAILY_STEPS.flatMap(({ kind }) => getDailyQuestions(kind, id, day).flatMap(spoken)))
   );
-  const letters = HANGUL_DAYS.flatMap((day) => day.letters.map(({ sound }) => sound));
-  const themes = quizQuestions.flatMap((q) => quizExpression(q).speech ?? []);
-  return [...new Set([...daily, ...letters, ...DAILY_PHRASES.map(({ ko }) => ko), ...themes].map(voiceKey))];
-};
+const unique = (texts: string[]): string[] => [...new Set(texts.map(voiceKey))];
+
+/** 「ハングルを読む」コースで読み上げる言葉。習う順。 */
+export const hangulTexts = (): string[] =>
+  unique([...HANGUL_DAYS.flatMap((day) => day.letters.map(({ sound }) => sound)), ...spokenIn(COURSES.filter(({ id }) => id === 'hangul'))]);
+
+/** 会話とテーマの問題、「今日のひとこと」で読み上げる韓国語。 */
+export const talkTexts = (): string[] =>
+  unique([
+    ...spokenIn(COURSES.filter(({ id }) => id !== 'hangul')),
+    ...DAILY_PHRASES.map(({ ko }) => ko),
+    ...quizQuestions.flatMap((q) => quizExpression(q).speech ?? []),
+  ]);
+
+/** アプリが読み上げる韓国語のすべて。音声ファイルはこの一覧から作る。 */
+export const voiceTexts = (): string[] => [...new Set([...hangulTexts(), ...talkTexts()])];
