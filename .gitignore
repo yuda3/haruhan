@@ -40,3 +40,8 @@ yarn-error.*
 /ios
 /android
 APP_EVALUATION.md
+
+# 音声づくりの作業用
+/scripts/voice/check.html
+__pycache__/
+*.tmp

@@ -1,0 +1,21 @@
+/** 音声にする文の一覧（texts.json）を作り直す。問題を足したり直したりしたら実行する。 */
+const { createHash } = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const ts = require('typescript');
+
+require.extensions['.ts'] = (module, file) =>
+  module._compile(
+    ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText,
+    file
+  );
+const { voiceTexts } = require('../../data/voiceTexts.ts');
+
+// 名前を文から決めるので、文を直すとその文だけ作り直しになる。数字だけの名前は並び順が変わるため v をつける
+const list = Object.fromEntries(
+  voiceTexts().map((text) => [`v${createHash('sha1').update(text).digest('hex').slice(0, 10)}`, text])
+);
+fs.writeFileSync(path.join(__dirname, 'texts.json'), `${JSON.stringify(list, null, 2)}\n`);
+console.log(`${Object.keys(list).length}개 문장`);
