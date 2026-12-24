@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { HARU_BACKGROUND, LAVENDER_PANEL } from '../constants/appearance';
-import { CourseKey, DailyProgress } from '../constants/daily';
+import { CourseId, CourseKey, DailyProgress } from '../constants/daily';
 import { findHaru } from '../constants/haru';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
@@ -78,12 +78,14 @@ interface LearningPathProps {
   lead: string;
   onBack?: () => void;
   onChoose?: (course: CourseKey) => void;
+  /** 終えた日を押したとき。 */
+  onReplay?: (course: CourseId, day: number) => void;
   /** 下に固定して出すボタン。 */
   footer?: React.ReactNode;
 }
 
 /** 学習の道。1日が1つの丸で、1日分を終えるたびにキャラクターが次の丸へ進む。 */
-export const LearningPath: React.FC<LearningPathProps> = ({ progress, walkFrom, title, lead, onBack, onChoose, footer }) => {
+export const LearningPath: React.FC<LearningPathProps> = ({ progress, walkFrom, title, lead, onBack, onChoose, onReplay, footer }) => {
   const { user } = useAuth();
   const { colors, mode, onAccent } = useTheme();
   const insets = useSafeAreaInsets();
@@ -250,9 +252,13 @@ export const LearningPath: React.FC<LearningPathProps> = ({ progress, walkFrom, 
                   const current = active && i === position.day;
                   const right = stone.x <= width / 2;
                   return (
-                    <View
+                    <TouchableOpacity
                       key={stone.title}
+                      disabled={!finished || !onReplay}
+                      onPress={() => onReplay?.(s.id as CourseId, i)}
                       accessible
+                      accessibilityRole={finished && onReplay ? 'button' : 'text'}
+                      accessibilityHint={finished && onReplay ? 'もう一度解く' : undefined}
                       accessibilityLabel={`${s.id === 'mixed' ? '' : `${i + 1}日目 `}${stone.title}${finished ? ' 終わり' : current ? ' いまここ' : ''}`}
                       style={[styles.row, !right && styles.reverse, right ? { left: stone.x - STONE / 2, right: MARGIN } : { left: MARGIN, right: width - stone.x - STONE / 2 }, { top: stone.y - STONE / 2 }]}
                     >
@@ -277,7 +283,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({ progress, walkFrom, 
                       >
                         {stone.title}
                       </Text>
-                    </View>
+                    </TouchableOpacity>
                   );
                 })}
               </React.Fragment>

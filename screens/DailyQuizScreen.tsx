@@ -4,10 +4,11 @@ import { DailyIntro } from '../components/DailyIntro';
 import { DailyResult } from '../components/DailyResult';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { QuestionView } from '../components/QuestionView';
-import { DailyKind, DailyProgress, isDayDone, QUESTIONS_PER_STEP, stepLabel } from '../constants/daily';
+import { DailyKind, DailyProgress, isDayDone, levelOf, QUESTIONS_PER_STEP, stepLabel } from '../constants/daily';
 import { useTheme } from '../contexts/ThemeContext';
 import { questionsFor } from '../data/dailyQuestions';
 import { storageService } from '../services/storageService';
+import { positionBefore } from '../utils/dailyCourse';
 import { addMissed } from '../utils/dailyReview';
 import { localDate } from '../utils/localDate';
 
@@ -45,7 +46,14 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
   }
 
   if (showIntro) {
-    return <DailyIntro progress={progress} onStart={() => setShowIntro(false)} onClose={onClose} />;
+    return (
+      <DailyIntro
+        position={positionBefore(progress)}
+        level={levelOf(progress)}
+        onStart={() => setShowIntro(false)}
+        onClose={onClose}
+      />
+    );
   }
 
   const answer = async (correct: boolean) => {

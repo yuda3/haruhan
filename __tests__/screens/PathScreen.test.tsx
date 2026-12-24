@@ -11,8 +11,9 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 
 const onStart = jest.fn();
+const onReplay = jest.fn();
 const open = async () => {
-  const screen = render(<AuthProvider><ThemeProvider><PathScreen onStart={onStart} onBack={jest.fn()} /></ThemeProvider></AuthProvider>);
+  const screen = render(<AuthProvider><ThemeProvider><PathScreen onStart={onStart} onReplay={onReplay} onBack={jest.fn()} /></ThemeProvider></AuthProvider>);
   await screen.findByText('学習の道');
   return screen;
 };
@@ -43,6 +44,11 @@ describe('PathScreen', () => {
     const screen = await open();
     expect(screen.getByLabelText('2日目 これは何？ いまここ')).toBeTruthy();
     expect(screen.queryByText(/日目を始める/)).toBeNull();
+    // 終えた日だけ、もう一度解ける
+    fireEvent.press(screen.getByLabelText('3日目 どこにある？'));
+    expect(onReplay).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByLabelText('1日目 はじめまして 終わり'));
+    expect(onReplay).toHaveBeenCalledWith('talk1', 0);
     fireEvent.press(screen.getByLabelText('ハングルを読むをえらぶ'));
     await waitFor(() => expect(within(screen.getByTestId('course-hangul')).getByText('明日から')).toBeTruthy());
     expect((await storageService.getDaily()).course).toBe('talk1');

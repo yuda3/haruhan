@@ -1,6 +1,6 @@
 import { CourseId, DAILY_STEPS, DailyKind, DailyProgress, QUESTIONS_PER_STEP } from '../constants/daily';
 import { Expression } from '../types';
-import { mixable } from '../utils/dailyCourse';
+import { mixable, PathPosition, positionBefore } from '../utils/dailyCourse';
 import { COURSES, findCourse } from './courses';
 import {
   DailyUnit,
@@ -115,9 +115,12 @@ export const MIXED_UNIT: DailyUnit = {
   point: 'これまでに出た問題を、まぜて出します。忘れていても、だいじょうぶ。答えを見て思い出しましょう。',
 };
 
+/** その日のテーマ。 */
+export const unitAt = ({ course, day }: PathPosition): DailyUnit =>
+  course === 'mixed' ? MIXED_UNIT : findCourse(course)!.units[day];
+
 /** 今日のテーマ。 */
-export const unitFor = ({ course, days }: DailyProgress): DailyUnit =>
-  course === 'mixed' ? MIXED_UNIT : findCourse(course)!.units[days[course] ?? 0];
+export const unitFor = (progress: DailyProgress): DailyUnit => unitAt(positionBefore(progress));
 
 /** 結果画面で読み返すための形にする。 */
 export const toExpression = (q: DailyQuestion): Expression => {

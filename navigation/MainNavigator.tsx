@@ -9,13 +9,14 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { DailyQuizScreen } from '../screens/DailyQuizScreen';
 import { DailyReviewScreen } from '../screens/DailyReviewScreen';
 import { PathScreen } from '../screens/PathScreen';
+import { ReplayScreen } from '../screens/ReplayScreen';
 import { UpcomingScreen } from '../screens/UpcomingScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { KisekaeScreen } from '../screens/KisekaeScreen';
 import { QuizScreen, QuizSource } from '../screens/QuizScreen';
-import { DailyKind } from '../constants/daily';
+import { CourseId, DailyKind } from '../constants/daily';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -24,6 +25,7 @@ type HomeStackParamList = {
   HomeMain: undefined;
   Upcoming: undefined;
   Path: undefined;
+  Replay: { course: CourseId; day: number };
   DailyQuiz: { kind: DailyKind };
   DailyReview: undefined;
   ProfileMain: undefined;
@@ -73,9 +75,15 @@ function HomeStack() {
       <Stack.Screen name="Path">
         {(props: NativeStackScreenProps<HomeStackParamList, 'Path'>) => (
           <PathScreen
+            onReplay={(course, day) => props.navigation.navigate('Replay', { course, day })}
             onStart={(kind) => props.navigation.replace('DailyQuiz', { kind })}
             onBack={() => props.navigation.goBack()}
           />
+        )}
+      </Stack.Screen>
+      <Stack.Screen name="Replay">
+        {(props: NativeStackScreenProps<HomeStackParamList, 'Replay'>) => (
+          <ReplayScreen {...props.route.params} onClose={() => props.navigation.goBack()} />
         )}
       </Stack.Screen>
       <Stack.Screen name="DailyReview">
@@ -193,7 +201,7 @@ export function MainNavigator() {
           tabBarLabel: 'ホーム',
           tabBarIcon: ({ color }) => <Icon name="home" color={color} />,
           // 問題を解いている間と、道や予告を見ている間はタブを隠す
-          tabBarStyle: ['DailyQuiz', 'DailyReview', 'Path', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
+          tabBarStyle: ['DailyQuiz', 'DailyReview', 'Path', 'Replay', 'Upcoming'].includes(getFocusedRouteNameFromRoute(route) ?? '')
             ? { display: 'none' }
             : tabBarStyle,
         })}

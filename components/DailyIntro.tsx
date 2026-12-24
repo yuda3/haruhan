@@ -2,33 +2,35 @@ import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HARU_BACKGROUND } from '../constants/appearance';
-import { DailyProgress, levelOf } from '../constants/daily';
+import { LevelStatus } from '../constants/daily';
 import { SPACING, TYPOGRAPHY } from '../constants/theme';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { findCourse } from '../data/courses';
-import { unitFor } from '../data/dailyQuestions';
+import { unitAt } from '../data/dailyQuestions';
 import { speak, stopSpeaking } from '../services/voice';
-import { positionBefore } from '../utils/dailyCourse';
+import { PathPosition } from '../utils/dailyCourse';
 import { Button } from './Button';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
 import { LevelRow } from './LevelBar';
 
 interface DailyIntroProps {
-  progress: DailyProgress;
+  position: PathPosition;
+  /** 終えた日をもう一度解くときは出さない。 */
+  level?: LevelStatus;
   onStart: () => void;
   onClose: () => void;
 }
 
-/** 1日の最初の問題の前に見せる、今日のテーマ。 */
-export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClose }) => {
+/** 1日の最初の問題の前に見せる、その日のテーマ。 */
+export const DailyIntro: React.FC<DailyIntroProps> = ({ position, level, onStart, onClose }) => {
   const { user } = useAuth();
   const { colors, mode } = useTheme();
   const insets = useSafeAreaInsets();
   useEffect(() => () => stopSpeaking(), []);
-  const unit = unitFor(progress);
-  const { course, day } = positionBefore(progress);
+  const unit = unitAt(position);
+  const { course, day } = position;
   const label = course === 'mixed' ? '今日のテーマ' : `${findCourse(course)!.title}　${day + 1}日目`;
   const ink = { color: colors.primary[800] };
   const accent = { color: colors.coral[700] };
@@ -54,9 +56,11 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
         </View>
         <Text style={[styles.label, styles.day, accent]}>{label}</Text>
         <Text style={[styles.title, ink]} accessibilityRole="header">{unit.title}</Text>
-        <View style={styles.level}>
-          <LevelRow status={levelOf(progress)} />
-        </View>
+        {level && (
+          <View style={styles.level}>
+            <LevelRow status={level} />
+          </View>
+        )}
         {unit.letters && (
           <>
             <Text style={[styles.tapHint, { color: colors.primary[600] }]}>タップすると、音が聞けます</Text>
@@ -79,7 +83,7 @@ export const DailyIntro: React.FC<DailyIntroProps> = ({ progress, onStart, onClo
         )}
         <View style={[styles.card, card]}>
           <View>
-            <Text style={[styles.label, accent]}>今日できるようになること</Text>
+            <Text style={[styles.label, accent]}>できるようになること</Text>
             <Text style={[styles.canDo, ink]}>{unit.canDo}</Text>
           </View>
           <View>
