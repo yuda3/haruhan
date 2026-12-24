@@ -33,7 +33,7 @@
   },
   "v79cb777b36": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v0f5b702e95": {
     "take": 1,
@@ -65,7 +65,7 @@
   },
   "vb849f3f21d": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v4a63bb6c9c": {
     "take": 1,
@@ -89,7 +89,7 @@
   },
   "v918678f990": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "ve75bcd9ad2": {
     "take": 1,
@@ -125,7 +125,7 @@
   },
   "vd7ae56856a": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v9b82c3aa98": {
     "take": 1,
@@ -289,7 +289,7 @@
   },
   "v0e4e083b38": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vb2a0b31c60": {
     "take": 1,
@@ -313,7 +313,7 @@
   },
   "v9e64a4e180": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v6461cdb2a1": {
     "take": 1,
@@ -369,7 +369,7 @@
   },
   "v2d29b52daa": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v0be0e8fe9f": {
     "take": 1,
@@ -445,7 +445,7 @@
   },
   "v3e306673a3": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v53a456485f": {
     "take": 1,
@@ -453,7 +453,7 @@
   },
   "v9701bf1977": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v4947c994e4": {
     "take": 1,
@@ -485,7 +485,7 @@
   },
   "v71fa8f5445": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v74409e4ebb": {
     "take": 1,
@@ -501,7 +501,7 @@
   },
   "v407841e34a": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vabcad4c644": {
     "take": 1,
@@ -565,7 +565,7 @@
   },
   "v665c14dd6a": {
     "take": 1,
-    "seconds": 4.0
+    "seconds": 4
   },
   "vdb935140b5": {
     "take": 1,
@@ -605,7 +605,7 @@
   },
   "v288bc05daf": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v5b68adbf92": {
     "take": 1,
@@ -633,7 +633,7 @@
   },
   "v5378669f77": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vd769db3643": {
     "take": 1,
@@ -673,7 +673,7 @@
   },
   "vda4082db21": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v3323cebbd9": {
     "take": 1,
@@ -681,7 +681,7 @@
   },
   "v1cc06bfbb7": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vd2634b6e00": {
     "take": 1,
@@ -713,7 +713,7 @@
   },
   "vc4860a5b83": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v3b0524da2d": {
     "take": 1,
@@ -825,7 +825,7 @@
   },
   "v8f2c52883a": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vea66519c77": {
     "take": 1,
@@ -853,7 +853,7 @@
   },
   "v8b4c0dc36f": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v3658af5824": {
     "take": 1,
@@ -897,7 +897,7 @@
   },
   "ve09de07557": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vfa65de7005": {
     "take": 1,
@@ -985,7 +985,7 @@
   },
   "v07bb47bb09": {
     "take": 1,
-    "seconds": 4.0
+    "seconds": 4
   },
   "vc30a572de9": {
     "take": 1,
@@ -993,11 +993,11 @@
   },
   "v49855f4b43": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vfafb99ad62": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "vdbe6de69f2": {
     "take": 1,
@@ -1153,7 +1153,7 @@
   },
   "v656c1bee14": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v43afa2ab1f": {
     "take": 1,
@@ -1483,10 +1483,6 @@
     "take": 1,
     "seconds": 2.48
   },
-  "v744b7ea586": {
-    "take": 1,
-    "seconds": 2.0
-  },
   "vaf3991ac5b": {
     "take": 1,
     "seconds": 3.6
@@ -1523,61 +1519,9 @@
     "take": 1,
     "seconds": 0.96
   },
-  "v7bd2b8e55a": {
-    "take": 1,
-    "seconds": 0.88
-  },
   "v407e7e2291": {
     "take": 1,
     "seconds": 0.96
-  },
-  "v45be575e13": {
-    "take": 1,
-    "seconds": 1.36
-  },
-  "v23be02c366": {
-    "take": 1,
-    "seconds": 1.76
-  },
-  "vf11f4052c5": {
-    "take": 1,
-    "seconds": 2.48
-  },
-  "v5a09dc2770": {
-    "take": 1,
-    "seconds": 0.96
-  },
-  "v59b8eb3307": {
-    "take": 1,
-    "seconds": 0.72
-  },
-  "v3148d4f404": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "v40fd820016": {
-    "take": 1,
-    "seconds": 1.28
-  },
-  "vd287d21c1a": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v3715227490": {
-    "take": 1,
-    "seconds": 0.96
-  },
-  "vf466f4ede6": {
-    "take": 1,
-    "seconds": 0.8
-  },
-  "vc77e606930": {
-    "take": 1,
-    "seconds": 3.36
-  },
-  "ve33331011c": {
-    "take": 1,
-    "seconds": 2.0
   },
   "v12954a1319": {
     "take": 1,
@@ -1587,15 +1531,7 @@
     "take": 1,
     "seconds": 1.2
   },
-  "v0927b1957c": {
-    "take": 1,
-    "seconds": 0.72
-  },
   "vd08ab50777": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "vfa6b3f5d18": {
     "take": 1,
     "seconds": 1.6
   },
@@ -1610,14 +1546,6 @@
   "v4e9c625e98": {
     "take": 1,
     "seconds": 3.92
-  },
-  "vbc195601e6": {
-    "take": 1,
-    "seconds": 1.52
-  },
-  "ve50af80cd8": {
-    "take": 1,
-    "seconds": 1.6
   },
   "v8311e7f7e1": {
     "take": 1,
@@ -1686,10 +1614,6 @@
   "v3a9e425a19": {
     "take": 1,
     "seconds": 1.36
-  },
-  "v2a9c813f34": {
-    "take": 1,
-    "seconds": 2.4
   },
   "v0a32798762": {
     "take": 1,
@@ -1807,10 +1731,6 @@
     "take": 1,
     "seconds": 2.48
   },
-  "v26bc3a6410": {
-    "take": 1,
-    "seconds": 1.6
-  },
   "v55e9e39bec": {
     "take": 1,
     "seconds": 1.6
@@ -1823,81 +1743,33 @@
     "take": 1,
     "seconds": 2.72
   },
-  "va77eb01fd2": {
-    "take": 1,
-    "seconds": 1.76
-  },
-  "v3a44217867": {
-    "take": 1,
-    "seconds": 1.36
-  },
   "vc9eaaced7d": {
     "take": 1,
     "seconds": 2.08
-  },
-  "v229c28e6a4": {
-    "take": 1,
-    "seconds": 1.68
   },
   "v01d682a72c": {
     "take": 1,
     "seconds": 1.92
   },
-  "vc7f32a8862": {
-    "take": 1,
-    "seconds": 2.56
-  },
   "v61ab747608": {
     "take": 1,
     "seconds": 1.68
-  },
-  "vc67fa1ee34": {
-    "take": 1,
-    "seconds": 2.0
-  },
-  "v612e4f4488": {
-    "take": 1,
-    "seconds": 1.52
-  },
-  "v1f1decae2c": {
-    "take": 1,
-    "seconds": 2.48
   },
   "v258985d004": {
     "take": 1,
     "seconds": 1.84
   },
-  "v20cf382ba1": {
-    "take": 1,
-    "seconds": 1.52
-  },
   "vb381938928": {
     "take": 1,
     "seconds": 1.68
-  },
-  "v9f430ad531": {
-    "take": 1,
-    "seconds": 1.2
   },
   "vad98d2ee2f": {
     "take": 1,
     "seconds": 2.16
   },
-  "v4ce6f41651": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "vd849da637a": {
-    "take": 1,
-    "seconds": 1.44
-  },
   "ve70135c95b": {
     "take": 1,
     "seconds": 1.84
-  },
-  "v17f61895af": {
-    "take": 1,
-    "seconds": 2.32
   },
   "vab9517bdd7": {
     "take": 1,
@@ -1915,47 +1787,7 @@
     "take": 1,
     "seconds": 1.52
   },
-  "v390994d69b": {
-    "take": 1,
-    "seconds": 2.24
-  },
-  "v650e6bb3b4": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "v10f259a39e": {
-    "take": 1,
-    "seconds": 1.52
-  },
-  "ve7a3168026": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "v4cdd93a16f": {
-    "take": 1,
-    "seconds": 2.4
-  },
   "v4f01c7f021": {
-    "take": 1,
-    "seconds": 1.28
-  },
-  "v33eae4946c": {
-    "take": 1,
-    "seconds": 1.2
-  },
-  "v65a05827a5": {
-    "take": 1,
-    "seconds": 2.08
-  },
-  "vbdf0204850": {
-    "take": 1,
-    "seconds": 1.76
-  },
-  "vf4d9cfb44f": {
-    "take": 1,
-    "seconds": 1.36
-  },
-  "v72943a4086": {
     "take": 1,
     "seconds": 1.28
   },
@@ -1963,25 +1795,13 @@
     "take": 1,
     "seconds": 1.84
   },
-  "v53403bbfb1": {
-    "take": 1,
-    "seconds": 0.96
-  },
   "v190e276a17": {
     "take": 1,
     "seconds": 1.52
   },
-  "v96661e79b6": {
-    "take": 1,
-    "seconds": 1.84
-  },
   "v63af02089f": {
     "take": 1,
     "seconds": 1.52
-  },
-  "vf4784f5cb7": {
-    "take": 1,
-    "seconds": 2.0
   },
   "v7be5f4ad5a": {
     "take": 1,
@@ -1989,231 +1809,27 @@
   },
   "v9c1f87dc93": {
     "take": 1,
-    "seconds": 2.0
-  },
-  "v4beeb547a1": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v74859446d9": {
-    "take": 1,
-    "seconds": 1.68
-  },
-  "v932d2813b1": {
-    "take": 1,
-    "seconds": 2.88
-  },
-  "v39d8c86ad3": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "vcb1f2188d0": {
-    "take": 1,
-    "seconds": 2.24
+    "seconds": 2
   },
   "v098835809a": {
     "take": 1,
-    "seconds": 2.0
-  },
-  "v0a3d867eaf": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "vc61ccaefd9": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v2ebbb1b7ed": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "vcf24306d66": {
-    "take": 1,
-    "seconds": 1.52
-  },
-  "v0cebfd531b": {
-    "take": 1,
-    "seconds": 1.2
-  },
-  "vab486d2813": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "v2112208ff0": {
-    "take": 1,
-    "seconds": 1.68
-  },
-  "v5b96c35b08": {
-    "take": 1,
-    "seconds": 1.36
-  },
-  "vf685714b31": {
-    "take": 1,
-    "seconds": 2.56
-  },
-  "v5c7be7ce42": {
-    "take": 1,
-    "seconds": 1.52
-  },
-  "vdcf4804fbd": {
-    "take": 1,
-    "seconds": 2.24
-  },
-  "vcb82df2424": {
-    "take": 1,
-    "seconds": 1.76
+    "seconds": 2
   },
   "v9643dc24e1": {
     "take": 1,
     "seconds": 1.84
   },
-  "v0feecd77e2": {
-    "take": 1,
-    "seconds": 2.16
-  },
-  "va2287aa447": {
-    "take": 1,
-    "seconds": 2.08
-  },
-  "v0683217e12": {
-    "take": 1,
-    "seconds": 2.0
-  },
-  "v16f8881b17": {
-    "take": 1,
-    "seconds": 1.12
-  },
-  "v4975fda02b": {
-    "take": 1,
-    "seconds": 2.24
-  },
-  "vd940e07ea6": {
-    "take": 1,
-    "seconds": 1.36
-  },
-  "v1a5396002a": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "v8eb39b96fa": {
-    "take": 1,
-    "seconds": 1.76
-  },
-  "va29b2b9755": {
-    "take": 1,
-    "seconds": 1.52
-  },
   "v99293f6b91": {
     "take": 1,
     "seconds": 1.68
-  },
-  "veefb1cd1a6": {
-    "take": 1,
-    "seconds": 2.32
-  },
-  "v3fb31364d2": {
-    "take": 1,
-    "seconds": 2.48
-  },
-  "v2e1316fa45": {
-    "take": 1,
-    "seconds": 1.92
   },
   "vf724b3521e": {
     "take": 1,
     "seconds": 1.52
   },
-  "vbf7ddeb1a3": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v7d8735ec0b": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "v8a5b2bf355": {
-    "take": 1,
-    "seconds": 1.44
-  },
   "vc29e6dfbaa": {
     "take": 1,
     "seconds": 2.32
-  },
-  "v01d6acd8b4": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v8fe357e722": {
-    "take": 1,
-    "seconds": 2.88
-  },
-  "vfd210df043": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "vba0da7acb6": {
-    "take": 1,
-    "seconds": 1.28
-  },
-  "va34fe5b0ef": {
-    "take": 1,
-    "seconds": 1.2
-  },
-  "v4cdda2402a": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "va9c7dd2ba3": {
-    "take": 1,
-    "seconds": 1.44
-  },
-  "v1a211e1a9c": {
-    "take": 1,
-    "seconds": 2.0
-  },
-  "v703e65453a": {
-    "take": 1,
-    "seconds": 1.84
-  },
-  "vee908a1827": {
-    "take": 1,
-    "seconds": 2.08
-  },
-  "vbe4222c4e1": {
-    "take": 1,
-    "seconds": 1.92
-  },
-  "vf23b033684": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "vd7d48e24cb": {
-    "take": 1,
-    "seconds": 1.92
-  },
-  "v72b787a82e": {
-    "take": 1,
-    "seconds": 1.28
-  },
-  "vbf811ca4a8": {
-    "take": 1,
-    "seconds": 2.72
-  },
-  "v87943d30ff": {
-    "take": 1,
-    "seconds": 1.36
-  },
-  "v77e85f6554": {
-    "take": 1,
-    "seconds": 2.24
-  },
-  "vc860ab03bd": {
-    "take": 1,
-    "seconds": 1.6
-  },
-  "ve4b0184774": {
-    "take": 1,
-    "seconds": 2.0
   },
   "ve2dbca61c7": {
     "take": 1,
@@ -2255,10 +1871,6 @@
     "take": 1,
     "seconds": 2.48
   },
-  "v750607c265": {
-    "take": 1,
-    "seconds": 2.48
-  },
   "v987a5efc21": {
     "take": 1,
     "seconds": 2.64
@@ -2293,7 +1905,7 @@
   },
   "v5f4aafc467": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v954c14669e": {
     "take": 1,
@@ -2363,10 +1975,6 @@
     "take": 1,
     "seconds": 1.36
   },
-  "ve93ea9eacd": {
-    "take": 1,
-    "seconds": 1.36
-  },
   "vf53f1a1e01": {
     "take": 1,
     "seconds": 2.08
@@ -2383,10 +1991,6 @@
     "take": 1,
     "seconds": 1.12
   },
-  "v637a08ddac": {
-    "take": 1,
-    "seconds": 0.8
-  },
   "v0e6945e1c0": {
     "take": 1,
     "seconds": 1.44
@@ -2401,7 +2005,7 @@
   },
   "va567ae1615": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v95f54b76a4": {
     "take": 1,
@@ -2414,14 +2018,6 @@
   "v548182783d": {
     "take": 1,
     "seconds": 1.6
-  },
-  "vccf3ff6fb0": {
-    "take": 1,
-    "seconds": 1.76
-  },
-  "v832efe7a2c": {
-    "take": 1,
-    "seconds": 2.08
   },
   "v3363409499": {
     "take": 1,
@@ -2449,7 +2045,7 @@
   },
   "vb28070cbca": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "ve8c1e9bd30": {
     "take": 1,
@@ -2593,7 +2189,7 @@
   },
   "va4db4f6323": {
     "take": 1,
-    "seconds": 2.0
+    "seconds": 2
   },
   "v02e2b13fca": {
     "take": 1,
@@ -2614,10 +2210,6 @@
   "va0f68b6488": {
     "take": 1,
     "seconds": 2.16
-  },
-  "v26e9028c09": {
-    "take": 1,
-    "seconds": 0.96
   },
   "v5993677c86": {
     "take": 1,
@@ -2754,10 +2346,6 @@
   "vc060214ef1": {
     "take": 1,
     "seconds": 1.04
-  },
-  "va4c3e38a97": {
-    "take": 1,
-    "seconds": 1.36
   },
   "v9a0f2d6f54": {
     "take": 1,

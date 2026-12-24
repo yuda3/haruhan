@@ -16,6 +16,7 @@ export interface Theme {
 /** 「練習」に並べるテーマ。 */
 export const THEMES: Theme[] = [
   { id: 'basic', title: '基本フレーズ', note: 'あいさつや、よく使う表現', icon: 'bubble', tint: 'mint' },
+  { id: 'idiom', title: '慣用句・ことわざ', note: '体の言葉やことわざ、四字熟語', icon: 'book', tint: 'coral' },
   { id: 'travel_daily', title: '旅行・お店', note: '旅行、買い物、困ったときの表現', icon: 'bag', tint: 'butter' },
   { id: 'vlive', title: 'ライブ配信', note: '配信でよく聞く表現', icon: 'play', tint: 'sky' },
   { id: 'kpop_gratitude', title: '感謝を伝える', note: 'アイドルに感謝を伝える表現', icon: 'gift', tint: 'lavender' },

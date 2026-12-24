@@ -29,14 +29,15 @@ export const snsQuestions: Question[] = [
     questionJa: '「今何してる？」',
     question: 'SNSでファンに「今何してる？」と聞く時の自然な表現は？',
     options: [
-      '무엇을 실시합니까?',        // 「何を実施しますか？」業務・軍隊
-      '동작 중입니까?',            // 「動作中ですか？」機械の確認
-      '지금 뭐 해요?',             // ← 正解
-      '활동하나요?'                // 「活動しますか？」カムバ活動の話になる
+      '지금 뭐 해요?',
+      '지금 어디 가요?',
+      '지금 몇 시예요?',
+      '지금 누구 와요?',
     ],
-    correctAnswer: 2,
-    explanation: '「지금 뭐 해요?」が日常会話として自然です。',
-    detailedExplanation: '실시・동작は機械的・業務的な硬い表現です。カジュアルに近況を聞くなら「뭐 해?」「뭐 해요?」が正解です。',
+    correctAnswer: 0,
+    explanation: '「뭐 해요?」は「何していますか？」です。',
+    detailedExplanation:
+      '友達には「뭐 해?」と言います。어디 가요?(どこに行きますか？)、몇 시예요?(何時ですか？)。',
     usage: 'conversation',
     frequency: 'extremely_high',
     context: 'SNS'

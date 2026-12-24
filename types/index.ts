@@ -16,7 +16,7 @@ export interface Question {
   id: number;
   category: QuizCategory;
   difficulty?: UserLevel; // 問題の難易度（未指定の場合はカテゴリのデフォルト難易度を使用）
-  questionJa: string;
+  questionJa?: string;
   question: string;
   options: string[];
   correctAnswer: number;
@@ -30,7 +30,6 @@ export interface Question {
   usage?: 'greeting' | 'cheering' | 'reaction' | 'thanks' | 'closing' | 'interaction' | 'QA' | 'announcement' | 'update' | 'reassurance' | 'gratitude' | 'apology' | 'response' | 'promise' | 'request' | 'conversation' | 'mukbang';
   emotion?: 'happy' | 'excited' | 'moved' | 'longing' | 'surprise' | 'love' | 'grateful' | 'caring' | 'determined';
   formality?: 'casual' | 'polite' | 'formal';
-  realExample?: string; // "BTS V LIVE 2024.3" など
 }
 
 /** 結果画面で読み返す1つの表現。 */
@@ -44,6 +43,7 @@ export interface Expression {
 
 export type QuizCategory =
   | 'basic'       // 基本フレーズ
+  | 'idiom'       // 慣用句・ことわざ
   // K-POP関連カテゴリ
   | 'vlive'       // V LIVE
   | 'kpop_gratitude'  // K-POP感謝表現

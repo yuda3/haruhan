@@ -47,10 +47,10 @@ export const reactionsQuestions: Question[] = [
     questionJa: '感動した',
     question: 'ファンのイベントなどに感動して「感動しました」と言う時は？',
     options: [
-      '감동받았어요',             // ← 正解
-      '감격스럽습니다',           // 「感激であります」受賞スピーチ風
-      '감정했습니다',             // 「鑑定しました」
-      '인상했습니다'              // 「引き上げました（料金など）」
+      '감동받았어요',
+      '상처받았어요',
+      '선물받았어요',
+      '사랑받았어요',
     ],
     correctAnswer: 0,
     explanation: '「감동받았어요(感動を受けました)」が最も自然な表現です。',
@@ -85,12 +85,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: 'かっこいい',
     question: 'パフォーマンスを見て「かっこいい！」と言う時は？',
     options: [
-      '미남이시네요',             // 「イケメンですね」ドラマタイトル風
-      '멋져요!',                 // ← 正解
-      '잘생김!',                 // 名詞「イケメンさ」
-      '용감해요!'                // 「勇敢です」ヒーロー
+      '멋져요!',
+      '예뻐요!',
+      '무서워요!',
+      '맛있어요!',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「멋져요(モッチョヨ)」が外見や行動を褒める最高の言葉です。',
     detailedExplanation: '멋있다/멋지다は、顔だけでなくダンスや振る舞い、服装など全てが「イケてる」時に使えます。',
     usage: 'reaction',
@@ -104,12 +104,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '泣きそう',
     question: '感情が込み上げて「泣きそう（グッとくる）」という表現は？',
     options: [
-      '통곡해요',                 // 「痛哭（号泣）します」葬式など
-      '울컥해요',                 // ← 正解 (感情が喉元まで上がる)
-      '오열해요',                 // 「嗚咽します」激しく泣く
-      '비통해요'                  // 「悲痛です」
+      '울컥해요',
+      '심심해요',
+      '어색해요',
+      '답답해요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「울컥해요(ウルコケヨ)」は、急に涙が出そうになる瞬間を表します。',
     detailedExplanation: '実際に泣く前の「グッとくる」「こみ上げる」というニュアンスで、感動的な場面で頻繁に使われます。',
     usage: 'reaction',
@@ -123,14 +123,15 @@ export const reactionsQuestions: Question[] = [
     questionJa: '心が温かい',
     question: '「心が温かくなります（ほっこりする）」という表現は？',
     options: [
-      '마음이 뜨거워요',           // 「心が熱い（情熱的）」
-      '마음이 훈훈해요',           // ← 正解 (ほのぼの、ほっこり)
-      '마음이 미지근해요',         // 「心がぬるい」中途半端
-      '심장이 발열해요'            // 「心臓が発熱します」医学的
+      '마음이 훈훈해요',
+      '마음이 급해요',
+      '마음이 무거워요',
+      '마음이 아파요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「훈훈하다(フヌナダ)」が「ほのぼのする、温かい」というニュアンスです。',
-    detailedExplanation: '優しいエピソードやファンの善行を聞いた時に使います。뜨겁다(熱い)は情熱や怒りに近いです。',
+    detailedExplanation:
+      '心が温まる話を聞いたときに使います。마음이 급하다(気持ちが焦る)、무겁다(重い)、아프다(痛い)。',
     usage: 'reaction',
     frequency: 'high',
     emotion: 'moved'
@@ -163,10 +164,10 @@ export const reactionsQuestions: Question[] = [
     questionJa: '幸せ',
     question: '「とても幸せです」の強調表現として自然なのは？',
     options: [
-      '너무 행복해요',             // ← 正解
-      '과도하게 행복해요',         // 「過度に幸せです」不自然
-      '지극히 행복해요',           // 「至極幸せです」文語的
-      '행복함이 발생했어요'        // 「幸福感が発生しました」事務的
+      '너무 행복해요',
+      '조금 행복해요',
+      '다시 행복해요',
+      '아직 행복해요',
     ],
     correctAnswer: 0,
     explanation: '「너무(ノム)」を付けるのが最も一般的です。',
@@ -182,14 +183,15 @@ export const reactionsQuestions: Question[] = [
     questionJa: '楽しい！',
     question: 'テンションが上がって「楽しい！ノリノリだ！」という時は？',
     options: [
-      '신나요!',                 // ← 正解
-      '유쾌해요!',               // 「愉快です」やや堅い
-      '흥미로워요!',             // 「興味深いです」知的
-      '웃겨요!'                  // 「笑えます/面白いです」
+      '신나요!',
+      '지쳐요!',
+      '졸려요!',
+      '떨려요!',
     ],
     correctAnswer: 0,
     explanation: '「신나요!(シンナヨ)」はワクワクして体が動くような楽しさを表します。',
-    detailedExplanation: 'コンサートや楽しいゲームの最中に使います。재밌어요は「面白い」、신나요は「ハイテンション」なニュアンス。',
+    detailedExplanation:
+      'ライブや遊園地などで、気分が盛り上がったときに使います。지치다(疲れる)、졸리다(眠い)、떨리다(緊張する)。',
     usage: 'reaction',
     frequency: 'extremely_high',
     emotion: 'happy'
@@ -201,12 +203,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '最高',
     question: '親指を立てながら「最高！」と言う時の表現は？',
     options: [
-      '최상!',                   // 「最上」等級など
-      '최고!',                   // ← 正解
-      '정상!',                   // 「頂上」山など
-      '일등!'                    // 「一等」順位
+      '최고!',
+      '최초!',
+      '최신!',
+      '최소!',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「최고(チェゴ)」が最も一般的です。',
     detailedExplanation: '「우리 아미 최고!(ウリARMY最高！)」のように、ファンやメンバーを称える時に使います。',
     usage: 'reaction',
@@ -220,12 +222,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '夢みたい',
     question: '良いことがあって「夢みたいです」と言う時は？',
     options: [
-      '수면 중 같아요',            // 「睡眠中のようです」
-      '꿈만 같아요',               // ← 正解
-      '환각 같아요',               // 「幻覚のようです」危険
-      '악몽 같아요'                // 「悪夢のようです」悪い意味
+      '꿈만 같아요',
+      '꿈을 꿨어요',
+      '꿈이 많아요',
+      '꿈에서 깼어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「꿈만 같아요(クムマン カタヨ)」は「ただ夢のようだ」という感極まった表現です。',
     detailedExplanation: '1位を獲った時や、大きな会場でコンサートをした時などに使われます。',
     usage: 'reaction',
@@ -236,15 +238,14 @@ export const reactionsQuestions: Question[] = [
     id: 512,
     category: 'reactions',
     difficulty: 'intermediate',
-    questionJa: '信じられない',
-    question: '「信じられません（信じたくありません）」という強い否定ではなく、驚きを表す表現は？',
+    question: '驚いて「信じられません（実感がわきません）」と言うときは？',
     options: [
-      '불신합니다',               // 「不信します」疑う
-      '믿기지 않아요',             // ← 正解 (信じられないほどすごい)
-      '신용할 수 없어요',          // 「信用できません」金銭・ビジネス
-      '사기 같아요'                // 「詐欺みたいです」犯罪
+      '믿기지 않아요',
+      '잊히지 않아요',
+      '보이지 않아요',
+      '믿고 있어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「믿기지 않아요(ミッキジ アナヨ)」は、現実だと思えないほど驚いているニュアンスです。',
     detailedExplanation: '「믿을 수 없어요」も使えますが、「믿기지 않아요」の方が「実感が湧かない」というニュアンスが強いです。',
     usage: 'reaction',
@@ -258,12 +259,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '鳥肌',
     question: '歌が上手すぎて「鳥肌が立った」と言う時は？',
     options: [
-      '닭살 돋았어요',             // 恋愛の甘い雰囲気で使うことが多い
-      '소름 돋았어요',             // ← 正解 (感動・恐怖・驚き)
-      '오한이 들어요',             // 「悪寒がします」風邪
-      '피부가 일어났어요'          // 「皮膚が起きました」文字通りすぎる
+      '소름 돋았어요',
+      '눈물 났어요',
+      '목 쉬었어요',
+      '힘 빠졌어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「소름(ソルム)」が圧倒的な実力や感動に対する「鳥肌」です。',
     detailedExplanation: '닭살(鳥肌)は、カップルのイチャイチャを見て「うわ〜寒い」となる時によく使います。感動の場合は「소름」が適切です。',
     usage: 'reaction',
@@ -298,10 +299,10 @@ export const reactionsQuestions: Question[] = [
     questionJa: 'やばい・狂ってる',
     question: 'かっこよすぎて「おかしくなりそう（やばい）」というスラングは？',
     options: [
-      '미쳤다',                   // ← 正解
-      '돌았다',                   // 「頭が回った」悪い意味が強い
-      '정신 나갔다',               // 「精神が出た」悪口
-      '환자다'                    // 「患者だ」
+      '미쳤다',
+      '지쳤다',
+      '다쳤다',
+      '망쳤다',
     ],
     correctAnswer: 0,
     explanation: '「미쳤다(ミチョッタ)」は直訳すると「狂った」ですが、今は「最高・やばい」の意味で褒め言葉として使います。',
@@ -355,12 +356,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '心に響く',
     question: '歌詞や言葉が「心に響きました（届きました）」は？',
     options: [
-      '마음에 도착했어요',         // 「心に到着しました」不自然
-      '마음에 와 닿았어요',        // ← 正解
-      '심장을 때렸어요',           // 「心臓を殴りました」物理的・痛そう
-      '가슴을 찔렀어요'            // 「胸を刺しました」図星をつかれた時
+      '마음에 와 닿았어요',
+      '마음에 안 들었어요',
+      '마음이 바뀌었어요',
+      '마음을 정했어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「와 닿다(来て触れる＝届く)」が心に響くという表現です。',
     detailedExplanation: '「가사가 마음에 와 닿았어요(歌詞が心に響きました)」は感想を伝える時の定番フレーズです。',
     usage: 'reaction',
@@ -374,12 +375,12 @@ export const reactionsQuestions: Question[] = [
     questionJa: '言葉が出ない',
     question: 'あまりの感動や驚きで「言葉が出ない（言葉に詰まる）」は？',
     options: [
-      '묵비권을 행사합니다',       // 「黙秘権を行使します」警察
-      '말문이 막혀요',             // ← 正解
-      '음소거 됐어요',             // 「ミュートになりました」機械
-      '입을 봉인했어요'            // 「口を封印しました」
+      '말문이 막혀요',
+      '길이 막혀요',
+      '코가 막혀요',
+      '목이 막혀요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「말문이 막히다(言葉の門が塞がる)」は、言葉が出てこない状態を表す慣用句です。',
     detailedExplanation: '「너무 좋아서 말문이 막혀요(良すぎて言葉が出ません)」のように使います。',
     usage: 'reaction',

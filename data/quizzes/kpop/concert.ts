@@ -29,14 +29,15 @@ export const concertQuestions: Question[] = [
     questionJa: '会いたかった',
     question: '「みなさんにとても会いたかったです」は韓国語で？',
     options: [
-      '여러분이 보고 싶지 않았어요', // 보고 싶지 않다 (오답: 会いたくなかった)
-      '여러분을 보고 싶었어요',       // 문법적으로 맞지만 3번이 더 자연스러움 (함정)
-      '여러분 너무 보고 싶었어요',     // 정답 (가장 자연스러운 구어체)
-      '여러분 보지 마세요'           // 보지 마라 (오답: 見ないでください)
+      '여러분 너무 보고 싶었어요',
+      '여러분 정말 오래 기다렸어요',
+      '여러분 정말 잘 지냈어요',
+      '여러분 노래 정말 잘해요',
     ],
-    correctAnswer: 2,
+    correctAnswer: 0,
     explanation: '「보고 싶었어요（会いたかったです）」に強調の「너무（とても）」をつけるのが自然です。',
-    detailedExplanation: '「보고 싶지 않았어요」は会いたくなかったという意味になります。ステージでは感情を込めて「너무 보고 싶었어요!」と叫ぶことが多いです。',
+    detailedExplanation:
+      '「너무」はもともと「〜すぎる」の意味ですが、会話では「とても」として、よいことにもよく使います。',
     usage: 'greeting',
     frequency: 'extremely_high',
     context: 'concert',
@@ -49,10 +50,10 @@ export const concertQuestions: Question[] = [
     questionJa: '来てくれて',
     question: '「来てくれてありがとうございます」として正しい表現は？',
     options: [
-      '와주셔서 감사합니다',     // 정답
-      '가주셔서 감사합니다',     // 가다 (오답: 行ってくれて)
-      '오지 말아주세요',        // 오지 마라 (오답: 来ないでください)
-      '와주셔서 죄송합니다'      // 죄송 (오답: 来てくれて申し訳ありません)
+      '와주셔서 감사합니다',
+      '가주셔서 감사합니다',
+      '들어 주셔서 감사합니다',
+      '기다려 주셔서 감사합니다',
     ],
     correctAnswer: 0,
     explanation: '「오다（来る）」の敬語表現「와주셔서（来てくださって）」を使います。',
@@ -68,12 +69,12 @@ export const concertQuestions: Question[] = [
     questionJa: '待たせてごめん',
     question: '久しぶりのコンサートで「お待たせしました」と言うときは？',
     options: [
-      '기다리지 마세요',       // (오답: 待たないでください)
-      '오래 기다리셨죠?',      // 정답
-      '빨리 가세요',           // (오답: 早く行ってください)
-      '기다리게 해서 잘했어요'  // (오답: 待たせてよくやりました)
+      '오래 기다리셨죠?',
+      '오래 걸리셨죠?',
+      '많이 드셨죠?',
+      '잘 들리시죠?',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「오래 기다리셨죠?（長く待ちましたよね？）」が、ファンへの配慮を示す定番フレーズです。',
     detailedExplanation: '直訳の「기다리게 해서 미안해요（待たせてごめんなさい）」も使いますが、疑問形で共感を求める「오래 기다리셨죠?」の方がライブのMCではよく使われます。',
     usage: 'apology',
@@ -87,14 +88,15 @@ export const concertQuestions: Question[] = [
     questionJa: '夢みたい',
     question: '「夢のようです」と感激を表す表現は？',
     options: [
-      '꿈이 아니에요',     // (오답: 夢ではありません)
-      '졸려요',           // (오답: 眠いです)
-      '꿈만 같아요',       // 정답
-      '악몽 같아요'        // (오답: 悪夢のようです)
+      '꿈만 같아요',
+      '꿈이 있어요',
+      '꿈을 이뤘어요',
+      '꿈에 나왔어요',
     ],
-    correctAnswer: 2,
+    correctAnswer: 0,
     explanation: '「꿈（夢）」＋「만（〜だけ）」＋「같아요（ようです）」で、夢を見ているようだという意味になります。',
-    detailedExplanation: '大きな会場が埋まった時や、サプライズがあった時によく使われる感動の表現です。「악몽（悪夢）」と言わないように注意！',
+    detailedExplanation:
+      '꿈이 있어요(夢があります)、꿈을 이뤘어요(夢をかなえました)、꿈에 나왔어요(夢に出てきました)。',
     usage: 'reaction',
     frequency: 'high',
     context: 'concert',
@@ -109,10 +111,10 @@ export const concertQuestions: Question[] = [
     questionJa: 'ファイト',
     question: '応援する時の「頑張れ！」に当たる韓国語は？',
     options: [
-      '화이팅 (파이팅)',    // 정답
-      '하지 마',           // (오답: やめて)
-      '조용히 해',         // (오답: 静かにして)
-      '집에 가'            // (오답: 家に帰れ)
+      '화이팅 (파이팅)',
+      '건배',
+      '축하해',
+      '조용히 해',
     ],
     correctAnswer: 0,
     explanation: '英語のFightingから来た「화이팅（ファイティン）」や「파이팅」を使います。',
@@ -146,17 +148,17 @@ export const concertQuestions: Question[] = [
     id: 807,
     category: 'concert',
     difficulty: 'beginner',
-    questionJa: '愛してる',
-    question: '「愛してる」の表現として、コンサートで不自然なものは？',
+    question: '「永遠に愛するよ」は？',
     options: [
-      '사랑해',            // (반말: OK)
-      '사랑해요',          // (존댓말: OK)
-      '사랑합니다',        // (격식체: OK)
-      '사랑하지 마세요'     // (오답: 愛さないでください)
+      '영원히 사랑할게',
+      '영원히 기억할게',
+      '계속 기다릴게',
+      '먼저 갈게',
     ],
-    correctAnswer: 3,
-    explanation: '「사랑하지 마세요」は「愛さないでください」という意味になり、コンサートでは使いません。',
-    detailedExplanation: 'コンサートでは、タメ口の「사랑해!」や丁寧な「사랑해요!」のどちらもよく使われます。',
+    correctAnswer: 0,
+    explanation: '「영원히」は「永遠に」、「사랑할게」は「愛するよ」です。',
+    detailedExplanation:
+      '기억하다(覚えている)、계속(ずっと)、먼저(先に)。ていねいに言うなら「영원히 사랑할게요」。',
     usage: 'cheering',
     frequency: 'extremely_high',
     context: 'concert',
@@ -169,12 +171,12 @@ export const concertQuestions: Question[] = [
     questionJa: '声援を送る',
     question: '「叫べー！（声を上げろ）」と観客を煽る時の決まり文句は？',
     options: [
-      '조용히 해 주세요',    // (오답: 静かにしてください)
-      '소리 질러',          // 정답
-      '노래 불러',          // (오답: 歌って - ※合唱とは違う)
-      '입을 열어'           // (오답: 口を開けて - ※不自然)
+      '소리 질러',
+      '조용히 해',
+      '자리에 앉아',
+      '손 내려',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「Make some noise」にあたる韓国語の決まり文句は「소리 질러（ソリ チッロ）」です。',
     detailedExplanation: '直訳の「큰 소리로 불러 주세요」は使いません。アーティストが「소리 질러!」と言ったら、観客は「ワァー！」と歓声で返します。',
     usage: 'request',
@@ -188,12 +190,12 @@ export const concertQuestions: Question[] = [
     questionJa: '一緒に歌おう',
     question: '一緒に歌ってほしい時、アーティストは何と言いますか？',
     options: [
-      '듣기만 하세요',       // (오답: 聞く「だけ」にしてください)
-      '같이 불러요',         // 정답
-      '혼자 부를게요',       // (오답: 一人で歌いますね)
-      '집에 가서 부르세요'    // (오답: 家に帰って歌ってください)
+      '같이 불러요',
+      '같이 봐요',
+      '같이 먹어요',
+      '같이 찍어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「같이（一緒に）」＋「부르다（歌う）」で「같이 불러요（カチ プルロヨ）」と言います。',
     detailedExplanation: '「다 같이!（みんな一緒に！）」という掛け声もよく使われます。',
     usage: 'request',
@@ -209,10 +211,10 @@ export const concertQuestions: Question[] = [
     questionJa: '楽しかった',
     question: '「今日のコンサートは楽しかったです」は？',
     options: [
-      '오늘 즐거웠어요',      // 정답
-      '오늘 슬펐어요',        // (오답: 今日は悲しかったです)
-      '오늘 무서웠어요',      // (오답: 今日は怖かったです)
-      '오늘 지루했어요'       // (오답: 今日は退屈でした)
+      '오늘 즐거웠어요',
+      '오늘 슬펐어요',
+      '오늘 추웠어요',
+      '오늘 바빴어요',
     ],
     correctAnswer: 0,
     explanation: '「즐거웠어요（楽しかったです）」や「재밌었어요（面白かったです）」を使います。',
@@ -229,12 +231,12 @@ export const concertQuestions: Question[] = [
     questionJa: 'また会おう',
     question: '別れの挨拶。「また会いましょう」は？',
     options: [
-      '다시는 보지 말아요',    // (오답: 二度と会わないようにしましょう)
-      '또 만나요',            // 정답
-      '저를 잊어 주세요',      // (오답: 私を忘れてください)
-      '안녕히 주무세요'        // (오답: おやすみなさい - ※寝る時)
+      '또 만나요',
+      '또 먹어요',
+      '또 불러요',
+      '또 시작해요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「또（また）」＋「만나요（会いましょう）」を使います。',
     detailedExplanation: '「다시 만나요（再び会いましょう）」も同じ意味でよく使われます。',
     usage: 'closing',
@@ -248,12 +250,12 @@ export const concertQuestions: Question[] = [
     questionJa: '気をつけて帰って',
     question: 'ファンに「気をつけて帰ってね」と言う時は？',
     options: [
-      '위험하게 가세요',       // (오답: 危険に帰ってください)
-      '조심히 가세요',         // 정답
-      '천천히 오세요',         // (오답: ゆっくり「来て」ください)
-      '뛰어 가세요'            // (오답: 走って行ってください)
+      '조심히 가세요',
+      '천천히 드세요',
+      '빨리 오세요',
+      '조용히 하세요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「조심히（気をつけて・慎重に）」＋「가세요（行ってください＝帰ってください）」と言います。',
     detailedExplanation: '韓国では「帰る」という動詞の代わりに、去っていく相手には「가세요（行ってください）」を使うのが一般的です。',
     usage: 'closing',
@@ -287,12 +289,12 @@ export const concertQuestions: Question[] = [
     questionJa: '忘れない',
     question: '「この瞬間を忘れません」は？',
     options: [
-      '이 순간을 잊을게요',     // (오답: この瞬間を忘れますね)
-      '이 순간을 잊지 않을게요', // 정답
-      '기억하고 싶지 않아요',   // (오답: 記憶したくありません)
-      '지금 잊어버렸어요'       // (오답: 今忘れてしまいました)
+      '이 순간을 잊지 않을게요',
+      '이 순간을 기다렸어요',
+      '이 순간을 찍을게요',
+      '이 약속을 잊지 않을게요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「잊다（忘れる）」の否定形「잊지 않다（忘れない）」を使います。',
     detailedExplanation: '「평생 기억할게요（一生記憶します＝一生忘れません）」という表現も感動的な場面で使われます。',
     usage: 'closing',

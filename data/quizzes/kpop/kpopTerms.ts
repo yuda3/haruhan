@@ -167,7 +167,8 @@ export const kpopTermsQuestions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: '「초동(チョドン)」はファンの火力を測る最も重要な指標の一つです。',
-    detailedExplanation: '正式には「초기 동원(初期動員)」の略と言われます。「초동 하프 밀리언(初動ハーフミリオン)」のように使われます。',
+    detailedExplanation:
+      '「초동」は漢字で「初動」。「초동 판매량（初動販売量）」のように使います。発売日から一週間の売り上げを指します。',
     usage: 'conversation',
     frequency: 'high',
     context: 'SNS'

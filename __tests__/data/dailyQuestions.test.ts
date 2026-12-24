@@ -43,7 +43,7 @@ describe('今日の問題', () => {
   });
 
   it('どの日にもテーマの説明がある', () => {
-    expect(DAILY_UNITS).toHaveLength(3);
+    expect(DAILY_UNITS).toHaveLength(4);
     DAILY_UNITS.flat().forEach((u) => expect(u.title && u.canDo && u.point).toBeTruthy());
   });
 

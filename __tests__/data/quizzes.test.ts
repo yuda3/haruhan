@@ -22,6 +22,23 @@ describe('テーマの問題', () => {
     });
   });
 
+  it('選択肢は4つとも別で、答えだけが韓国語や疑問文になっていない', () => {
+    const alone = (options: string[], answer: string, test: RegExp) =>
+      test.test(answer) && options.filter((o) => test.test(o)).length === 1;
+    quizQuestions.forEach((q) => {
+      const options = q.options.map((o) => o.trim());
+      const answer = options[q.correctAnswer];
+      expect({ key: questionKey(q), size: new Set(options).size }).toEqual({ key: questionKey(q), size: 4 });
+      expect({ key: questionKey(q), odd: alone(options, answer, /[?？]$/) || alone(options, answer, /[가-힣]/) })
+        .toEqual({ key: questionKey(q), odd: false });
+      expect(options.join()).not.toMatch(/모두 (쓸|정답)|すべて(正|使)/);
+    });
+  });
+
+  it('問題文と解説は日本語で書く（例文は「」か（）に入れる）', () => {
+    quizQuestions.forEach((q) => expect(q.question.replace(/「[^」]*」|[(（][^)）]*[)）]/g, '')).not.toMatch(/[가-힣]/));
+  });
+
   it('選択肢をまぜても、正解は変わらない', () => {
     const picked = pickQuestions(quizQuestions, quizQuestions.length);
     expect(picked).toHaveLength(quizQuestions.length);

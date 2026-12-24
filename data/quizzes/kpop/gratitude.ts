@@ -7,39 +7,38 @@ export const kpopGratitudeQuestions: Question[] = [
     id: 400,
     category: 'kpop_gratitude',
     difficulty: 'beginner',
-    questionJa: '基本の感謝',
-    question: 'ライブ配信中、ファンに軽く「ありがとう」と言う時の自然な表現は？',
+    question: '「ありがとうございます」は韓国語で？',
     options: [
-      '감사드립니다',              // (격식: 뉴스 앵커 느낌)
-      '감사합니다',                // 정답 (가장 무난함)
-      '성은이 망극하옵니다',        // (사극 말투: 왕에게 하는 말)
-      '수고하세요'                 // (오답: 일을 시킬 때/헤어질 때)
+      '감사합니다',
+      '축하합니다',
+      '미안합니다',
+      '반갑습니다',
     ],
-    correctAnswer: 1,
-    explanation: '「감사합니다」が最も標準的です。「감사드립니다」は少し堅く聞こえることがあります。',
-    detailedExplanation: 'ライブ配信のような少しカジュアルな場では、あまり堅苦しくない「감사합니다」や「고마워요」がよく使われます。',
+    correctAnswer: 0,
+    explanation: '「감사합니다」は、いつでも使えるお礼の言葉です。',
+    detailedExplanation:
+      '축하합니다(おめでとうございます)、미안합니다(すみません)、반갑습니다(お会いできてうれしいです)。親しみをこめるなら「고마워요」。',
     context: 'V LIVE',
     usage: 'gratitude',
     frequency: 'extremely_high',
     formality: 'polite',
-    realExample: 'ほぼ全アイドル共通'
   },
 
   {
     id: 401,
     category: 'kpop_gratitude',
     difficulty: 'beginner',
-    questionJa: '強調の感謝',
-    question: 'コンサート後、SNSで「本当にありがとうございました」と投稿する時は？',
+    question: '「本当にありがとうございます」は？',
     options: [
-      '진짜 감사합니다',           // (조금 가벼운 표현)
-      '정말 감사합니다',           // 정답 (진정성 있고 정중함)
-      '참 감사합니다',             // (약간 어색한 강조)
-      '매우 감사합니다'            // (문어체: 편지나 글에서 주로 사용)
+      '정말 감사합니다',
+      '정말 축하합니다',
+      '정말 죄송합니다',
+      '정말 반갑습니다',
     ],
-    correctAnswer: 1,
-    explanation: '「정말（本当に）」が最も自然で、感情がこもった表現として頻繁に使われます。',
-    detailedExplanation: '「진짜」は少しカジュアル、「매우」は書き言葉のニュアンスが強いです。SNSでは「정말」がベストです。',
+    correctAnswer: 0,
+    explanation: '「정말」は「本当に」です。',
+    detailedExplanation:
+      '「진짜 감사합니다」とも言います。「진짜」のほうが、くだけた感じになります。',
     usage: 'gratitude',
     frequency: 'extremely_high',
     emotion: 'grateful',
@@ -51,17 +50,17 @@ export const kpopGratitudeQuestions: Question[] = [
     id: 402,
     category: 'kpop_gratitude',
     difficulty: 'beginner',
-    questionJa: '量を強調',
-    question: '「（愛を）たくさんくださってありがとうございます」と言う時は？',
+    question: '「たくさん愛してくださってありがとうございます」は？',
     options: [
-      '무겁게 감사합니다',         // (오답: 重く)
-      '많이 감사합니다',           // 정답
-      '높게 감사합니다',           // (오답: 高く)
-      '넓게 감사합니다'            // (오답: 広く)
+      '많이 사랑해 주셔서 감사합니다',
+      '많이 기다려 주셔서 감사합니다',
+      '많이 도와주셔서 감사합니다',
+      '많이 불러 주셔서 감사합니다',
     ],
-    correctAnswer: 1,
-    explanation: '感謝の大きさや量は「많이（たくさん）」で表現します。',
-    detailedExplanation: '「사랑을 많이 주셔서 감사합니다（愛をたくさんくださって〜）」の略としてよく使われます。',
+    correctAnswer: 0,
+    explanation: '「사랑하다（愛する）」＋「아/어 주셔서（〜てくださって）」です。',
+    detailedExplanation:
+      '作品や歌をたくさん楽しんでもらったときの、お礼の決まり文句です。',
     usage: 'gratitude',
     frequency: 'very_high',
     context: 'concert',
@@ -87,7 +86,6 @@ export const kpopGratitudeQuestions: Question[] = [
     frequency: 'extremely_high',
     context: 'V LIVE',
     formality: 'polite',
-    realExample: 'デビュー記念日、周年記念'
   },
 
   {
@@ -97,19 +95,19 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: '心がいっぱい',
     question: '1位の感想で「感謝の気持ちでいっぱいです」と言う時は？',
     options: [
-      '감사한 마음이 터질 것 같아요', // (조금 과격하지만 쓸 수는 있음: 爆発しそうです)
-      '감사한 마음 가득해요',      // 정답
-      '감사한 마음이 텅 비었어요',   // (오답: 空っぽです)
-      '감사한 마음이 부족해요'      // (오답: 足りません)
+      '감사한 마음이 가득해요',
+      '미안한 마음이 가득해요',
+      '아쉬운 마음이 가득해요',
+      '설레는 마음이 가득해요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「가득하다（いっぱいだ）」を使って、心が満たされていることを表現します。',
-    detailedExplanation: '感動して言葉が出ない時によく使われる表現です。',
+    detailedExplanation:
+      '미안하다(申し訳ない)、아쉽다(名残惜しい)、설레다(ときめく)。',
     usage: 'gratitude',
     frequency: 'high',
     emotion: 'moved',
     context: 'award_speech',
-    realExample: '音楽番組1位、授賞式'
   },
 
   {
@@ -131,7 +129,6 @@ export const kpopGratitudeQuestions: Question[] = [
     frequency: 'extremely_high',
     context: 'award_speech',
     formality: 'formal',
-    realExample: 'ほぼ全アイドルが使う定番フレーズ'
   },
 
   {
@@ -154,7 +151,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'love',
     context: 'concert',
     formality: 'polite',
-    realExample: 'コンサート終了時の定番'
   },
 
   {
@@ -200,7 +196,6 @@ export const kpopGratitudeQuestions: Question[] = [
     frequency: 'very_high',
     formality: 'formal',
     context: 'award_speech',
-    realExample: 'MAMA、Golden Disc等の授賞式'
   },
 
   {
@@ -244,7 +239,6 @@ export const kpopGratitudeQuestions: Question[] = [
     frequency: 'extremely_high',
     context: 'concert',
     formality: 'polite',
-    realExample: 'カムバックショー、コンサート'
   },
 
   {
@@ -273,15 +267,14 @@ export const kpopGratitudeQuestions: Question[] = [
     id: 412,
     category: 'kpop_gratitude',
     difficulty: 'intermediate',
-    questionJa: '頑張れる理由',
-    question: '「皆さんがいるから頑張れました」と過去を振り返る時は？',
+    question: '「皆さんのおかげで頑張れました」は？',
     options: [
-      '여러분이 없어서 힘냈어요',     // (오답: 皆さんがいなくて頑張りました)
-      '여러분 덕분에 힘낼 수 있었어요', // 정답
-      '여러분이 있어서 포기했어요',    // (오답: 皆さんがいて諦めました)
-      '여러분 때문에 망했어요'        // (오답: 皆さんのせいで失敗しました)
+      '여러분 덕분에 힘낼 수 있었어요',
+      '여러분 덕분에 웃을 수 있었어요',
+      '여러분 덕분에 쉴 수 있었어요',
+      '여러분 덕분에 올 수 있었어요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「힘내다（頑張る/力を出す）」＋「ㄹ 수 있었다（〜できた）」の形です。',
     detailedExplanation: '困難な時期をファンの応援で乗り越えた、という感動的な文脈で使われます。',
     usage: 'gratitude',
@@ -289,7 +282,6 @@ export const kpopGratitudeQuestions: Question[] = [
     context: 'V LIVE',
     emotion: 'moved',
     formality: 'polite',
-    realExample: '困難な時期後のV LIVE'
   },
 
   {
@@ -299,12 +291,12 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: 'エネルギー源',
     question: 'ファンは「私のビタミン（活力の源）」だと言いたい時は？',
     options: [
-      '여러분은 제 약이에요',        // (약: 薬 ※病気みたいに聞こえる)
-      '여러분은 제 비타민이에요',     // 정답
-      '여러분은 제 독이에요',        // (독: 毒)
-      '여러분은 제 병이에요'         // (병: 病気)
+      '여러분은 제 비타민이에요',
+      '여러분은 제 자랑이에요',
+      '여러분은 제 가족이에요',
+      '여러분은 제 선물이에요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: 'K-POPではファンを「비타민（ビタミン）」や「에너지（エネルギー）」に例えることがよくあります。',
     detailedExplanation: '「인간 비타민（人間ビタミン＝見ると元気になる人）」というあだ名もよく使われます。',
     usage: 'gratitude',
@@ -321,10 +313,10 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: '幸せの理由',
     question: '「皆さんのおかげで幸せです」の自然な表現は？',
     options: [
-      '여러분 덕분에 행복해요',     // 정답
-      '여러분 덕분에 불행해요',     // (불행: 不幸です)
-      '여러분 덕분에 우울해요',     // (우울: 憂鬱です)
-      '여러분 덕분에 심심해요'      // (심심: 退屈です)
+      '여러분 덕분에 행복해요',
+      '여러분 덕분에 든든해요',
+      '여러분 덕분에 즐거워요',
+      '여러분 덕분에 유명해요',
     ],
     correctAnswer: 0,
     explanation: '「행복하다（幸せだ）」を使います。最もポジティブな感謝の言葉です。',
@@ -356,7 +348,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'moved',
     context: 'V LIVE',
     formality: 'polite',
-    realExample: '周年記念V LIVE'
   },
 
   {
@@ -379,7 +370,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'moved',
     context: 'V LIVE',
     formality: 'polite',
-    realExample: '困難な時期後の告白'
   },
 
   {
@@ -401,7 +391,6 @@ export const kpopGratitudeQuestions: Question[] = [
     frequency: 'extremely_high',
     context: 'concert',
     formality: 'polite',
-    realExample: 'コンサート開始時の定番'
   },
 
   {
@@ -411,19 +400,18 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: '聴いてくれて',
     question: '「私の歌を聴いてくれてありがとう」は？',
     options: [
-      '제 노래를 불러 줘서 고마워요', // (부르다: 歌ってくれて)',
-      '제 노래를 들어 줘서 고마워요', // 정답
-      '제 노래를 팔아 줘서 고마워요', // (팔다: 売ってくれて)',
-      '제 노래를 꺼 줘서 고마워요'    // (끄다: （再生を）止めて/消してくれて)'
+      '제 노래를 들어 줘서 고마워요',
+      '제 노래를 불러 줘서 고마워요',
+      '제 노래를 기다려 줘서 고마워요',
+      '제 노래를 알려 줘서 고마워요',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '「듣다（聴く）」の活用形「들어 줘서」を使います。',
     detailedExplanation: 'ストリーミングで応援してくれるファンへの感謝表現です。',
     usage: 'gratitude',
     frequency: 'very_high',
     context: 'V LIVE',
     formality: 'polite',
-    realExample: 'カムバック後のV LIVE'
   },
 
   {
@@ -446,7 +434,6 @@ export const kpopGratitudeQuestions: Question[] = [
     context: 'V LIVE',
     emotion: 'moved',
     formality: 'polite',
-    realExample: '兵役復帰後、長期休止後'
   },
 
   // === ADVANCED: 深い感謝・特別な場面 (5問) ===
@@ -471,7 +458,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'moved',
     context: 'award_speech',
     formality: 'polite',
-    realExample: 'MAMA、Golden Disc等の大賞受賞時'
   },
 
   {
@@ -494,7 +480,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'moved',
     context: 'concert',
     formality: 'polite',
-    realExample: '周年記念コンサート'
   },
 
   {
@@ -504,10 +489,10 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: '存在そのものへの感謝',
     question: '「皆さんがいてくれたから、私は生きてこられました」は？',
     options: [
-      '여러분이 있어서 살 수 있었어요',       // 정답
-      '여러분이 있어서 살기 싫었어요',        // (오답: 生きたくなかったです)
-      '여러분이 있어서 죽을 뻔했어요',        // (오답: 死ぬところでした ※冗談や悪い意味)
-      '여러분이 있어서 집에 갔어요'           // (오답: 家に帰りました)
+      '여러분이 있어서 살 수 있었어요',
+      '여러분이 있어서 웃을 수 있었어요',
+      '여러분이 있어서 참을 수 있었어요',
+      '여러분이 있어서 쉴 수 있었어요',
     ],
     correctAnswer: 0,
     explanation: '「살 수 있다（生きることができる）」の過去形で、ファンの存在が生きる力だったことを伝えます。',
@@ -517,7 +502,6 @@ export const kpopGratitudeQuestions: Question[] = [
     emotion: 'moved',
     context: 'V LIVE',
     formality: 'polite',
-    realExample: '深刻な困難後の告白'
   },
 
   {
@@ -527,12 +511,12 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: 'もっと良い姿で',
     question: '「もっと良い姿（成長した姿）で恩返しします」は？',
     options: [
-      '더 좋은 얼굴로 보답하겠습니다',        // (얼굴: 顔 ※整形したように聞こえるかも)
-      '더 좋은 모습으로 보답하겠습니다',      // 정답
-      '더 좋은 몸매로 보답하겠습니다',        // (몸매: 体つき/スタイル)
-      '더 비싼 모습으로 보답하겠습니다'       // (비싼: 高い)
+      '더 좋은 모습으로 보답하겠습니다',
+      '더 좋은 노래로 보답하겠습니다',
+      '더 좋은 무대로 보답하겠습니다',
+      '더 좋은 소식으로 보답하겠습니다',
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     explanation: '韓国語の「모습（姿）」は、外見だけでなく、実力や人間性を含めた「あり方」を指します。',
     detailedExplanation: 'カムバックを約束する際の決まり文句です。「기대해 주세요（期待してください）」とセットで使います。',
     usage: 'gratitude',
@@ -540,7 +524,6 @@ export const kpopGratitudeQuestions: Question[] = [
     context: 'award_speech',
     emotion: 'determined',
     formality: 'formal',
-    realExample: '授賞式の定番締めくくり'
   },
 
   {
@@ -550,10 +533,10 @@ export const kpopGratitudeQuestions: Question[] = [
     questionJa: '生涯の約束',
     question: '「これからもずっと一緒にいましょう」という約束は？',
     options: [
-      '앞으로도 쭉 함께해요',               // 정답
-      '뒤로도 쭉 함께해요',                 // (뒤로: 後ろへ)
-      '옆으로만 가세요',                   // (오답: 横にだけ行ってください)
-      '앞으로는 따로 가요'                 // (오답: これからは別々に行きましょう)
+      '앞으로도 쭉 함께해요',
+      '앞으로도 쭉 연습해요',
+      '지금까지 쭉 함께했어요',
+      '앞으로는 자주 만나요',
     ],
     correctAnswer: 0,
     explanation: '未来を表す「앞으로도（これからも/今後も）」を使います。',
@@ -563,6 +546,5 @@ export const kpopGratitudeQuestions: Question[] = [
     context: 'concert',
     emotion: 'love',
     formality: 'polite',
-    realExample: '周年記念・重要な節目'
   }
 ];

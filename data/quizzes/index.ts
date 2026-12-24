@@ -1,5 +1,6 @@
 import { Question, QuizCategory, QuizResult } from '../../types';
 import { basicQuestions } from './basic';
+import { idiomQuestions } from './idiom';
 import { gratitudeQuestions } from './gratitude';
 import { dailyQuestions } from './daily';
 import { numbersQuestions } from './numbers';
@@ -20,6 +21,7 @@ import {
 
 export const quizQuestions: Question[] = [
   ...basicQuestions,
+  ...idiomQuestions,
   ...gratitudeQuestions,
   ...dailyQuestions,
   ...numbersQuestions,

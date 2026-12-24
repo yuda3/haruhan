@@ -15,7 +15,8 @@ export const slangQuestions: Question[] = [
     ],
     correctAnswer: 0,
     explanation: '英語のLegend。「伝説的」「最高」という意味で使います。',
-    detailedExplanation: '素晴らしいパフォーマンスや写真に対して「今日のステージはレジェンドだ（이번 무대 레전드다）」のように使います。',
+    detailedExplanation:
+      '素晴らしいパフォーマンスや写真に対して「今回のステージはレジェンドだ（이번 무대 레전드다）」のように使います。',
     usage: 'reaction',
     frequency: 'extremely_high',
     context: 'SNS',
@@ -104,7 +105,7 @@ export const slangQuestions: Question[] = [
     category: 'slang',
     difficulty: 'intermediate',
     questionJa: '神・最高',
-    question: '単語の頭につける「갓(ガッ)」の意味は？（例：갓생）',
+    question: '単語の頭につける「갓(ガッ)」の意味は？（例：「갓생」）',
     options: [
       '最高・神レベルの',
       '最悪の',
@@ -198,5 +199,20 @@ export const slangQuestions: Question[] = [
     frequency: 'high',
     context: 'SNS',
     emotion: 'happy'
-  }
+  },
+  {
+    id: 217,
+    category: 'slang',
+    question: '「갑분싸(カップンサ)」の意味は？',
+    options: [
+      '急に場がしらけること',
+      '急に怒りだすこと',
+      '急に人気が出ること',
+      '急に眠くなること',
+    ],
+    correctAnswer: 0,
+    explanation: '「갑자기 분위기 싸해짐（急に雰囲気が冷える）」を縮めた言葉です。',
+    detailedExplanation:
+      '갑자기(急に)、분위기(雰囲気)、싸하다(冷え冷えする)。',
+  },
 ];
