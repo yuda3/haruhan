@@ -8,6 +8,7 @@ import { DailyReview, openReview } from '../utils/dailyReview';
 import { toCurrentDaily } from '../utils/migrateDaily';
 import { COURSE_BY_LEVEL, levelIndex, openDay, startDaily } from '../utils/dailyCourse';
 import { daysBetween, localDate } from '../utils/localDate';
+import { DEFAULT_REMINDERS, ReminderSettings } from '../utils/reminders';
 
 const KEYS = {
   USER: '@user',
@@ -16,6 +17,7 @@ const KEYS = {
   LEARNING_STATS: (userId: string) => `@learning_stats_${userId}`,
   THEME_MODE: '@theme_mode',
   APPEARANCE: '@appearance',
+  REMINDERS: '@reminders',
   LAUNCH_SEEN: '@launch_seen',
   DAILY: (userId: string) => `@daily_${userId}`,
   DAILY_REVIEW: (userId: string) => `@daily_review_${userId}`,
@@ -258,6 +260,21 @@ export const storageService = {
 
   async getAppearance(): Promise<Appearance> {
     return parseAppearance(await AsyncStorage.getItem(KEYS.APPEARANCE));
+  },
+
+  // お知らせ
+  async saveReminders(reminders: ReminderSettings): Promise<void> {
+    await AsyncStorage.setItem(KEYS.REMINDERS, JSON.stringify(reminders));
+  },
+
+  async getReminders(): Promise<ReminderSettings> {
+    try {
+      const raw = await AsyncStorage.getItem(KEYS.REMINDERS);
+      return raw ? { ...DEFAULT_REMINDERS, ...JSON.parse(raw) } : DEFAULT_REMINDERS;
+    } catch (error) {
+      console.error('Error getting reminders:', error);
+      return DEFAULT_REMINDERS;
+    }
   },
 
   // 今日の問題。1日分を終えた次の日に、次の日の分へ進む。休んだり途中でやめたりした日は、同じところから

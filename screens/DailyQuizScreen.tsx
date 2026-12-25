@@ -7,6 +7,7 @@ import { QuestionView } from '../components/QuestionView';
 import { DailyKind, DailyProgress, isDayDone, levelOf, QUESTIONS_PER_STEP, stepLabel } from '../constants/daily';
 import { useTheme } from '../contexts/ThemeContext';
 import { questionsFor } from '../data/dailyQuestions';
+import { syncReminders } from '../services/reminders';
 import { storageService } from '../services/storageService';
 import { positionBefore } from '../utils/dailyCourse';
 import { addMissed } from '../utils/dailyReview';
@@ -63,6 +64,8 @@ export const DailyQuizScreen: React.FC<DailyQuizScreenProps> = ({ kind, onClose 
     setProgress(next);
     try {
       await storageService.saveDaily(next);
+      // 終えたら、今日のお知らせを取り消す
+      if (isDayDone(next)) syncReminders();
       if (!correct) {
         const review = await storageService.getDailyReview();
         await storageService.saveDailyReview(addMissed(review, question.id, localDate()));

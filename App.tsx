@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
@@ -17,6 +18,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoadingIndicator, OPENING_DURATION } from './components/LoadingIndicator';
+import { syncReminders } from './services/reminders';
 import { storageService } from './services/storageService';
 
 // 準備ができるまで、OS が出す静止画の実行画面を残す
@@ -39,6 +41,16 @@ function AppContent() {
   useEffect(() => {
     storageService.getLaunchSeen().then(setLaunchSeen);
   }, []);
+
+  // 開くたびに、お知らせを今の進み具合に合わせる
+  useEffect(() => {
+    if (authLoading) return;
+    syncReminders();
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') syncReminders();
+    });
+    return () => appState.remove();
+  }, [authLoading, user?.id]);
 
   const ready = !authLoading && (fontsLoaded || !!fontError) && launchSeen !== null;
 

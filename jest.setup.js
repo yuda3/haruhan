@@ -32,3 +32,13 @@ jest.mock('expo-audio', () => ({
     remove: jest.fn(),
   })),
 }));
+
+jest.mock('expo-notifications', () => ({
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+  getPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  cancelAllScheduledNotificationsAsync: jest.fn(async () => {}),
+  dismissAllNotificationsAsync: jest.fn(async () => {}),
+  scheduleNotificationAsync: jest.fn(async ({ identifier }) => identifier),
+}));
+jest.mock('@react-native-community/datetimepicker', () => ({ __esModule: true, default: 'DateTimePicker' }));

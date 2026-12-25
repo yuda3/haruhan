@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
 import { DailyKind } from '../../constants/daily';
 import { AuthProvider } from '../../contexts/AuthContext';
 import { ThemeProvider } from '../../contexts/ThemeContext';
@@ -9,6 +10,7 @@ import { DAILY_UNITS } from '../../data/dailyItems';
 import { getDailyQuestions } from '../../data/dailyQuestions';
 import { DailyQuizScreen } from '../../screens/DailyQuizScreen';
 import { storageService } from '../../services/storageService';
+import { localDate } from '../../utils/localDate';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -245,5 +247,19 @@ describe('DailyQuizScreen', () => {
       check(screen);
       expect(await screen.findByText('せいかい！')).toBeTruthy();
     });
+  });
+
+  it('その日の分を終えたとたんに、今日のお知らせを取り消す', async () => {
+    const [ok, last] = [[true, true, true], [true, true]];
+    await storageService.saveReminders({ study: false, studyAt: 1200, lastCall: true });
+    await storageService.saveDaily({ ...(await storageService.getDaily()), answers: { listening: last, grammar: ok, order: ok } });
+    const screen = await open('listening');
+    const q = questions('listening')[2];
+    expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByText(q.choices[0]));
+    fireEvent.press(screen.getByText('答え合わせ'));
+    await waitFor(() => expect(Notifications.scheduleNotificationAsync).toHaveBeenCalled());
+    const ids = jest.mocked(Notifications.scheduleNotificationAsync).mock.calls.map(([{ identifier }]) => identifier);
+    expect(ids).not.toContain(`last-call-${localDate()}`);
   });
 });

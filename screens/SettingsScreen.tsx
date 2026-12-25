@@ -6,13 +6,13 @@ import {
   StyleSheet,
   SafeAreaView,
   ScrollView,
-  TouchableOpacity,
-  Switch,
   Alert,
   Platform,
 } from 'react-native';
-import { TYPOGRAPHY, SPACING, SHADOWS, BORDER_RADIUS } from '../constants/theme';
+import { TYPOGRAPHY, SPACING } from '../constants/theme';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { ReminderSettings } from '../components/ReminderSettings';
+import { SettingItem, SettingSwitch } from '../components/SettingItem';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { storageService } from '../services/storageService';
@@ -42,47 +42,14 @@ const HELP = `■ 今日の問題
 ■ テーマと練習
 もっと学びたい日は、下の「練習」からどうぞ。テーマと問題数をえらべます。まちがえた問題は、同じ画面の「復習を始める」でもう一度解けます。正解すると復習から外れます。
 
+■ お知らせ
+設定の「お知らせ」で、決めた時刻の学習のお知らせと、まだの日の夜のお知らせをオンにできます。今日の問題を終えた日は出ません。アプリを開かない日が続くと、自然に止まります。
+
 ■ きせかえ
 アイコン、色、いっしょに学ぶキャラクターを、設定の「きせかえ」で変えられます。
 
 ■ 学習の記録
 記録はこの端末に保存されます。アプリを削除すると、記録も消えます。機種変更のときは、端末のバックアップから復元すると引き継げます。`;
-
-interface SettingItemProps {
-  icon: string;
-  titleJa: string;
-  titleKo: string;
-  onPress?: () => void;
-  rightElement?: React.ReactNode;
-  colors: ReturnType<typeof useTheme>['colors'];
-}
-
-const SettingItem: React.FC<SettingItemProps> = ({
-  icon,
-  titleJa,
-  titleKo,
-  onPress,
-  rightElement,
-  colors,
-}) => (
-  <TouchableOpacity
-    style={[styles.settingItem, { backgroundColor: colors.background.cream }]}
-    onPress={onPress}
-    disabled={!onPress}
-    activeOpacity={onPress ? 0.7 : 1}
-  >
-    <View style={styles.settingLeft}>
-      <Text style={styles.settingIcon}>{icon}</Text>
-      <View>
-        <Text style={[styles.settingTitleJa, { color: colors.primary[600] }]}>{titleJa}</Text>
-        <Text style={[styles.settingTitleKo, { color: colors.primary[800] }]}>{titleKo}</Text>
-      </View>
-    </View>
-    {rightElement || (
-      <Text style={[styles.settingArrow, { color: colors.primary[400] }]}>›</Text>
-    )}
-  </TouchableOpacity>
-);
 
 export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpenKisekae }) => {
   const { colors, mode, toggleTheme } = useTheme();
@@ -130,7 +97,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             icon="🎨"
             titleJa="きせかえ"
             titleKo="꾸미기"
-            colors={colors}
             onPress={onOpenKisekae}
           />
           <View style={{ height: SPACING.sm }} />
@@ -138,16 +104,16 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             icon="🌓"
             titleJa="ダークモード"
             titleKo="다크 모드"
-            colors={colors}
             rightElement={
-              <Switch
-                value={mode === 'dark'}
-                onValueChange={toggleTheme}
-                trackColor={{ false: colors.primary[200], true: colors.sage[400] }}
-                thumbColor={mode === 'dark' ? colors.sage[600] : colors.primary[100]}
-              />
+              <SettingSwitch label="ダークモード" value={mode === 'dark'} onChange={toggleTheme} />
             }
           />
+        </View>
+
+        {/* Reminder Section */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: colors.primary[700] }]}>お知らせ</Text>
+          <ReminderSettings />
         </View>
 
         {/* Data Management Section */}
@@ -159,7 +125,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             icon="🗑️"
             titleJa="すべてのデータをクリア"
             titleKo="모든 데이터 삭제"
-            colors={colors}
             onPress={() => setConfirming(true)}
           />
         </View>
@@ -171,7 +136,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             icon="❓"
             titleJa="ヘルプ・FAQ"
             titleKo="도움말 · FAQ"
-            colors={colors}
             onPress={handleHelp}
           />
           <View style={{ height: SPACING.sm }} />
@@ -179,7 +143,6 @@ export const SettingsScreen: React.FC<{ onOpenKisekae: () => void }> = ({ onOpen
             icon="ℹ️"
             titleJa="アプリについて"
             titleKo="앱 정보"
-            colors={colors}
             onPress={handleAbout}
           />
         </View>
@@ -229,35 +192,6 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-  },
-  settingItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.md,
-    ...SHADOWS.soft,
-  },
-  settingLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  settingIcon: {
-    fontSize: 24,
-    marginRight: SPACING.md,
-  },
-  settingTitleJa: {
-    fontSize: TYPOGRAPHY.fontSize.sm,
-    marginBottom: 2,
-  },
-  settingTitleKo: {
-    fontSize: TYPOGRAPHY.fontSize.base,
-    fontWeight: '600',
-  },
-  settingArrow: {
-    fontSize: 24,
-    marginLeft: SPACING.sm,
   },
   versionText: {
     textAlign: 'center',
