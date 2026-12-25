@@ -14,6 +14,8 @@
       "bundleIdentifier": "com.letslearnkorean.app",
       "buildNumber": "6",
       "infoPlist": {
+        "CFBundleDevelopmentRegion": "ja",
+        "CFBundleLocalizations": ["ja"],
         "ITSAppUsesNonExemptEncryption": false,
         "RCTAsyncStorageExcludeFromBackup": false
       }
