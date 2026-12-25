@@ -263,7 +263,7 @@ eas credentials
   "expo": {
     "version": "1.0.1",  // 전체 버전
     "ios": {
-      "buildNumber": "5"  // iOS 빌드 번호
+      "buildNumber": "6"  // iOS 빌드 번호
     },
     "android": {
       "versionCode": 2    // Android 버전 코드
