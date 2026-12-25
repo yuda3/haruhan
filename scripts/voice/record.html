@@ -40,16 +40,19 @@ const send = async pcm => {
     const after = items.findIndex((i, n) => n > now && !i.done), next = after < 0 ? items.findIndex(i => !i.done) : after;
     if (next < 0) on = false; else now = next;
   } catch (e) { message = e.message || '저장하지 못했습니다'; }
+  busy = false;
   paint();
-  // 切りかわった文字を見て、息をととのえる間をおく
-  setTimeout(() => { busy = false; reset(); paint(); }, 600);
 };
 // 声が出たら録り、0.5秒静かになったら終わり。ㅎやㅅの弱い出だしが切れないよう、前を長めに残す
 const hear = ({ inputBuffer }) => {
   const x = new Float32Array(inputBuffer.getChannelData(0));
   const rms = Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length);
   document.querySelector('#meter i').style.width = `${Math.min(rms * 500, 100)}%`;
-  if (!on || busy) return;
+  if (!on) return;
+  // すぐに読み始めても出だしが切れないよう、保存や音量を測る間もためておく
+  blocks.push(x);
+  if (start < 0 && blocks.length > sec(0.3)) blocks.shift();
+  if (busy) return;
   if (!noise) {
     quiet.push(rms);
     if (quiet.length < sec(1)) return;
@@ -57,11 +60,9 @@ const hear = ({ inputBuffer }) => {
     return paint();
   }
   const loud = Math.max(noise * 5, 0.008);
-  blocks.push(x);
   const i = blocks.length - 1;
   if (start < 0) {
     if (rms > loud) { start = last = i; paint(); }
-    else if (blocks.length > sec(0.3)) blocks.shift();
     return;
   }
   if (rms > loud * 0.5) last = i;
@@ -71,6 +72,7 @@ const hear = ({ inputBuffer }) => {
   const used = blocks.slice(Math.max(start - sec(0.2), 0), last + sec(0.15));
   const pcm = new Float32Array(used.length * BLOCK);
   used.forEach((b, n) => pcm.set(b, n * BLOCK));
+  reset();
   send(pcm);
 };
 const stopAudio = () => { chain = false; audio.pause(); };

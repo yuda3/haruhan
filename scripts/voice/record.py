@@ -4,9 +4,10 @@
 # ///
 """ハングルを読むコースの音を、人の声で録音するページを開く。Mac で動かす。
 
-    uv run scripts/voice/record.py
+    uv run scripts/voice/record.py            まだの音を録音する（途中でやめても続きから）
+    uv run scripts/voice/record.py 감 강 …     選んだ音だけを録音し直す
 
-画面の文字を読むと、自動で切り取って保存し、次の文字へ進む。途中でやめても続きから。
+画面の文字を読むと、自動で切り取って保存し、次の文字へ進む。
 録音した音声は、作った音声（make.py）と同じ名前で assets/voice/ に置きかわる。
 """
 import json
@@ -46,7 +47,16 @@ def main() -> None:
         sys.exit("맥에서만 실행할 수 있습니다.")
     listed = subprocess.run(["node", str(HERE / "list.js"), "--record"], check=True, capture_output=True, text=True)
     texts: dict[str, str] = json.loads(listed.stdout)
+    redo = set(sys.argv[1:])
+    if unknown := redo - set(texts.values()):
+        sys.exit(f"녹음 목록에 없는 글자입니다: {' '.join(sorted(unknown))}")
+    if redo:
+        texts = {k: t for k, t in texts.items() if t in redo}
+    saved: set[str] = set()
     takes: dict[str, dict] = json.loads(TAKES.read_text()) if TAKES.exists() else {}
+
+    def done(key: str) -> bool:
+        return key in saved if redo else bool(takes.get(key, {}).get("recorded"))
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status: int, body: bytes, kind: str = "text/plain; charset=utf-8") -> None:
@@ -66,7 +76,7 @@ def main() -> None:
         def do_GET(self) -> None:
             path = urlparse(self.path).path
             if path == "/" and parse_qs(urlparse(self.path).query).get("token") == [TOKEN]:
-                items = [{"id": k, "text": t, "done": bool(takes.get(k, {}).get("recorded"))} for k, t in texts.items()]
+                items = [{"id": k, "text": t, "done": done(k)} for k, t in texts.items()]
                 data = json.dumps({"token": TOKEN, "rate": RATE, "items": items}, ensure_ascii=False)
                 self.reply(200, PAGE.replace("/*DATA*/null", data).encode(), "text/html; charset=utf-8")
             elif path == "/voice" and (key := self.key()) and (VOICE / f"{key}.m4a").exists():
@@ -86,6 +96,7 @@ def main() -> None:
                 return self.reply(422, str(error).encode())
             takes[key] = {"take": takes.get(key, {}).get("take", 0) + 1, "seconds": seconds, "recorded": True}
             TAKES.write_text(json.dumps(takes, indent=2) + "\n")
+            saved.add(key)
             self.reply(200, b"ok")
 
         def log_message(self, *_: object) -> None:
@@ -98,8 +109,7 @@ def main() -> None:
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        done = sum(bool(takes.get(k, {}).get("recorded")) for k in texts)
-        print(f"\n녹음 {done}/{len(texts)}개")
+        print(f"\n녹음 {sum(map(done, texts))}/{len(texts)}개")
 
 
 if __name__ == "__main__":
