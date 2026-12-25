@@ -1,2371 +1,2963 @@
 {
   "v31a71b36f3": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v3d33f9f531": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v3cab15cd8a": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v31e484b2a5": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 3,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "va85251173f": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "ve8074cfa29": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v967a85906a": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vd824db7e4c": {
-    "take": 2,
-    "seconds": 2.48
+    "take": 3,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v79cb777b36": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v0f5b702e95": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v92e03fc3fa": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v0e2e1c71ac": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vec423888a9": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v52c39436fe": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v8d13cdf877": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v3daf074d2e": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vb849f3f21d": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v4a63bb6c9c": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v07dd516233": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v98271bafd9": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vd976252743": {
-    "take": 2,
-    "seconds": 1.52
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v1c4ab0eb7d": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v918678f990": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "ve75bcd9ad2": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vb78e7a45a9": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vd867173451": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v1c7904672e": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "va925015a65": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vec5e2fc8d1": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 3,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v3fa6f0b4dc": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "va6dc62c58b": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "vd7ae56856a": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v9b82c3aa98": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vc84d32ce06": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vd7eaaa5488": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vece9613674": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vd2fac493b4": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vf316a305d5": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v83b1cd88d6": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vb4d1683bdb": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v7306539753": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "veadbf9eb9e": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v443a35099f": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v0e9ccafd36": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vc7399c6c82": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v56e530ebe3": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "vcc62378752": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vd296a68825": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v4f9db1472d": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "vbe5cc8ee3c": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v41834b9f58": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v4488103904": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v0c8290d856": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v27122a2034": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v9743102efe": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "vf3a53271e0": {
-    "take": 2,
-    "seconds": 0.8
+    "take": 3,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "vf763d33c5c": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "vfd3a761016": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "va1570adf70": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v3af9db6da3": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v518f8ddaab": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vb5065e2966": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vf84dffeb5f": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vd0235a87eb": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 3,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v8e8b48aa94": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v4667f64169": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vcacbbe5b33": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vedc9cb4934": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v45f084450a": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vf1da243625": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v212616f3e4": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "ve8e99a992e": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v0e4e083b38": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vb2a0b31c60": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vdc3cb10ec9": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v5c4eede2ed": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v3c67db10cd": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v8ea9ce037c": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v9e64a4e180": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v6461cdb2a1": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v0e04a207cb": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "ve95ce1fb7d": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vf60103702d": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v5c76dd14c5": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v7000a2a2c7": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v2545bf97d5": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v724c008d42": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v75e981410b": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vaac80b33ca": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vc7051ca32f": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v763fb4cd04": {
-    "take": 1,
-    "seconds": 4.32
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v216d8683a1": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v2d29b52daa": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v0be0e8fe9f": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v1205e56d6f": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vb8b11e62a5": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v7e5f1cf5fa": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v86eaaf7506": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v192b17aa4a": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v27e7ef2ee0": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v135f5004f2": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v39680bfa08": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v99a812ae78": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vdf4df8a601": {
-    "take": 2,
-    "seconds": 1.68
+    "take": 4,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v1cd7c6e2e6": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 4,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vcafbc4fe06": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vbce8fcfe2a": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "ve8edc07283": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 4,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v440185ff10": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vabd6d40906": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "vbd73826962": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v3e306673a3": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v53a456485f": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v9701bf1977": {
-    "take": 1,
-    "seconds": 2
+    "take": 3,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v4947c994e4": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 3,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vc994d74ea2": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v55cc1b1d33": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.29,
+    "style": "announcer"
   },
   "v0a8d72e324": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vf5b838ae9f": {
-    "take": 2,
-    "seconds": 2.16
+    "take": 3,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vb31c2c3c1e": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vb453a7f908": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v71fa8f5445": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v74409e4ebb": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v022e924c28": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v2e52c4004f": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v407841e34a": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vabcad4c644": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v521aea3c02": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vc1f3af7211": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 3,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "va986066b46": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vc3aae6917d": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 4,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v49dc27a264": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "vbcb802a344": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v9c82ef0c70": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v5b6f7e5214": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v609e015962": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v7d5cadb719": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vcf92ba7f18": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v8dc029168d": {
-    "take": 2,
-    "seconds": 1.04
+    "take": 4,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v84bf791c3f": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v756146b73c": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v665c14dd6a": {
-    "take": 1,
-    "seconds": 4
+    "take": 2,
+    "seconds": 3.92,
+    "style": "announcer"
   },
   "vdb935140b5": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v95d2ed478c": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v8b31e47cad": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v7d6ef8fcbd": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v471b01c9f2": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v675ea3ba2b": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v6f7b6fa87a": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v3901e4673a": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v09df32bf6a": {
-    "take": 3,
-    "seconds": 2.08
+    "take": 4,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v288bc05daf": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v5b68adbf92": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v404b8c99d6": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v40d395e5d7": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 3,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v281a78c492": {
-    "take": 1,
-    "seconds": 3.04
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v1b99970fb9": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v046ef01654": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v5378669f77": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "vd769db3643": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v3ac4293ba5": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 3,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "ve40819fb8b": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v9aca40ae2b": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v7e3eba9465": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vfb1130c9e8": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v27d440290b": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v5cba2fd492": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vcd516bdf19": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vda4082db21": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v3323cebbd9": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v1cc06bfbb7": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vd2634b6e00": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vdd6a4f9f48": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "vee60e775b9": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vf8a595bb8c": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "vdabece8080": {
-    "take": 1,
-    "seconds": 3.04
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vef4230f2c3": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v0c4fdc9d6a": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 3,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vc4860a5b83": {
-    "take": 1,
-    "seconds": 2
+    "take": 4,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v3b0524da2d": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v13a5c33587": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v4a05af3990": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vd13ff31927": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v42d9dd42c1": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "ve6b94974ba": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vf9f8cbd0f0": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v98fb66f4c5": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "v49c1d495f0": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v79b94d5b7c": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "va6230b9f92": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v1f876ae86a": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vdb5a39ac6e": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v58bcb47aba": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v97e7090fc6": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vbfd1b4f000": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v94e9b060a6": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vbafd110177": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 3,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v16198f6151": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v65f0f76fe8": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v548a04219f": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vaf34969e90": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 3,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vd531da58a6": {
-    "take": 3,
-    "seconds": 2.4
+    "take": 6,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v3e1df9fa08": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vab7b806cb6": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v4dc7e3c158": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v0e795bbce6": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v8f2c52883a": {
-    "take": 1,
-    "seconds": 2
+    "take": 4,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vea66519c77": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v78c1c6eba7": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vbd10ba4ca7": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v0ee2018937": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v3b7dacdd4d": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v39a728666f": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v8b4c0dc36f": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v3658af5824": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v2aaeca17e5": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vd8865b0853": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v102167b0e9": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v80fcbc1d3d": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v2ee6688a02": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v15741896f1": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 3,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v68732be828": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v8040d0a624": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "vd19e4fc1a6": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "ve09de07557": {
-    "take": 1,
-    "seconds": 2
+    "take": 3,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vfa65de7005": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 3,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "vd9ae50a6a3": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v466c623260": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v0c8622c09b": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v637cf28856": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vf4645f249b": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v3e35a11b52": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v615c7e9341": {
-    "take": 1,
-    "seconds": 3.28
+    "take": 2,
+    "seconds": 2.64,
+    "style": "announcer"
   },
   "va2c1d23d82": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v2bad5a7735": {
-    "take": 1,
-    "seconds": 4.16
+    "take": 2,
+    "seconds": 3.2,
+    "style": "announcer"
   },
   "v617919477b": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 3.28,
+    "style": "announcer"
   },
   "vffbdfec87a": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v91da60beea": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v6e8f221853": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "vf0d7970922": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "vcaf8332d3d": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v24753cbc74": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v9314ff2d13": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v9d7da1dcbb": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vead2896e9c": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vcfbcf140df": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v07bb47bb09": {
-    "take": 1,
-    "seconds": 4
+    "take": 2,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "vc30a572de9": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v49855f4b43": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vfafb99ad62": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vdbe6de69f2": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v84e838876c": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "va4fac57694": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v73e7d94663": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v0f6535e723": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v3dd92a87dd": {
-    "take": 1,
-    "seconds": 3.84
+    "take": 2,
+    "seconds": 2.64,
+    "style": "announcer"
   },
   "v27c6768242": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v7bc2612e23": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 3.84,
+    "style": "announcer"
   },
   "vdc75901459": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 3.44,
+    "style": "announcer"
   },
   "v8653614bdb": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 3.12,
+    "style": "announcer"
   },
   "vace237a992": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v2f81172abc": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 3.12,
+    "style": "announcer"
   },
   "v01d6eb6936": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v98bc6abd26": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v6fac426bdd": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v80413abfa7": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vce159b5a2d": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "va0f43e922f": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vaed6e150e2": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "v682a09179e": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vc394f734eb": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 3.04,
+    "style": "announcer"
   },
   "vd99c089465": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v724e39c446": {
-    "take": 1,
-    "seconds": 3.52
+    "take": 2,
+    "seconds": 3.04,
+    "style": "announcer"
   },
   "v2afe2f64e4": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 3,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v0fc30bc231": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v705f660ad0": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 3.44,
+    "style": "announcer"
   },
   "ve669db4e79": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v217f3492e2": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vfefed6b79c": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vd8291b7c7f": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 3,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vd6c0cc255b": {
-    "take": 2,
-    "seconds": 3.44
+    "take": 3,
+    "seconds": 3.28,
+    "style": "announcer"
   },
   "vd700528298": {
-    "take": 1,
-    "seconds": 4.72
+    "take": 2,
+    "seconds": 3.2,
+    "style": "announcer"
   },
   "v55b2481946": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vf499b34656": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v77042a66cf": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v853d67d5fb": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 3.12,
+    "style": "announcer"
   },
   "vd400bf1de5": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "va3589b7da3": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v656c1bee14": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v43afa2ab1f": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "va1a68650d2": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "vc41f22b43e": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 4.08,
+    "style": "announcer"
   },
   "vbb86f17925": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 3,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v54e2ad511f": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.64,
+    "style": "announcer"
   },
   "v9dc2ff13da": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 3.36,
+    "style": "announcer"
   },
   "v21c956c01d": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 3.2,
+    "style": "announcer"
   },
   "vbf1f38c991": {
-    "take": 1,
-    "seconds": 3.84
+    "take": 2,
+    "seconds": 3.44,
+    "style": "announcer"
   },
   "ve96345ac89": {
-    "take": 3,
-    "seconds": 2.64
+    "take": 4,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v958782ed4a": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "vca80024692": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vc04e34a1b9": {
-    "take": 1,
-    "seconds": 3.04
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v87adf9ce96": {
-    "take": 3,
-    "seconds": 1.12
+    "take": 5,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v5afac6f69c": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "ve470586658": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v3e3f595aee": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 3,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v7b3f318e62": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 3,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v580c520830": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 3,
+    "seconds": 3.04,
+    "style": "announcer"
   },
   "v41a243d1f7": {
-    "take": 1,
-    "seconds": 3.52
+    "take": 4,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "ve93c037eba": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 3,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "vc4162e4b28": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 4,
+    "seconds": 3.92,
+    "style": "announcer"
   },
   "vef29e9a0c2": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v8aa7716a7e": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v6ca6cec4f6": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v7b6f410b4b": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "ve554289af4": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v4241d67b45": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v4a217b4ac5": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v4f24aec34e": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v39d6405b69": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vbb6ed0c003": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v773277b54f": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v5e2e4287e3": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 3,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v1fc6198352": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v845b3bc669": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "va77ae0b757": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v55487584c7": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vde96f038dd": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v7d9b8fc62f": {
-    "take": 1,
-    "seconds": 0.72
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v146f005a90": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v0ee8286a07": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v1aeb6f2e22": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v37eee7fa50": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "veaaf1d174e": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v4a2e66e05d": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vf0f1c3aa5a": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v4c29526e24": {
-    "take": 2,
-    "seconds": 1.12
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v30c9c451fe": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v08b846c198": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "ve5a7eb85d3": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "vfcf2ac6fdc": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v853bf3c812": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v109854d11b": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v434ff7d4b8": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v3bdf9e8a53": {
-    "take": 1,
-    "seconds": 0.64
+    "take": 3,
+    "seconds": 0.48,
+    "style": "announcer"
   },
   "v8096ee3b0d": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v70aac02e9d": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vccf0c3a2f8": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.64,
+    "style": "announcer"
   },
   "v723572413b": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v55325c4499": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v6160a517e4": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v5a47a462aa": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v44be5886a4": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v900ad1331a": {
-    "take": 1,
-    "seconds": 0.72
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v7f7670dccb": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v8789199ff8": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "vde3f9bf8e4": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "vcda0a93acd": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v6400a60106": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vf8b6f917e9": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v067110ff26": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v9fa23c362a": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v80ea38bde2": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v77f85beea3": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v946b7e2502": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v33a528848c": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vac7c6fc4a7": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vd16cfb06b6": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v2c39295b20": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v01682b3c91": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v87b6945a86": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v6abdbd3537": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vaf3991ac5b": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v7a1e42e1a4": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "vdb483eebdc": {
-    "take": 1,
-    "seconds": 4.72
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v9d65858b7a": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v15767ac36b": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vbff0e522e1": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 3,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "vc74b11fb7d": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 3,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "ve0313b6062": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "vf3741a82c1": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v407e7e2291": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v12954a1319": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "vbb0745a8ae": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "vd08ab50777": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v114f363dbb": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v4b4b9e7592": {
-    "take": 2,
-    "seconds": 3.28
+    "take": 3,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v4e9c625e98": {
-    "take": 1,
-    "seconds": 3.92
+    "take": 2,
+    "seconds": 3.04,
+    "style": "announcer"
   },
   "v8311e7f7e1": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v9b377a25dc": {
-    "take": 1,
-    "seconds": 0.72
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "vb3631268d2": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v51b7e131f3": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vc38b46ad0c": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v8d44629077": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v9cc09883a6": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v09e42c8f51": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "ve9a95de0ad": {
-    "take": 2,
-    "seconds": 0.96
+    "take": 3,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vc47dadc5d8": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v4ca6255aeb": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v80a755d121": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v23a0481851": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v7d5c81671b": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v3d02685ac2": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "vfb9e0fb244": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v3a9e425a19": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v0a32798762": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 3,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vb4edaa8c68": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.64,
+    "style": "announcer"
   },
   "v4465368417": {
-    "take": 1,
-    "seconds": 4.08
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "veaca8ef188": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v1b40b573e1": {
-    "take": 1,
-    "seconds": 0.72
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "vc85b8fa121": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v52112c604c": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v7eabd5707b": {
-    "take": 1,
-    "seconds": 4.32
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v75d14d3ca1": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v899ee30364": {
-    "take": 2,
-    "seconds": 0.72
+    "take": 3,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "ve15f3ada92": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v897efa0e29": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vd2302aa257": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v7489285c41": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v52173990fa": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v77d59d8ce3": {
-    "take": 1,
-    "seconds": 1.82
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v4fc3068339": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vd9d2b1d136": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vc128375013": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v05a0974615": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "vc15b5c6596": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vdccb67c09a": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v09b89e4635": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "va5c7a7f0dd": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v467a572d7c": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "ve2abe1e515": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v4d17af429c": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v218ce4906d": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "vb03d608b4e": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v55e9e39bec": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "va2844efdff": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v5ba03c2cec": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 4,
+    "seconds": 3.04,
+    "style": "announcer"
   },
   "vc9eaaced7d": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v01d682a72c": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v61ab747608": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v258985d004": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vb381938928": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vad98d2ee2f": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "ve70135c95b": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vab9517bdd7": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "ve5f6ded6bf": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "va0b2dad6ca": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v625c00e6ab": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v4f01c7f021": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v039e5120cc": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v190e276a17": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v63af02089f": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v7be5f4ad5a": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v9c1f87dc93": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v098835809a": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v9643dc24e1": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v99293f6b91": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vf724b3521e": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vc29e6dfbaa": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "ve2dbca61c7": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v0822239d43": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v014c2b17b7": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v400ec28aeb": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v9ecd87d84d": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v781f6d980d": {
-    "take": 2,
-    "seconds": 1.12
+    "take": 3,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "va99a39957a": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.48,
+    "style": "announcer"
   },
   "vb126430f0b": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v089cbbc977": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v94cb9650dd": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v987a5efc21": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v16cd1838e9": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v8a46655894": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v94e9e09d93": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v66b475a54f": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v2447a01768": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vf429d5becc": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v50985876dd": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 3,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v5f4aafc467": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v954c14669e": {
-    "take": 2,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v52944c9392": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v33fb143aee": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v11e8ef0477": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v482997c3de": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 3,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vc04057fbb3": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v821ba02cfb": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vd1502bce1a": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v0042e1199a": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v0671a6eba5": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v0f1644d7b1": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v3d11aaef97": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v1162351b45": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v6dcdca022f": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "ve508f32efd": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v775b5dd51d": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v3b5a269db0": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vf53f1a1e01": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "va40f16fe28": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v89d034b77c": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v6df3d1ab8d": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v0e6945e1c0": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v7434a93b52": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v226a50a828": {
-    "take": 2,
-    "seconds": 1.68
+    "take": 3,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "va567ae1615": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v95f54b76a4": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v48eb14b0c6": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v548182783d": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v3363409499": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v706d5f50df": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 3,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v5309ee23d2": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v1ba65a93fe": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v6a1bcd8a9a": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vb64d2a6d5d": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vb28070cbca": {
-    "take": 1,
-    "seconds": 2
+    "take": 3,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "ve8c1e9bd30": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "vbc5c6d9900": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v2e60d279d6": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v53c3aeea93": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v363a22ae7d": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v33eb59c02a": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v4d3d03a91f": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v240f8b3497": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "va43676fbf3": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "vecb88bd32d": {
-    "take": 1,
-    "seconds": 2.34
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "ve62517397a": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v126e3d3709": {
-    "take": 1,
-    "seconds": 3.6
+    "take": 2,
+    "seconds": 2.64,
+    "style": "announcer"
   },
   "v81dac599ca": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "va252c741ba": {
-    "take": 2,
-    "seconds": 1.34
+    "take": 3,
+    "seconds": 0.56,
+    "style": "announcer"
   },
   "v71507a29af": {
-    "take": 1,
-    "seconds": 0.64
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v5e1d4d71a5": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v56202c3c26": {
-    "take": 1,
-    "seconds": 0.64
+    "take": 2,
+    "seconds": 0.64,
+    "style": "announcer"
   },
   "vaf3f082457": {
-    "take": 1,
-    "seconds": 0.72
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "va6bf2208db": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v5abee0229c": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v826d79f7fd": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v93b2d0cccd": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vc486d338ff": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v22d2218618": {
-    "take": 1,
-    "seconds": 0.56
+    "take": 2,
+    "seconds": 0.56,
+    "style": "announcer"
   },
   "v07a44781aa": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "vaa25692122": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v85b3be864d": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v9e96d5e338": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v824eeced1e": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "ve522ddfe87": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.56,
+    "style": "announcer"
   },
   "v56c6593c5a": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v0df3d73ec9": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v2dbc4b49e6": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "va95644dd56": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v90c8a5862e": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "va4db4f6323": {
-    "take": 1,
-    "seconds": 2
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v02e2b13fca": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "vb24c76bf44": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vef07d88c84": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v32d1112794": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "va0f68b6488": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v5993677c86": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v3597856c5d": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v2cb425ee9a": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v618f068b70": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v36d6e23b83": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "ve23fa69e43": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v4a89f42102": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v3ce79d81e0": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v3f59c158b4": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vc4633665e8": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "vc69efec8ad": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v0013d02c68": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v9d75df1c67": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vd09d0919d8": {
-    "take": 2,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v681589e463": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.56,
+    "style": "announcer"
   },
   "vf64ab54901": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v3f4423b07a": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v0cc0ab037d": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v5e18c2b413": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "va098507e63": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "ve454afd51d": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 4,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v3915214097": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "va91188b2a3": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "va8d1147bc0": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v0ffdce4392": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v7ba38c8527": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 3,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vc505d438a5": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "vf32d6afae1": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v20233a8f25": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v48d1283068": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "vf82e672081": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v5d0f2a3e13": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vb8e3f5ce0b": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "vc060214ef1": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v9a0f2d6f54": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v44ff897545": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v2ca3fb5bf1": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v7e33993067": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 3,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "ve012ccd54b": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vefd23dd5ed": {
     "take": 2,
@@ -2788,340 +3380,424 @@
     "recorded": true
   },
   "v0619af8891": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v9582aa16f7": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v7d98bb21fd": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v75578c65ce": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vbef6cb1b77": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v2b28e0c5f9": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v03dabfa9cf": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vfccbeccf33": {
-    "take": 1,
-    "seconds": 3.84
+    "take": 2,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "v747278554a": {
-    "take": 1,
-    "seconds": 3.28
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v848e629ed2": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "ve5a4756718": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v3eb13a46a4": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v8bc27014f6": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vcfe6c48624": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "vcbfc8a8fa3": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v09e62c0773": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v30b63a4ed2": {
-    "take": 1,
-    "seconds": 3.36
+    "take": 2,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "v7f68d9cdab": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v9da11082b7": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "vbc1131e029": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v7131782428": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "va1aee23b0f": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 3,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "vc3394598e7": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vae29679bbf": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v88fa9ff2d6": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "ve575d05c60": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v81a448799a": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vd94935f084": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v43bb6065a1": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "va12d0c2e47": {
-    "take": 2,
-    "seconds": 2.8
+    "take": 3,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "vbc305f05d3": {
-    "take": 4,
-    "seconds": 3.12
+    "take": 5,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v9f3e6a6783": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vc0767c1dc3": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "v32399a2fa4": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v16c4744e64": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v4538cefb27": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v90eda28384": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v4cfbd15447": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v80ff8524f0": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "v13ecae06e4": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v9892b7a6b6": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.72,
+    "style": "announcer"
   },
   "v06d605ec26": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v7eaacd6741": {
-    "take": 1,
-    "seconds": 3.2
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "vee454e3b05": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v7c976a7ebc": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vb1be3c8212": {
-    "take": 1,
-    "seconds": 2.64
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v4aecb47871": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "vf8035fd1fb": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 3,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "vc0d0e6ee12": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v253a4095f5": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "vb27d089c8a": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v57bb5972ea": {
-    "take": 1,
-    "seconds": 3.28
+    "take": 2,
+    "seconds": 2.88,
+    "style": "announcer"
   },
   "v7ac85b157e": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v848dce04a3": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "va9ffe57bad": {
-    "take": 1,
-    "seconds": 3.04
+    "take": 2,
+    "seconds": 2.96,
+    "style": "announcer"
   },
   "vcce1a4203a": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v040a78f502": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vc393148053": {
-    "take": 1,
-    "seconds": 3.28
+    "take": 2,
+    "seconds": 2.64,
+    "style": "announcer"
   },
   "ve865fd7fcb": {
-    "take": 1,
-    "seconds": 3.52
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "vdc33f9c8e3": {
-    "take": 1,
-    "seconds": 2.24
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "va3596f2fc0": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "va26d8cc268": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vf5792c0ae8": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v858d332692": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v55c95a9041": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vaba496e5ac": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v08b4b858ef": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v0f183c7593": {
-    "take": 2,
-    "seconds": 2.88
+    "take": 4,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v72f8bd1c35": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.16,
+    "style": "announcer"
   },
   "v6ce7577aa7": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v6b8a14a89d": {
-    "take": 1,
-    "seconds": 3.44
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v07edbd8436": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 2.96,
+    "style": "announcer"
   },
   "v26f5890ebe": {
-    "take": 1,
-    "seconds": 3.52
+    "take": 2,
+    "seconds": 4.08,
+    "style": "announcer"
   },
   "vf1ae084147": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.08,
+    "style": "announcer"
   },
   "v8eb3c06867": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "v7802375889": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "vd9f5f2ba9f": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 3,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v1bd38baa89": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 3,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vee5d8d454f": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.8,
+    "style": "announcer"
   },
   "v45e63c3f4a": {
-    "take": 1,
-    "seconds": 2.96
+    "take": 2,
+    "seconds": 2.48,
+    "style": "announcer"
   },
   "v4fbe8ac9f5": {
-    "take": 1,
-    "seconds": 2.8
+    "take": 2,
+    "seconds": 2.4,
+    "style": "announcer"
   },
   "v63d901a749": {
-    "take": 2,
-    "seconds": 3.28
+    "take": 4,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v783660666a": {
-    "take": 1,
-    "seconds": 2.88
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v94f326126e": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.84,
+    "style": "announcer"
   },
   "v0563a51431": {
     "take": 2,
@@ -3184,275 +3860,343 @@
     "recorded": true
   },
   "vc409ad384c": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vb1fb9bfeef": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v8a226efaac": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v6db7883729": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "vefcf829003": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "vc66b320c9c": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v3ae07c9a08": {
-    "take": 1,
-    "seconds": 3.12
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v9886867b2a": {
-    "take": 1,
-    "seconds": 2.72
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "vf0227d5e7b": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "va4a38e197f": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v9fd3cd7ec4": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v50725b65a3": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v11a869a3ad": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vb202b8e36e": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "v59b223dcb6": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v26d0c06a8b": {
-    "take": 1,
-    "seconds": 0.95
+    "take": 4,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v02ba480379": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 3,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vd10f1cdd0b": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v6ec66005a1": {
-    "take": 1,
-    "seconds": 1.04
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "va97ee3f1b7": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v4bfaa609d3": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 3,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v5a2a95f7e7": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.56,
+    "style": "announcer"
   },
   "v63c7c999c7": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.52,
+    "style": "announcer"
   },
   "vd8ba0684c9": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "vdd9bdfac9b": {
-    "take": 1,
-    "seconds": 0.88
+    "take": 2,
+    "seconds": 0.88,
+    "style": "announcer"
   },
   "v3eee3cda07": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.72,
+    "style": "announcer"
   },
   "v380e0b0c77": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 3,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v974ab61048": {
-    "take": 1,
-    "seconds": 2.56
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vfa94543c75": {
-    "take": 1,
-    "seconds": 3.04
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v23eb062083": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v3a87f9c30a": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "vbc696084ac": {
-    "take": 1,
-    "seconds": 1.28
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v176eb9afa6": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vbe9b66aead": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v5b9f633a05": {
-    "take": 1,
-    "seconds": 2.32
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "v5dada119a2": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "vf52cb339f8": {
-    "take": 1,
-    "seconds": 1.68
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v54a8d1ce89": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "vad6f6c16ac": {
-    "take": 1,
-    "seconds": 1.36
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v69d71e1aa9": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.6,
+    "style": "announcer"
   },
   "vcfaabb6dad": {
-    "take": 1,
-    "seconds": 2.4
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v25e0c02ad7": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "vf927b298f4": {
-    "take": 1,
-    "seconds": 1.52
+    "take": 2,
+    "seconds": 1.36,
+    "style": "announcer"
   },
   "v2559063320": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "v713c7eb74b": {
-    "take": 1,
-    "seconds": 0.8
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v799c0c9682": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v201b3d6355": {
-    "take": 2,
-    "seconds": 0.88
+    "take": 3,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v0c4b82f57c": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "ve98254efc4": {
-    "take": 2,
-    "seconds": 1.2
+    "take": 3,
+    "seconds": 0.96,
+    "style": "announcer"
   },
   "v7fb2184937": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "v00ed32cf88": {
-    "take": 1,
-    "seconds": 2.0
+    "take": 2,
+    "seconds": 1.92,
+    "style": "announcer"
   },
   "v2ea5ea91e9": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.28,
+    "style": "announcer"
   },
   "vdb5117467d": {
-    "take": 1,
-    "seconds": 3.76
+    "take": 2,
+    "seconds": 2.32,
+    "style": "announcer"
   },
   "v784f75bb65": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v7b86ac9eee": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   },
   "v49cb396607": {
-    "take": 1,
-    "seconds": 1.12
+    "take": 2,
+    "seconds": 1.2,
+    "style": "announcer"
   },
   "v2867ec4727": {
-    "take": 1,
-    "seconds": 1.6
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v4e798b9d16": {
-    "take": 1,
-    "seconds": 1.2
+    "take": 2,
+    "seconds": 1.12,
+    "style": "announcer"
   },
   "ve56909011c": {
-    "take": 1,
-    "seconds": 0.96
+    "take": 2,
+    "seconds": 0.8,
+    "style": "announcer"
   },
   "v9af0b46162": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v4493aae985": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "vdddc861286": {
-    "take": 1,
-    "seconds": 2.48
+    "take": 2,
+    "seconds": 2.24,
+    "style": "announcer"
   },
   "v312aff5038": {
-    "take": 1,
-    "seconds": 1.44
+    "take": 3,
+    "seconds": 1.04,
+    "style": "announcer"
   },
   "v00b64f692d": {
-    "take": 1,
-    "seconds": 2.08
+    "take": 2,
+    "seconds": 1.68,
+    "style": "announcer"
   },
   "va32f81be3c": {
-    "take": 1,
-    "seconds": 2.16
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v798e568325": {
-    "take": 1,
-    "seconds": 1.84
+    "take": 2,
+    "seconds": 2.0,
+    "style": "announcer"
   },
   "v7459314cbb": {
-    "take": 1,
-    "seconds": 1.92
+    "take": 2,
+    "seconds": 1.76,
+    "style": "announcer"
   },
   "v311cf0bd85": {
-    "take": 1,
-    "seconds": 1.76
+    "take": 2,
+    "seconds": 1.44,
+    "style": "announcer"
   }
 }
