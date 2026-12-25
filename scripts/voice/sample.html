@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>HARUHAN 목소리 비교</title><style>
+*{box-sizing:border-box}body{font:16px/1.6 -apple-system,sans-serif;background:#FFFAF3;color:#3B302C;max-width:860px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:28px 0 8px}p{margin:4px 0;color:#6B5C55}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#F3ECE4;color:#3B302C;cursor:pointer}
+#voices{display:grid;gap:8px;margin-top:16px}#voices button{text-align:left}.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{min-width:56px}button.now{background:#F98066;color:#3B1A10}
+</style><h1>HARUHAN 목소리 비교</h1>
+<p>목소리를 누르면 여덟 문장을 이어서 들려줍니다. 다시 누르면 멈춥니다.</p><div id="voices"></div>
+<h2>같은 문장으로 비교하기</h2><div id="texts"></div><script>
+const { voices, texts } = /*DATA*/null, audio = new Audio(), $ = id => document.getElementById(id);
+let voice = null, n = 0, chain = false;
+const paint = () => document.querySelectorAll('button').forEach(b => b.classList.toggle('now', b.dataset.v === voice && (b.dataset.n ? +b.dataset.n === n : chain)));
+const play = (v, i, all) => { voice = v; n = i; chain = all; audio.src = `${v}${i}.wav`; audio.play().catch(() => {}); paint(); };
+const stop = () => { voice = null; chain = false; audio.pause(); paint(); };
+audio.onended = () => { if (chain && n + 1 < texts.length) setTimeout(() => chain && play(voice, n + 1, true), 500); else stop(); };
+const button = (label, v, i) => {
+  const b = document.createElement('button'); b.textContent = label; b.dataset.v = v; if (i !== undefined) b.dataset.n = i;
+  b.onclick = () => i !== undefined ? play(v, i, false) : chain && voice === v ? stop() : play(v, 0, true);
+  return b;
+};
+voices.forEach(([v, name]) => $('voices').append(button(`${v}. ${name}`, v)));
+texts.forEach((t, i) => {
+  const p = document.createElement('p'), row = document.createElement('div'); p.textContent = t; row.className = 'row';
+  voices.forEach(([v]) => row.append(button(v, v, i))); $('texts').append(p, row);
+});
+</script></html>

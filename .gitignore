@@ -43,5 +43,6 @@ APP_EVALUATION.md
 
 # 音声づくりの作業用
 /scripts/voice/check.html
+/scripts/voice/samples/
 __pycache__/
 *.tmp
