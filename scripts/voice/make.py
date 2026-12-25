@@ -4,7 +4,7 @@
 # ///
 """アプリが読み上げる韓国語の音声ファイルを作り、聞いて確かめるページを開く。Apple シリコンの Mac で動かす。
 
-    uv run scripts/voice/make.py                  まだない音声だけを作る（途中でやめても続きから）
+    uv run scripts/voice/make.py                  まだない音声と、前の話し方の音声だけを作る（途中でやめても続きから）
     uv run scripts/voice/make.py --redo ID ID …   気になった音声だけを作り直す
 
 ハングルの1文字の音は、人の声で録音する（record.py）。文の一覧は texts.json（node scripts/voice/list.js で作る）。音声は assets/voice/ に入る。
@@ -24,8 +24,10 @@ import numpy as np
 
 MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16"
 SPEAKER = "Sohee"
-# 2026-12-24 の聞き比べで選んだ話し方（C）
-STYLE = "Speak calmly and clearly like a friendly Korean teacher, at a slightly slow and natural pace."
+# 2026-12-25 の聞き比べで選んだ話し方。変えるときは STYLE_ID も変えると、全部作り直す
+STYLE_ID = "announcer"
+STYLE = ("Read in a plain, neutral, matter-of-fact tone like a news announcer, at a normal pace. "
+         "Crisp and professional, not breathy, not soft, not intimate.")
 RATE = 24000
 
 HERE = Path(__file__).resolve().parent
@@ -76,7 +78,7 @@ def generate(todo: list[str], texts: dict[str, str], takes: dict[str, dict]) -> 
         if any(p.sample_rate != RATE for p in parts):
             raise ValueError("サンプリング周波数が想定と違います")
         seconds = save(VOICE / f"{key}.m4a", tidy(np.concatenate([np.array(p.audio) for p in parts])))
-        takes[key] = {"take": take, "seconds": seconds}
+        takes[key] = {"take": take, "seconds": seconds, "style": STYLE_ID}
         TAKES.write_text(json.dumps(takes, indent=2) + "\n")
 
 
@@ -90,8 +92,8 @@ def odd_lengths(texts: dict[str, str], takes: dict[str, dict]) -> set[str]:
 
 def make_page(texts: dict[str, str], takes: dict[str, dict]) -> None:
     odd = odd_lengths(texts, takes)
-    # 気をつけて聞く文を先頭に集める
-    keys = sorted((k for k in texts if k in takes), key=lambda k: k not in odd)
+    # 気をつけて聞く文を先頭に集める。録音した音は record.py のページで聞ける
+    keys = sorted((k for k in texts if k in takes and not takes[k].get("recorded")), key=lambda k: k not in odd)
     rows = "".join(
         f'<li data-id="{k}" data-take="{takes[k]["take"]}"><button class="play">▶</button>'
         f'<span>{html.escape(texts[k])}{"<em>길이 확인</em>" if k in odd else ""}</span>'
@@ -183,7 +185,11 @@ def main() -> None:
     if recorded := [texts[k] for k in redo if takes.get(k, {}).get("recorded")]:
         sys.exit(f"직접 녹음한 소리입니다. record.py에서 다시 녹음하세요: {' '.join(recorded)}")
     VOICE.mkdir(parents=True, exist_ok=True)
-    todo = redo or [k for k in texts if k not in takes or not (VOICE / f"{k}.m4a").exists()]
+    todo = redo or [
+        k for k in texts
+        if k not in takes or not (VOICE / f"{k}.m4a").exists()
+        or not (takes[k].get("recorded") or takes[k].get("style") == STYLE_ID)
+    ]
     if todo:
         generate(todo, texts, takes)
     # できた音声をアプリの対応表に入れる
